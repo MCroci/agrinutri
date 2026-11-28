@@ -41,13 +41,30 @@ test_that("agrinutri_it2en reverses the dictionaries", {
   expect_null(agrinutri_it2en(NULL, "crop"))
 })
 
-test_that("crop dictionary round-trips EN -> IT -> EN", {
+test_that("crop aliases go EN -> IT -> table English name", {
   en <- names(crop_en2it)
   it <- agrinutri_en2it(en, "crop")
   expect_equal(it, unname(crop_en2it))
-  # values are unique, so the reverse lookup is a bijection
-  expect_false(anyDuplicated(unname(crop_en2it)) > 0)
-  expect_equal(agrinutri_it2en(it, "crop"), en)
+  # back to the canonical table name, not the short alias
+  expect_true(all(agrinutri_it2en(it, "crop") %in% uptake_table$crop))
+  expect_equal(agrinutri_it2en("Grano duro (granella)", "crop"), "Durum wheat (grain)")
+})
+
+test_that("agrinutri_it2en gives N_balance-compatible names for every uptake_table crop", {
+  en <- agrinutri_it2en(uptake_table$crop_it, "crop")
+  expect_true(all(en %in% uptake_table$crop))
+  expect_equal(en, uptake_table$crop)
+  expect_equal(agrinutri_it2en("Grano duro (pianta intera)"), "Durum wheat (whole plant)")
+  # spacing and case of the Italian name do not matter
+  expect_equal(agrinutri_it2en("grano duro  (PIANTA intera) "), "Durum wheat (whole plant)")
+  # and English table names go back to their Italian name
+  expect_equal(agrinutri_en2it(uptake_table$crop), uptake_table$crop_it[match(uptake_table$crop, uptake_table$crop)])
+})
+
+test_that("agrinutri_it2en covers the crops of mas.table and crops.table", {
+  for (t in list(mas.table, crops.table)) {
+    expect_equal(agrinutri_it2en(t$crop_it, "crop"), t$crop)
+  }
 })
 
 test_that(".make_it2en drops NA entries", {

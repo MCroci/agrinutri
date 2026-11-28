@@ -1,5 +1,17 @@
 # agrinutri News
 
+## Development version
+
+* `agrinutri_it2en(kind = "crop")` now takes the English name from the crop
+  tables (`crop_it` -> `crop` of `uptake_table`, `mas.table`, `crops.table`)
+  instead of the `crop_en2it` dictionary, so its output is always a valid
+  `crop` for `N_balance()` and `farm_balance()`. It returned short aliases
+  that the tables do not know (`"Grano duro (pianta intera)"` gave
+  `"Durum wheat (whole)"` instead of `"Durum wheat (whole plant)"`) and left
+  most Italian crop names untranslated. Spacing, accents and case of the
+  Italian name are now ignored. `agrinutri_en2it(kind = "crop")` also accepts
+  the English table names; the old short aliases of `crop_en2it` still work.
+
 ## Version 1.2.3 (2026-11-26)
 
 * The crop-keyed tables (`crops.table`, `uptake_table`, `mas.table` and the four

@@ -47,6 +47,13 @@ strings: \code{\link{agrinutri_en2it}()} and \code{\link{agrinutri_it2en}()}
 translate either direction. Most code bases do not need to call them
 any longer - the tables accept English strings natively.
 
+Crop names are translated from the \code{crop}/\code{crop_it} columns of
+the crop tables (\code{uptake_table}, \code{mas.table},
+\code{crops.table}), not from \code{crop_en2it}: that dictionary only
+adds legacy short English aliases accepted by \code{agrinutri_en2it()}
+(its names are not table keys, e.g. \code{"Durum wheat"} for
+\code{"Durum wheat (grain)"}).
+
 Five dictionaries are exported:
 \code{crop_en2it}, \code{prev_crop_en2it}, \code{source_en2it},
 \code{modality_epoch_en2it} and \code{level_en2it}. The helpers

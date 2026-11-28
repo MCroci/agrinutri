@@ -14,6 +14,13 @@
 #' translate either direction. Most code bases do not need to call them
 #' any longer - the tables accept English strings natively.
 #'
+#' Crop names are translated from the \code{crop}/\code{crop_it} columns of
+#' the crop tables (\code{uptake_table}, \code{mas.table},
+#' \code{crops.table}), not from \code{crop_en2it}: that dictionary only
+#' adds legacy short English aliases accepted by \code{agrinutri_en2it()}
+#' (its names are not table keys, e.g. \code{"Durum wheat"} for
+#' \code{"Durum wheat (grain)"}).
+#'
 #' Five dictionaries are exported:
 #' \code{crop_en2it}, \code{prev_crop_en2it}, \code{source_en2it},
 #' \code{modality_epoch_en2it} and \code{level_en2it}. The helpers
@@ -180,6 +187,22 @@ level_en2it <- c(
   stats::setNames(names(d)[ok], unname(d)[ok])
 }
 
+# English/Italian crop pairs (`crop`, `crop_it`) from the bundled crop tables,
+# so the crop translation always returns names the tables can look up.
+.crop_pairs <- function() {
+  tabs <- lapply(c("uptake_table", "mas.table", "crops.table"), function(nm) {
+    t <- tryCatch(agrinutri_data_get(nm), error = function(e) NULL)
+    if (is.null(t) || !all(c("crop", "crop_it") %in% names(t))) return(NULL)
+    data.frame(crop = as.character(t$crop), crop_it = as.character(t$crop_it),
+               stringsAsFactors = FALSE)
+  })
+  p <- do.call(rbind, tabs)
+  p[!is.na(p$crop) & !is.na(p$crop_it), , drop = FALSE]
+}
+
+# Same normalisation as resolve_crop(): accents, spacing and case ignored.
+.crop_key <- function(s) tolower(.agrinutri_ascii_fold(gsub("\\s+", " ", trimws(s))))
+
 # ---- Translator functions ------------------------------------------
 
 #' @noRd
@@ -205,6 +228,11 @@ level_en2it <- c(
 #' match is found, so strings that already happen to be in the Italian
 #' canonical form pass through.
 #'
+#' For \code{kind = "crop"} the English crop names of the tables
+#' (\code{uptake_table$crop}, also \code{mas.table} and \code{crops.table})
+#' are tried first and give their \code{crop_it}; the short aliases of
+#' \code{crop_en2it} (e.g. \code{"Durum wheat"}) still work as a fallback.
+#'
 #' @param x Character (or character vector) of English aliases to
 #'   translate.
 #' @param kind One of \code{"crop"}, \code{"prev_crop"}, \code{"source"},
@@ -227,11 +255,19 @@ agrinutri_en2it <- function(x, kind = c("crop", "prev_crop", "source",
     modality_epoch = modality_epoch_en2it,
     level          = level_en2it)
   if (is.null(x)) return(x)
-  if (identical(kind, "crop")) x <- .canonicalize_legacy_crop_en(x)
+  if (identical(kind, "crop")) {
+    x <- .canonicalize_legacy_crop_en(x)
+    pairs <- .crop_pairs(); key_en <- .crop_key(pairs$crop)
+  }
   out <- character(length(x))
   lookup_names <- tolower(names(dict))
   for (i in seq_along(x)) {
     if (is.na(x[i]) || !nzchar(x[i])) { out[i] <- NA_character_; next }
+    if (identical(kind, "crop")) {
+      # canonical English table names first, then the legacy aliases
+      hit <- match(.crop_key(x[i]), key_en)
+      if (!is.na(hit)) { out[i] <- pairs$crop_it[hit]; next }
+    }
     hit <- match(tolower(as.character(x[i])), lookup_names)
     out[i] <- if (!is.na(hit)) unname(dict[[hit]]) else as.character(x[i])
   }
@@ -239,6 +275,13 @@ agrinutri_en2it <- function(x, kind = c("crop", "prev_crop", "source",
 }
 
 #' Translate an Italian agrinutri canonical key into its English alias
+#'
+#' For \code{kind = "crop"} the Italian name is looked up in the
+#' \code{crop_it} column of the crop tables (\code{uptake_table},
+#' \code{mas.table}, \code{crops.table}; spacing, accents and case are
+#' ignored) and the English \code{crop} name of that row is returned, so the
+#' result can be passed to \code{\link{N_balance}()} as is. The other kinds use
+#' the dictionaries in \code{\link{i18n}} (exact match).
 #' @param x Character vector of Italian canonical strings.
 #' @param kind One of \code{"crop"}, \code{"prev_crop"}, \code{"source"},
 #'   \code{"modality_epoch"}, \code{"level"}.
@@ -256,9 +299,14 @@ agrinutri_it2en <- function(x, kind = c("crop", "prev_crop", "source",
     modality_epoch = .make_it2en(modality_epoch_en2it),
     level          = .make_it2en(level_en2it))
   if (is.null(x)) return(x)
+  if (identical(kind, "crop")) { pairs <- .crop_pairs(); key_it <- .crop_key(pairs$crop_it) }
   out <- character(length(x))
   for (i in seq_along(x)) {
     if (is.na(x[i]) || !nzchar(x[i])) { out[i] <- NA_character_; next }
+    if (identical(kind, "crop")) {
+      hit <- match(.crop_key(x[i]), key_it)
+      if (!is.na(hit)) { out[i] <- pairs$crop[hit]; next }
+    }
     hit <- match(as.character(x[i]), names(dict))
     out[i] <- if (!is.na(hit)) unname(dict[[hit]]) else as.character(x[i])
   }

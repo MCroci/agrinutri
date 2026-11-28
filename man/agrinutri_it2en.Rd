@@ -19,7 +19,12 @@ agrinutri_it2en(
 A character vector of English aliases.
 }
 \description{
-Translate an Italian agrinutri canonical key into its English alias
+For \code{kind = "crop"} the Italian name is looked up in the
+\code{crop_it} column of the crop tables (\code{uptake_table},
+\code{mas.table}, \code{crops.table}; spacing, accents and case are
+ignored) and the English \code{crop} name of that row is returned, so the
+result can be passed to \code{\link{N_balance}()} as is. The other kinds use
+the dictionaries in \code{\link{i18n}} (exact match).
 }
 \examples{
 agrinutri_it2en("Mais trinciato classe 700", kind = "crop")

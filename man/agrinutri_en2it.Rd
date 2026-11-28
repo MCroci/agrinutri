@@ -28,6 +28,12 @@ Case-insensitive lookup in one of the agrinutri translation dictionaries
 match is found, so strings that already happen to be in the Italian
 canonical form pass through.
 }
+\details{
+For \code{kind = "crop"} the English crop names of the tables
+(\code{uptake_table$crop}, also \code{mas.table} and \code{crops.table})
+are tried first and give their \code{crop_it}; the short aliases of
+\code{crop_en2it} (e.g. \code{"Durum wheat"}) still work as a fallback.
+}
 \examples{
 agrinutri_en2it("Silage maize (class 700)",  kind = "crop")
 agrinutri_en2it("Maize stalks removed",       kind = "prev_crop")
