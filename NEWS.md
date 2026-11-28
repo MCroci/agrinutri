@@ -1,6 +1,6 @@
 # agrinutri News
 
-## Development version
+## Version 1.2.4 (2026-11-28)
 
 * `agrinutri_it2en(kind = "crop")` now takes the English name from the crop
   tables (`crop_it` -> `crop` of `uptake_table`, `mas.table`, `crops.table`)
