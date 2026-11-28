@@ -33,6 +33,13 @@ agrinutri_en2it(
 
 A character vector the same length as `x`.
 
+## Details
+
+For `kind = "crop"` the English crop names of the tables
+(`uptake_table$crop`, also `mas.table` and `crops.table`) are tried
+first and give their `crop_it`; the short aliases of `crop_en2it` (e.g.
+`"Durum wheat"`) still work as a fallback.
+
 ## Examples
 
 ``` r

@@ -19,7 +19,7 @@ re-used with a single translation step."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">agrinutri</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -92,6 +92,12 @@ are now a convenience for users who still want to pass Italian
 strings: <code><a href="agrinutri_en2it.html">agrinutri_en2it()</a></code> and <code><a href="agrinutri_it2en.html">agrinutri_it2en()</a></code>
 translate either direction. Most code bases do not need to call them
 any longer - the tables accept English strings natively.</p>
+<p>Crop names are translated from the <code>crop</code>/<code>crop_it</code> columns of
+the crop tables (<code>uptake_table</code>, <code>mas.table</code>,
+<code>crops.table</code>), not from <code>crop_en2it</code>: that dictionary only
+adds legacy short English aliases accepted by <code><a href="agrinutri_en2it.html">agrinutri_en2it()</a></code>
+(its names are not table keys, e.g. <code>"Durum wheat"</code> for
+<code>"Durum wheat (grain)"</code>).</p>
 <p>Five dictionaries are exported:
 <code>crop_en2it</code>, <code>prev_crop_en2it</code>, <code>source_en2it</code>,
 <code>modality_epoch_en2it</code> and <code>level_en2it</code>. The helpers
