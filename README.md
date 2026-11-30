@@ -1,4 +1,4 @@
-# agrinutri
+# agrinutri <img src="man/figures/logo.png" align="right" height="139" alt="agrinutri logo" />
 
 ![agrinutri: nutrient balances and variable-rate fertilisation planning at field scale](man/figures/agrinutri-banner.png)
 

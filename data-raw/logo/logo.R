@@ -39,3 +39,15 @@ D <- ggplot() + base("white", INK) + geom_rect(data = bars, aes(xmin = x - 0.06,
   name(INK)
 for (n in c("A", "B", "C", "D")) ggsave(sprintf("data-raw/logo/logo_%s.png", n), get(n), width = 60, height = 60, units = "mm", dpi = 400, bg = "transparent", device = ragg::agg_png)
 cat("logos written\n")
+
+# ---- final logo (variant B): pointy-top hexagon cropped to its bounding box -> man/figures/logo.png ----
+R0 <- 0.93                                                # hexagon radius, leaves room for the border
+gB <- fit(st_set_crs(rx[, "dose"], NA), size = 0.98, dy = 0.17)
+logo <- ggplot() + geom_polygon(data = hex(R0), aes(x, y), fill = INK, colour = "#4C86C6", linewidth = 2.6, linejoin = "mitre") +
+  geom_sf(data = gB, aes(fill = dose), colour = INK, linewidth = 0.3) +
+  scale_fill_gradientn(colours = viridisLite::mako(9, begin = 0.42, end = 0.95, direction = -1)) +
+  annotate("text", x = 0, y = -0.6, label = "agrinutri", colour = "white", family = "Arial", fontface = "bold", size = 6.1) +
+  coord_sf(xlim = c(-0.866, 0.866), ylim = c(-1, 1), expand = FALSE, datum = NA) + theme_void() +
+  theme(legend.position = "none", plot.margin = margin(0, 0, 0, 0))
+ggsave("man/figures/logo.png", logo, width = 51.96, height = 60, units = "mm", dpi = 300, bg = "transparent", device = ragg::agg_png)
+cat("logo.png written\n")
