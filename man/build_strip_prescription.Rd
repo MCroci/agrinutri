@@ -99,7 +99,9 @@ latitude it shrinks a 24 m width to about 17 m on the ground.)}
 }
 \value{
 An \code{sf} object of strip polygons with columns
-\code{strip_id}, \code{dose} (kg N ha\eqn{^{-1}}), \code{area_ha},
+\code{strip_id}, \code{pass} (machine pass, numbered across the field)
+and \code{cell} (position along the pass), \code{dose} (kg N
+ha\eqn{^{-1}}), \code{area_ha},
 \code{mean_vi} or \code{mean_nni} when available. CRS matches the
 input.
 }

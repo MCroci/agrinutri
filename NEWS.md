@@ -1,5 +1,15 @@
 # agrinutri News
 
+## Development version
+
+* New `design_strip_trial()`: adds an on-farm rate trial to a strip
+  prescription. Some machine passes become full-length strips at fixed rates,
+  in a randomised complete block design; the other cells are rescaled so that
+  the field mean stays at the balance dose, and the result is exported like
+  any prescription (ISOXML included).
+* `build_strip_prescription()` returns the machine pass (`pass`) and the
+  position along it (`cell`) of every cell.
+
 ## Version 1.2.4 (2026-11-28)
 
 * `agrinutri_it2en(kind = "crop")` now takes the English name from the crop

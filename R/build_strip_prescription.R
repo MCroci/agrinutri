@@ -97,7 +97,9 @@
 #'   latitude it shrinks a 24 m width to about 17 m on the ground.)
 #'
 #' @return An \code{sf} object of strip polygons with columns
-#'   \code{strip_id}, \code{dose} (kg N ha\eqn{^{-1}}), \code{area_ha},
+#'   \code{strip_id}, \code{pass} (machine pass, numbered across the field)
+#'   and \code{cell} (position along the pass), \code{dose} (kg N
+#'   ha\eqn{^{-1}}), \code{area_ha},
 #'   \code{mean_vi} or \code{mean_nni} when available. CRS matches the
 #'   input.
 #'
@@ -216,7 +218,7 @@ build_strip_prescription <- function(
     x_breaks <- c(bb$xmin - pad_x, bb$xmax + pad_x)
   }
 
-  polys <- list()
+  polys <- list(); pass_j <- integer(0); cell_i <- integer(0)
   for (j in seq_len(length(y_breaks) - 1)) {
     y_lo <- y_breaks[j]; y_hi <- y_breaks[j + 1]
     for (i in seq_len(length(x_breaks) - 1)) {
@@ -225,6 +227,7 @@ build_strip_prescription <- function(
         c(x_lo, y_lo), c(x_hi, y_lo),
         c(x_hi, y_hi), c(x_lo, y_hi),
         c(x_lo, y_lo))))
+      pass_j <- c(pass_j, j); cell_i <- c(cell_i, i)
     }
   }
   strips_rot_sfc <- sf::st_sfc(polys, crs = crs_metric)
@@ -233,11 +236,13 @@ build_strip_prescription <- function(
   strips_sfc <- rot(strips_rot_sfc, ab_azim, ctr)
   strips_sfc <- sf::st_set_crs(strips_sfc, crs_metric)
   strips <- sf::st_sf(strip_id = seq_along(strips_sfc),
+                      pass = pass_j, cell = cell_i,   # machine pass and position along it
                       geometry = strips_sfc)
   strips <- suppressWarnings(sf::st_intersection(strips, fld))
   strips <- strips[sf::st_geometry_type(strips) %in%
                     c("POLYGON", "MULTIPOLYGON"), , drop = FALSE]
   strips$strip_id <- seq_len(nrow(strips))
+  strips$pass <- match(strips$pass, sort(unique(strips$pass)))    # passes numbered 1..n across the field
   strips$area_ha  <- as.numeric(sf::st_area(strips)) / 1e4
 
   # --- Per-strip value sampling for variability methods ------------
