@@ -79,6 +79,11 @@ attr(ofe, "trial")
 weighted.mean(ofe$dose, ofe$area_ha)     # still 175
 \dontshow{\}) # examplesIf}
 }
+\references{
+Jin H, Shuvo Bakar K, Henderson BL, Bramley RGV, Gobbett DL (2021). An
+efficient geostatistical analysis tool for on-farm experiments targeted at localised
+treatment. Biosystems Engineering 205, 121-136. \doi{10.1016/j.biosystemseng.2021.02.009}
+}
 \seealso{
 \code{\link[=build_strip_prescription]{build_strip_prescription()}}, \code{\link[=export_prescription]{export_prescription()}}
 }

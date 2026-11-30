@@ -5,7 +5,7 @@
 suppressMessages({ library(ggplot2); library(patchwork); library(sf) })
 source("paper/softwarex/theme_swx.R")
 HERE <- "paper/softwarex/piacenza"
-KW <- Sys.getenv("KWASI_DATA", "C:/Users/michele.croci/Desktop/kwasi-data")
+KW <- Sys.getenv("KWASI_DATA", "C:/Users/michele.croci/Desktop/tessera-crop-mapping")
 
 bc <- read.csv(file.path(HERE, "data/n_by_crop_year.csv"))
 lump <- c("Soft wheat" = "Winter cereals", "Durum wheat" = "Winter cereals", "Barley" = "Winter cereals",

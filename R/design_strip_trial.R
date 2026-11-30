@@ -36,6 +36,9 @@
 #'   name, `NA` outside the trial) and `block` (replicate, `NA` outside the
 #'   trial). The attribute `"trial"` holds one row per trial strip (block, pass,
 #'   treatment, rate, area).
+#' @references Jin H, Shuvo Bakar K, Henderson BL, Bramley RGV, Gobbett DL (2021). An
+#'   efficient geostatistical analysis tool for on-farm experiments targeted at localised
+#'   treatment. Biosystems Engineering 205, 121-136. \doi{10.1016/j.biosystemseng.2021.02.009}
 #' @seealso [build_strip_prescription()], [export_prescription()]
 #' @export
 #' @examplesIf requireNamespace("sf", quietly = TRUE)

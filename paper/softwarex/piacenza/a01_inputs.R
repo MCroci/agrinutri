@@ -8,7 +8,7 @@
 # Output: paper/softwarex/piacenza/data/fields.rds (no field identifiers leave this folder)
 suppressMessages({ library(terra); library(sf) })
 HERE <- "paper/softwarex/piacenza"
-KW   <- Sys.getenv("KWASI_DATA", "C:/Users/michele.croci/Desktop/kwasi-data")
+KW   <- Sys.getenv("KWASI_DATA", "C:/Users/michele.croci/Desktop/tessera-crop-mapping")
 SOIL <- Sys.getenv("RER_SOIL", file.path("C:/Users/michele.croci/OneDrive - Università Cattolica del Sacro Cuore",
                    "rds/research/8. db-and-layer-soil-meteo-limits/soil-properties/rer"))
 GPKG <- file.path(KW, "uscita/pianura_piacenza.gpkg")

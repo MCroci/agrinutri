@@ -1,6 +1,6 @@
 # agrinutri News
 
-## Development version
+## Version 1.3.0 (2026-11-30)
 
 * New `design_strip_trial()`: adds an on-farm rate trial to a strip
   prescription. Some machine passes become full-length strips at fixed rates,

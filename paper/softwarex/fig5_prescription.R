@@ -1,6 +1,6 @@
-# Fig. 6: how the prescription map of plot P01 is built, step by step, on the real data
+# Fig. 5: how the prescription map of plot P01 is built, step by step, on the real data
 # (Sentinel-2 L2A of 21 July 2024, balance dose N* = 175 kg N/ha, bounds 140-210).
-# Run from the package root after fig6_data.R:  Rscript paper/softwarex/fig6_prescription.R
+# Run from the package root after fig5_data.R:  Rscript paper/softwarex/fig5_prescription.R
 suppressMessages({ library(terra); library(sf); library(ggplot2); library(patchwork); library(tidyterra) })
 pkgload::load_all(".", quiet = TRUE)
 source("paper/softwarex/theme_swx.R")
@@ -12,7 +12,7 @@ rx    <- st_read(file.path(D, "rs_rx.geojson"), quiet = TRUE)
 s2    <- rast(file.path(D, paste0("rs_s2_", SCENE, ".tif")))
 lai   <- rast(file.path(D, "rs_LAI.tif")); nni <- rast(file.path(D, "rs_NNI.tif"))
 fv <- vect(st_transform(field, crs(s2)))
-inner <- st_buffer(field, -10)                           # edge_buffer = 10 of fig6_data.R
+inner <- st_buffer(field, -10)                           # edge_buffer = 10 of fig5_data.R
 IN <- geom_sf(data = inner, fill = NA, colour = "grey15", linewidth = 0.25, linetype = "22", inherit.aes = FALSE)
 
 fr <- list(geom_sf(data = field, fill = NA, colour = "grey15", linewidth = 0.3, inherit.aes = FALSE),
@@ -80,5 +80,5 @@ p8 <- ggplot() + annotate("rect", xmin = 0, xmax = 1, ymin = 0, ymax = 1, fill =
 # the figure grows with the height/width ratio of the field (capped)
 bb <- st_bbox(field); asp <- min(max(as.numeric((bb["ymax"] - bb["ymin"]) / (bb["xmax"] - bb["xmin"])), 0.8), 1.7)
 fig <- wrap_plots(lapply(list(p1, p2, p3, p4, p5, p6, p7, p8), function(p) wrap_elements(full = p)), nrow = 2)
-save_fig(fig, "fig6_prescription", "double", 2 * (36 * asp + 24))
+save_fig(fig, "fig5_prescription", "double", 2 * (36 * asp + 24))
 cat("zone mean", round(m0, 1), "-> final mean", round(m1, 1), "| XML:", basename(xmlf), "\n")

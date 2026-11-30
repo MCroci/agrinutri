@@ -1,13 +1,13 @@
-# Fig. 3: farm balance with farm_balance() (diamonds: balance dose; crosses: dose_standard_N()) on a farm of satellite-delineated fields of the
+# Panel of Fig. 4 (farm): farm balance with farm_balance() (diamonds: balance dose; crosses: dose_standard_N()) on a farm of satellite-delineated fields of the
 # Piacenza plain (the nearest field of each crop around plot P01), crop year 2024.
 # Inputs per field as in Section 3.4: crop class 2024 (previous crop: class 2023), regional soil
 # maps 0-30 cm, ERA5 rainfall, ISTAT yields 2024. Run from the package root after
-# piacenza/a01_inputs.R:  Rscript paper/softwarex/fig3_farm.R
+# piacenza/a01_inputs.R:  Rscript paper/softwarex/part_farm.R
 suppressMessages({ library(sf); library(ggplot2); library(patchwork) })
 pkgload::load_all(".", quiet = TRUE)
 source("paper/softwarex/theme_swx.R")
 P <- "paper/softwarex/piacenza"
-KW <- Sys.getenv("KWASI_DATA", "C:/Users/michele.croci/Desktop/kwasi-data")
+KW <- Sys.getenv("KWASI_DATA", "C:/Users/michele.croci/Desktop/tessera-crop-mapping")
 Y <- 2024; FOCUS <- 5336    # plot P01: crop known in every year 2019-2026 (Figs. 3-5)
 
 fld  <- readRDS(file.path(P, "data/fields.rds"))

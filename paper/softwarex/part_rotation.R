@@ -1,8 +1,8 @@
-# Fig. 4: plot P01 (Figs. 2 and 4-6) through the rotation 2019-2026.
+# Panel of Fig. 4 (rotation): plot P01 (Figs. 2 and 4-6) through the rotation 2019-2026.
 # N balance terms, dose and maximum dose per year, with the October-January rainfall under each crop.
 # Crop class per year from the satellite crop maps (previous crop: class of the year before),
 # soil from the regional maps 0-30 cm, rainfall from ERA5, yields from ISTAT Piacenza.
-# Run from the package root after piacenza/a01_inputs.R:  Rscript paper/softwarex/fig4_p01_years.R
+# Run from the package root after piacenza/a01_inputs.R:  Rscript paper/softwarex/part_rotation.R
 suppressMessages({ library(sf); library(terra); library(ggplot2); library(patchwork); library(tidyterra) })
 pkgload::load_all(".", quiet = TRUE)
 source("paper/softwarex/theme_swx.R")
@@ -47,7 +47,7 @@ print(yr[, c("year", "class", "yield", "rain", "N", "MAS", "P2O5", "K2O")])
 EN <- c("mais" = "Maize", "cereali vernini" = "Winter cereals", "prato e medica" = "Alfalfa",
         "pomodoro" = "Processing tomato", "altre estive" = "Other summer crops")   # 2026: 9-class names
 yr$name <- ifelse(yr$class %in% names(EN), EN[yr$class], yr$class)
-yr$lab <- ifelse(is.na(yr$crop), paste0(yr$year, "\n(no estimate)"), paste0(yr$year, "\n", sub(" ", "\n", yr$name), "\n", round(yr$rain), " + ", round(yr$spring_rain), " mm"))  # crop, Oct-Jan + Feb rain
+yr$lab <- ifelse(is.na(yr$crop), paste0(yr$year, "\n(no estimate)"), paste0(yr$year, "\n", sub(" ", "\n", yr$name), "\n", round(yr$rain), "+", round(yr$spring_rain)))  # crop, Oct-Jan + Feb rain
 yr$lab <- factor(yr$lab, levels = yr$lab)
 tl <- reshape(yr[!is.na(yr$crop), c("lab", "A", "C", "D", "B", "E", "F", "G")], direction = "long",
               varying = c("A", "C", "D", "B", "E", "F", "G"), v.names = "kg",

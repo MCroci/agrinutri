@@ -1,5 +1,5 @@
 "method","min","max","mean"
-"Uniform",175,175,175
+"On-farm trial",140,210,175.002877686065
 "Calibration (inverse)",161,210,174.997689904558
 "Calibration (direct)",140,189,175.002310095442
 "NDVI quantile classes",143.8,210,174.982954187942

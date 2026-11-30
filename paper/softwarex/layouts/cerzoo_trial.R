@@ -1,7 +1,7 @@
 # Trial: the examples of the article on the CERZOO farm (crop year 2025), with its 10 m soil maps.
 # Needs the local presto-deploy data (see paper/sat/00_config.R). Run from the package root:
 #   SAT_SCENARIO=season Rscript paper/softwarex/layouts/cerzoo_trial.R
-# then fig6_prescription.R and fig7_strategies.R with SWX_DATA=paper/softwarex/data_cerzoo,
+# then fig5_prescription.R and fig6_strategies.R with SWX_DATA=paper/softwarex/data_cerzoo,
 # SWX_SCENE=20250613 and SWX_FIGDIR=paper/softwarex/layouts/cerzoo. Outputs stay local (gitignored).
 Sys.setenv(SAT_SCENARIO = "season")
 source("paper/sat/00_config.R")
@@ -69,7 +69,7 @@ pc <- ggplot() + geom_spatraster(data = N) + geom_sf(data = AOI, fill = NA, colo
   theme(legend.position = "bottom")
 save_fig(add_tags((pa | pc) / pb + plot_layout(heights = c(1, 1))) & theme(plot.tag.location = "margin"), "T1_farm_pixel", "double", 185, dir = OUT)
 
-# ---- data of the focus field for fig6_prescription.R and fig7_strategies.R --------------------
+# ---- data of the focus field for fig5_prescription.R and fig6_strategies.R --------------------
 S2B <- c("B02", "B03", "B04", "B05", "B06", "B07", "B08", "B8A", "B11", "B12")
 f <- AOI[AOI$field_id == FOCUS, ]; fa <- FIELDS[FIELDS$field_id == FOCUS, ]
 sc <- list.files(file.path(S2, fa$area_id), pattern = paste0("^S2_", SCENE), full.names = TRUE)[1]

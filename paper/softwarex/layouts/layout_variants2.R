@@ -10,7 +10,7 @@ put <- function(p, name, w, h) ggsave(file.path(OUT, paste0(name, ".png")), p, d
 mt <- theme(plot.tag.location = "margin")
 
 # ---- Fig. 2 E, F ---------------------------------------------------------------------------
-e <- run("fig3_farm.R")
+e <- run("part_farm.R")
 dd <- reshape(e$dose, idvar = "plot", timevar = "type", direction = "wide")
 names(dd) <- c("plot", "balance", "standard")
 dd$lab <- e$lab$name[match(dd$plot, e$lab$plot)]
@@ -27,7 +27,7 @@ ord$plot <- factor(ord$plot, levels = as.character(ordN$plot[order(ordN$N)]))
 put(add_tags(e$pa + (e$pb %+% ord) + plot_layout(widths = c(1, 1.3))), "fig2_F", 190, 72)
 
 # ---- Fig. 3 E, F ---------------------------------------------------------------------------
-e <- run("fig4_p01_years.R"); yk <- e$yk
+e <- run("part_rotation.R"); yk <- e$yk
 pE <- ggplot(yk, aes(lab)) +
   geom_col(aes(y = N, fill = "Balance dose"), width = 0.6) +
   geom_errorbar(aes(ymin = MAS, ymax = MAS, colour = "Crop maximum dose"), width = 0.7, linewidth = 0.7) +
@@ -79,7 +79,7 @@ ph <- ggplot(zn, aes(NNI)) + geom_histogram(aes(fill = zone), binwidth = 0.02, b
 put(add_tags(e$pb + ph + plot_layout(widths = c(1, 1.2))), "fig5_F", 160, 75)
 
 # ---- Fig. 6 E, F ---------------------------------------------------------------------------
-e <- run("fig7_strategies.R"); nm <- names(e$M)
+e <- run("fig6_strategies.R"); nm <- names(e$M)
 dm <- function(k) { g <- e$cells[, "geometry"]; g$d <- e$M[[k]] - e$Nstar
   ggplot(g) + geom_sf(aes(fill = d), colour = "white", linewidth = 0.05) +
     geom_sf(data = e$field, fill = NA, colour = "grey20", linewidth = 0.2) +
