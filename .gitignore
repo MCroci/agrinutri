@@ -46,3 +46,4 @@ paper/softwarex/layouts/*.png
 .playwright-mcp/
 paper/softwarex/data_cerzoo/
 paper/softwarex/layouts/cerzoo/
+paper/softwarex/*.zip
