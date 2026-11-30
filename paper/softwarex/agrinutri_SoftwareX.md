@@ -1,5 +1,5 @@
 ---
-title: "agrinutri: an R package for nutrient balances and variable-rate fertiliser prescriptions from Sentinel-2"
+title: "agrinutri: an R package for multi-scale nutrient balances and variable-rate fertiliser prescriptions"
 bibliography: references.bib
 link-citations: true
 ---
@@ -12,7 +12,7 @@ link-citations: true
 
 # Abstract
 
-Fertiliser doses are often set with a predictive nutrient balance, but most balance tools compute one field at a time and are not designed for scripted batch use. agrinutri is an open-source R package that computes the nitrogen, phosphorus and potassium balance for any number of fields, years or soil-map pixels, reports every term and keeps the coefficients as replaceable tables. A Sentinel-2 module redistributes the balance dose with the Nitrogen Nutrition Index into variable-rate prescriptions that keep its field mean. Advisors can thus produce traceable plans in batch, and researchers can use the recommended dose inside larger analyses. Examples follow one field from eight years of balances to an ISOXML prescription.
+Fertiliser doses are often set with a predictive nutrient balance, but most balance tools compute one field at a time and are not designed for scripted batch use. agrinutri is an open-source R package that computes the nitrogen, phosphorus and potassium balance for any number of fields, years or soil-map pixels, reports every term and keeps the coefficients as replaceable tables. A Sentinel-2 module redistributes the balance dose with the Nitrogen Nutrition Index into variable-rate prescriptions that keep its field mean. Advisors and researchers can thus run traceable plans in batch. Examples run the same balance on 17,332 fields of a plain, a farm, one field through its rotation and the cells of a prescription, including an on-farm rate trial.
 
 # Keywords
 
