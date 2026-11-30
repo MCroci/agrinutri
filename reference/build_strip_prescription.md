@@ -136,9 +136,10 @@ build_strip_prescription(
 
 ## Value
 
-An `sf` object of strip polygons with columns `strip_id`, `dose` (kg N
-ha\\^{-1}\\), `area_ha`, `mean_vi` or `mean_nni` when available. CRS
-matches the input.
+An `sf` object of strip polygons with columns `strip_id`, `pass`
+(machine pass, numbered across the field) and `cell` (position along the
+pass), `dose` (kg N ha\\^{-1}\\), `area_ha`, `mean_vi` or `mean_nni`
+when available. CRS matches the input.
 
 ## Details
 

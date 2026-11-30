@@ -156,5 +156,6 @@ if (nzchar(scene)) {
   stopifnot(inherits(maps$LAI, "SpatRaster"),
             file.exists(attr(maps, "paths")$LAI))
 }
+#> Warning: GDAL Message 1: S2_field001_20240711.tif: TIFFReadDirectory:Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
 # }
 ```

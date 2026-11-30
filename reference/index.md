@@ -106,6 +106,9 @@
 - [`crop_params_NNI()`](https://mcroci.github.io/agrinutri/reference/crop_params_NNI.md)
   : Crop-specific parameters for the Nitrogen Nutrition Index pipeline
 
+- [`design_strip_trial()`](https://mcroci.github.io/agrinutri/reference/design_strip_trial.md)
+  : Add an on-farm rate trial to a strip prescription
+
 - [`diagnose_N_status()`](https://mcroci.github.io/agrinutri/reference/diagnose_N_status.md)
   : Diagnose crop N status from biomass and N content (NNI classes)
 
