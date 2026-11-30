@@ -33,7 +33,7 @@
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/agrinutri-PK-and-distribution.html">N, P and K fertilization with agrinutri — DPI Emilia-Romagna 2026</a></li>
+<li><a class="dropdown-item" href="../articles/agrinutri-PK-and-distribution.html">N, P and K fertilization with agrinutri: DPI Emilia-Romagna 2026</a></li>
     <li><a class="dropdown-item" href="../articles/farm-and-prescription-map.html">Farm-level balance and strip-prescription map</a></li>
     <li><a class="dropdown-item" href="../articles/prescription-map-example.html">Prescription map worked example: NDVI, calibration curve, grid</a></li>
     <li><a class="dropdown-item" href="../articles/remote-sensing-diagnosis.html">Remote Sensing Diagnosis: multi-index VIs and Nitrogen Nutrition Index</a></li>
@@ -59,14 +59,13 @@
 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-
-      <h1>Nitrogen Fertilization Management with agrinutri: A Comprehensive Guide</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>Nitrogen Fertilization Management with agrinutri: A Comprehensive Guide</h1>
                         <h4 data-toc-skip class="author">Michele Croci,
 Stefano Amaducci</h4>
             
-            <h4 data-toc-skip class="date">2026-11-28</h4>
+            <h4 data-toc-skip class="date">2026-11-30</h4>
       
-      <small class="dont-index">Source: <a href="https://github.com/mcroci/agrinutri/blob/v1.2.4/vignettes/agrinutri.Rmd" class="external-link"><code>vignettes/agrinutri.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/mcroci/agrinutri/blob/master/vignettes/agrinutri.Rmd" class="external-link"><code>vignettes/agrinutri.Rmd</code></a></small>
       <div class="d-none name"><code>agrinutri.Rmd</code></div>
     </div>
 
@@ -1999,9 +1998,9 @@ your Sentinel‑2 or UAV NDVI layer.</p>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">3</span><span class="op">)</span>, mar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">2.5</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">ndvi_raster</span>, main <span class="op">=</span> <span class="st">"NDVI (example)"</span>, axes <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>             col <span class="op">=</span> <span class="fu">grDevices</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/grDevices/palettes.html" class="external-link">hcl.colors</a></span><span class="op">(</span><span class="fl">100</span>, <span class="st">"Greens"</span>, rev <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">n_rate_2pt</span>, main <span class="op">=</span> <span class="st">"N rate — 2-point (kg/ha)"</span>, axes <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span><span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">n_rate_2pt</span>, main <span class="op">=</span> <span class="st">"N rate, 2-point (kg/ha)"</span>, axes <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>             col <span class="op">=</span> <span class="fu">grDevices</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/grDevices/palettes.html" class="external-link">hcl.colors</a></span><span class="op">(</span><span class="fl">100</span>, <span class="st">"YlOrRd"</span>, rev <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">n_rate_3pt</span>, main <span class="op">=</span> <span class="st">"N rate — 3-point (kg/ha)"</span>, axes <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span><span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">n_rate_3pt</span>, main <span class="op">=</span> <span class="st">"N rate, 3-point (kg/ha)"</span>, axes <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>             col <span class="op">=</span> <span class="fu">grDevices</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/grDevices/palettes.html" class="external-link">hcl.colors</a></span><span class="op">(</span><span class="fl">100</span>, <span class="st">"YlOrRd"</span>, rev <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p><img src="agrinutri_files/figure-html/precision-ag-calibration-1.png" class="r-plt" alt="" width="960" style="display: block; margin: auto;"></p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">

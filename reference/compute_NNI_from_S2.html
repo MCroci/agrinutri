@@ -5,7 +5,7 @@ produce a pixel-level NNI map and the derived agronomic zones
 (deficient / optimal / excessive) in a single call."><meta property="og:description" content="Combines the outputs of estimate_biophysical with a crop-
 specific critical-N dilution curve (crop_params_NNI) to
 produce a pixel-level NNI map and the derived agronomic zones
-(deficient / optimal / excessive) in a single call."></head><body>
+(deficient / optimal / excessive) in a single call."><meta property="og:image" content="https://mcroci.github.io/agrinutri/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -25,7 +25,7 @@ produce a pixel-level NNI map and the derived agronomic zones
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/agrinutri-PK-and-distribution.html">N, P and K fertilization with agrinutri — DPI Emilia-Romagna 2026</a></li>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/agrinutri-PK-and-distribution.html">N, P and K fertilization with agrinutri: DPI Emilia-Romagna 2026</a></li>
     <li><a class="dropdown-item" href="../articles/farm-and-prescription-map.html">Farm-level balance and strip-prescription map</a></li>
     <li><a class="dropdown-item" href="../articles/prescription-map-example.html">Prescription map worked example: NDVI, calibration curve, grid</a></li>
     <li><a class="dropdown-item" href="../articles/remote-sensing-diagnosis.html">Remote Sensing Diagnosis: multi-index VIs and Nitrogen Nutrition Index</a></li>
@@ -42,9 +42,8 @@ produce a pixel-level NNI map and the derived agronomic zones
 </nav><div class="container template-reference-topic">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-
-      <h1>End-to-end Nitrogen Nutrition Index pipeline from Sentinel-2 L2A</h1>
-      <small class="dont-index">Source: <a href="https://github.com/mcroci/agrinutri/blob/v1.2.4/R/compute_NNI_from_S2.R" class="external-link"><code>R/compute_NNI_from_S2.R</code></a></small>
+      <img src="../logo.png" class="logo" alt=""><h1>End-to-end Nitrogen Nutrition Index pipeline from Sentinel-2 L2A</h1>
+      <small class="dont-index">Source: <a href="https://github.com/mcroci/agrinutri/blob/master/R/compute_NNI_from_S2.R" class="external-link"><code>R/compute_NNI_from_S2.R</code></a></small>
       <div class="d-none name"><code>compute_NNI_from_S2.Rd</code></div>
     </div>
 
@@ -158,12 +157,12 @@ see <code><a href="crop_params_NNI.html">crop_params_NNI</a></code>). \(W_{tha}\
 t DM ha\(^{-1}\).</p>
 <p>Two N-content pathways are supported:</p><ul><li><p><strong>Protein path</strong> (<code>cnc_layer = "CNC_Cprot"</code>, default).
 Uses the GPR retrieval trained on canopy N from protein content
-directly — the most internally consistent path, no extra
+directly: the most internally consistent path, no extra
 coefficient is needed.</p></li>
 <li><p><strong>Chlorophyll path</strong> (<code>cnc_layer = "CNC_Cab"</code>).
 Uses the canopy chlorophyll retrieval and multiplies it by a
 canopy-level N:Chl ratio \(k\) (default ~55-60, requires local
-calibration — see <code><a href="crop_params_NNI.html">crop_params_NNI</a></code>). Preferred only
+calibration; see <code><a href="crop_params_NNI.html">crop_params_NNI</a></code>). Preferred only
 when CNC_Cab is the best-trained model for the target crop or
 when the calibration work has already been done.</p></li>
 </ul></div>

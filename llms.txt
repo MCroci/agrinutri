@@ -180,7 +180,7 @@ citation("agrinutri")
 
 Michele Croci (maintainer), Giorgio Impollonia, Andrea Ferrarini, Andrea
 Fiorini, Manuele Ragazzi, Nicolaj Franceschi, Vincenzo Tabaglio, Stefano
-Amaducci — Department of Sustainable Crop Production (DI.PRO.VE.S.),
+Amaducci, Department of Sustainable Crop Production (DI.PRO.VE.S.),
 Università Cattolica del Sacro Cuore, Piacenza, Italy.
 
 ## License
@@ -440,7 +440,7 @@ MIT. See `LICENSE`.
 
 ### All vignettes
 
-- [N, P and K fertilization with agrinutri — DPI Emilia-Romagna
+- [N, P and K fertilization with agrinutri: DPI Emilia-Romagna
   2026](https://mcroci.github.io/agrinutri/articles/agrinutri-PK-and-distribution.md):
 - [Nitrogen Fertilization Management with agrinutri: A Comprehensive
   Guide](https://mcroci.github.io/agrinutri/articles/agrinutri.md):

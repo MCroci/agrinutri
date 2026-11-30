@@ -118,7 +118,7 @@ applies the calibration to every pixel and rescales the output so the
 area-weighted mean equals the balance target (mass-balance constraint).
 With `method = "calibration"` the two anchor points are taken
 automatically from the **empirical `min` / `max` of the NDVI raster**
-mapped to (`maxN`, `minN`) — i.e. the lowest-vigour pixels get the
+mapped to (`maxN`, `minN`), i.e. the lowest-vigour pixels get the
 highest dose and vice-versa. If you need to fix the anchors yourself
 (e.g. the field percentiles above, or values from your local
 calibration), use Option B with

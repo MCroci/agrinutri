@@ -1934,9 +1934,9 @@ op <- par(no.readonly = TRUE)
 par(mfrow = c(1, 3), mar = c(2, 2, 2.5, 1))
 terra::plot(ndvi_raster, main = "NDVI (example)", axes = FALSE,
              col = grDevices::hcl.colors(100, "Greens", rev = TRUE))
-terra::plot(n_rate_2pt, main = "N rate — 2-point (kg/ha)", axes = FALSE,
+terra::plot(n_rate_2pt, main = "N rate, 2-point (kg/ha)", axes = FALSE,
              col = grDevices::hcl.colors(100, "YlOrRd", rev = TRUE))
-terra::plot(n_rate_3pt, main = "N rate — 3-point (kg/ha)", axes = FALSE,
+terra::plot(n_rate_3pt, main = "N rate, 3-point (kg/ha)", axes = FALSE,
              col = grDevices::hcl.colors(100, "YlOrRd", rev = TRUE))
 ```
 

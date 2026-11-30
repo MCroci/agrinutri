@@ -2,7 +2,7 @@
 
 ### All vignettes
 
-- [N, P and K fertilization with agrinutri — DPI Emilia-Romagna
+- [N, P and K fertilization with agrinutri: DPI Emilia-Romagna
   2026](https://mcroci.github.io/agrinutri/articles/agrinutri-PK-and-distribution.md):
 - [Nitrogen Fertilization Management with agrinutri: A Comprehensive
   Guide](https://mcroci.github.io/agrinutri/articles/agrinutri.md):

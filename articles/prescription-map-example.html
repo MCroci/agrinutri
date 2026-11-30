@@ -33,7 +33,7 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/agrinutri-PK-and-distribution.html">N, P and K fertilization with agrinutri — DPI Emilia-Romagna 2026</a></li>
+<li><a class="dropdown-item" href="../articles/agrinutri-PK-and-distribution.html">N, P and K fertilization with agrinutri: DPI Emilia-Romagna 2026</a></li>
     <li><a class="dropdown-item" href="../articles/farm-and-prescription-map.html">Farm-level balance and strip-prescription map</a></li>
     <li><a class="dropdown-item" href="../articles/prescription-map-example.html">Prescription map worked example: NDVI, calibration curve, grid</a></li>
     <li><a class="dropdown-item" href="../articles/remote-sensing-diagnosis.html">Remote Sensing Diagnosis: multi-index VIs and Nitrogen Nutrition Index</a></li>
@@ -59,11 +59,10 @@
 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-
-      <h1>Prescription map worked example: NDVI, calibration curve, grid</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>Prescription map worked example: NDVI, calibration curve, grid</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/mcroci/agrinutri/blob/v1.2.4/vignettes/prescription-map-example.Rmd" class="external-link"><code>vignettes/prescription-map-example.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/mcroci/agrinutri/blob/master/vignettes/prescription-map-example.Rmd" class="external-link"><code>vignettes/prescription-map-example.Rmd</code></a></small>
       <div class="d-none name"><code>prescription-map-example.Rmd</code></div>
     </div>
 
@@ -180,7 +179,7 @@ target (mass-balance constraint). With
 <code>method = "calibration"</code> the two anchor points are taken
 automatically from the <strong>empirical <code>min</code> /
 <code>max</code> of the NDVI raster</strong> mapped to
-(<code>maxN</code>, <code>minN</code>) — i.e. the lowest-vigour pixels
+(<code>maxN</code>, <code>minN</code>), i.e. the lowest-vigour pixels
 get the highest dose and vice-versa. If you need to fix the anchors
 yourself (e.g. the field percentiles above, or values from your local
 calibration), use Option B with <code><a href="../reference/build_strip_prescription.html">build_strip_prescription()</a></code>

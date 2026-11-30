@@ -12,6 +12,7 @@
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Nutrient Balances and Variable-Rate Fertilisation Planning">
 <meta name="description" content="Calculates nitrogen, phosphorus (P2O5) and potassium (K2O) fertilisation requirements with crop nutrient balance and standard-dose methods, from the field to the farm and to each pixel of soil maps. All coefficients are editable data tables, so the balance can be re-parameterised for other regional guidelines; the default parameterisation is that of the Emilia-Romagna Integrated Production Guidelines (Disciplinari di Produzione Integrata, DPI 2026) and its reference tool Fert_Office (v1.26). The nitrogen balance accounts for crop demand, soil supply, leaching, immobilization, previous crop residues, current and previous organic fertilization and natural deposition. The package also provides soil texture and chemistry classifiers, maximum allowed nitrogen doses, Olsen P and exchangeable K availability classes, an organic plus mineral distribution plan with the Nitrates Directive check, end-of-cycle soil P and K estimation, farm and pixel-level spatial balances, a vegetation index engine for Sentinel-2 and drone imagery, Gaussian-process retrieval of canopy traits from Sentinel-2 Level-2A data, the Nitrogen Nutrition Index (Lemaire and Gastal, 1997), and variable-rate prescriptions (calibration ramp, Holland and Schepers sufficiency index, nutrition-index zones) constrained to the balance dose, with optional economic optimisation through Rquefts and export to machine formats. All coefficient tables are editable R objects, so the balance can be re-parameterized for other guidelines.">
 <meta property="og:description" content="Calculates nitrogen, phosphorus (P2O5) and potassium (K2O) fertilisation requirements with crop nutrient balance and standard-dose methods, from the field to the farm and to each pixel of soil maps. All coefficients are editable data tables, so the balance can be re-parameterised for other regional guidelines; the default parameterisation is that of the Emilia-Romagna Integrated Production Guidelines (Disciplinari di Produzione Integrata, DPI 2026) and its reference tool Fert_Office (v1.26). The nitrogen balance accounts for crop demand, soil supply, leaching, immobilization, previous crop residues, current and previous organic fertilization and natural deposition. The package also provides soil texture and chemistry classifiers, maximum allowed nitrogen doses, Olsen P and exchangeable K availability classes, an organic plus mineral distribution plan with the Nitrates Directive check, end-of-cycle soil P and K estimation, farm and pixel-level spatial balances, a vegetation index engine for Sentinel-2 and drone imagery, Gaussian-process retrieval of canopy traits from Sentinel-2 Level-2A data, the Nitrogen Nutrition Index (Lemaire and Gastal, 1997), and variable-rate prescriptions (calibration ramp, Holland and Schepers sufficiency index, nutrition-index zones) constrained to the balance dose, with optional economic optimisation through Rquefts and export to machine formats. All coefficient tables are editable R objects, so the balance can be re-parameterized for other guidelines.">
+<meta property="og:image" content="https://mcroci.github.io/agrinutri/logo.png">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -35,7 +36,7 @@
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="articles/agrinutri-PK-and-distribution.html">N, P and K fertilization with agrinutri — DPI Emilia-Romagna 2026</a></li>
+<li><a class="dropdown-item" href="articles/agrinutri-PK-and-distribution.html">N, P and K fertilization with agrinutri: DPI Emilia-Romagna 2026</a></li>
     <li><a class="dropdown-item" href="articles/farm-and-prescription-map.html">Farm-level balance and strip-prescription map</a></li>
     <li><a class="dropdown-item" href="articles/prescription-map-example.html">Prescription map worked example: NDVI, calibration curve, grid</a></li>
     <li><a class="dropdown-item" href="articles/remote-sensing-diagnosis.html">Remote Sensing Diagnosis: multi-index VIs and Nitrogen Nutrition Index</a></li>
@@ -57,8 +58,10 @@
 </nav><div class="container template-home">
 <div class="row">
   <main id="main" class="col-md-9"><div class="section level1">
-<div class="page-header"><h1 id="agrinutri">agrinutri<a class="anchor" aria-label="anchor" href="#agrinutri"></a>
-</h1></div>
+<div class="page-header">
+<img src="logo.png" class="logo" alt=""><h1 id="agrinutri-">agrinutri <a class="anchor" aria-label="anchor" href="#agrinutri-"></a>
+</h1>
+</div>
 <div class="float">
 <img src="reference/figures/agrinutri-banner.png" alt="agrinutri: nutrient balances and variable-rate fertilisation planning at field scale"><div class="figcaption">agrinutri: nutrient balances and variable-rate fertilisation planning at field scale</div>
 </div>
@@ -323,7 +326,7 @@
 <div class="section level2">
 <h2 id="authors">Authors<a class="anchor" aria-label="anchor" href="#authors"></a>
 </h2>
-<p>Michele Croci (maintainer), Giorgio Impollonia, Andrea Ferrarini, Andrea Fiorini, Manuele Ragazzi, Nicolaj Franceschi, Vincenzo Tabaglio, Stefano Amaducci — Department of Sustainable Crop Production (DI.PRO.VE.S.), Università Cattolica del Sacro Cuore, Piacenza, Italy.</p>
+<p>Michele Croci (maintainer), Giorgio Impollonia, Andrea Ferrarini, Andrea Fiorini, Manuele Ragazzi, Nicolaj Franceschi, Vincenzo Tabaglio, Stefano Amaducci, Department of Sustainable Crop Production (DI.PRO.VE.S.), Università Cattolica del Sacro Cuore, Piacenza, Italy.</p>
 </div>
 <div class="section level2">
 <h2 id="license">License<a class="anchor" aria-label="anchor" href="#license"></a>

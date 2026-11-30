@@ -180,7 +180,7 @@ citation("agrinutri")
 
 Michele Croci (maintainer), Giorgio Impollonia, Andrea Ferrarini, Andrea
 Fiorini, Manuele Ragazzi, Nicolaj Franceschi, Vincenzo Tabaglio, Stefano
-Amaducci — Department of Sustainable Crop Production (DI.PRO.VE.S.),
+Amaducci, Department of Sustainable Crop Production (DI.PRO.VE.S.),
 Università Cattolica del Sacro Cuore, Piacenza, Italy.
 
 ## License

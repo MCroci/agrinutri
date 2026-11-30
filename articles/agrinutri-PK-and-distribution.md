@@ -1,4 +1,4 @@
-# N, P and K fertilization with agrinutri — DPI Emilia-Romagna 2026
+# N, P and K fertilization with agrinutri: DPI Emilia-Romagna 2026
 
 ## Introduction
 
@@ -25,15 +25,15 @@ between planning and recording.
 
 ### Normative reference
 
-- **DPI Emilia-Romagna 2026** — General Rules, Annex 2 (balance method),
+- **DPI Emilia-Romagna 2026**: General Rules, Annex 2 (balance method),
   Annex 9 (maximum allowed doses), and the guide to mineral and organic
   fertilisation (N, P, K).
-- **Regional Regulation 2/2024** — MAS limits.
-- **Regional Regulation 3/2017** — agronomic use of livestock effluents
+- **Regional Regulation 2/2024**: MAS limits.
+- **Regional Regulation 3/2017**: agronomic use of livestock effluents
   and digestate.
-- **Nitrates Directive 91/676/EEC** — in nitrate vulnerable zones (ZVN),
+- **Nitrates Directive 91/676/EEC**: in nitrate vulnerable zones (ZVN),
   a limit of 170 kg N/ha/year from livestock effluents.
-- **Regulation (EU) 2021/2115** — minimum efficiency thresholds.
+- **Regulation (EU) 2021/2115**: minimum efficiency thresholds.
 
 ## Naming conventions
 
@@ -390,11 +390,11 @@ with the strategy depending on the soil Olsen class (the `strategy`
 field holds the DPI labels `"Arricchimento"`, `"Mantenimento"` and
 `"Riduzione"`, that is enrichment, maintenance and reduction):
 
-- **Very low / low**: enrichment — add $`B_1 = (22.9 -
+- **Very low / low**: enrichment, add $`B_1 = (22.9 -
   P_2O_5^{ppm}) \times w_{30cm}/1000 \times f_{imm}`$ where
   $`f_{imm}=1.6`$.
-- **Medium / high**: maintenance — apply A = crop removal.
-- **Very high**: reduction — A = 0.
+- **Medium / high**: maintenance, apply A = crop removal.
+- **Very high**: reduction, A = 0.
 
 ### Olsen classification
 
@@ -492,7 +492,7 @@ plot(
   clay_seq, h_seq, type = "s", lwd = 2,
   col = grDevices::hcl.colors(1, "Teal"),
   xlab = "Clay (%)",
-  ylab = expression("H — K leaching coefficient (kg K"[2]*"O/ha)"),
+  ylab = expression("H: K leaching coefficient (kg K"[2]*"O/ha)"),
   main = "K balance: clay-dependent leaching term (DPI step function)"
 )
 rug(c(2, 10, 18.5, 30), col = "gray55")
