@@ -89,12 +89,12 @@ Two N-content pathways are supported:
 \itemize{
 \item \strong{Protein path} (\code{cnc_layer = "CNC_Cprot"}, default).
 Uses the GPR retrieval trained on canopy N from protein content
-directly — the most internally consistent path, no extra
+directly: the most internally consistent path, no extra
 coefficient is needed.
 \item \strong{Chlorophyll path} (\code{cnc_layer = "CNC_Cab"}).
 Uses the canopy chlorophyll retrieval and multiplies it by a
 canopy-level N:Chl ratio \eqn{k} (default ~55-60, requires local
-calibration — see \code{\link{crop_params_NNI}}). Preferred only
+calibration; see \code{\link{crop_params_NNI}}). Preferred only
 when CNC_Cab is the best-trained model for the target crop or
 when the calibration work has already been done.
 }

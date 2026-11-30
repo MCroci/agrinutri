@@ -88,7 +88,7 @@
   `nfert_to_quefts_*()` -> `agrinutri_to_quefts_*()`, `nfert_crop_pars_quefts()` ->
   `agrinutri_crop_pars_quefts()`. Entries below keep the old name.
 
-## Version 1.0.0 (2026-10-14) — validated against Fert_Office v1.26
+## Version 1.0.0 (2026-10-14): validated against Fert_Office v1.26
 
 This release aligns every term of the nitrogen, phosphorus and potassium
 balances with the regional reference tool Fert_Office v1.26 (DPI 2026) and
@@ -205,14 +205,14 @@ were exact only for the sample field shipped with Fert_Office.
   Zenodo) and `LICENSE.md` with the full MIT text.
 * The README describes the whole package, with examples that run as written.
 
-## Version 0.14.2 (2026-07-03) — Sentinel-2 biophysical scaling fixed
+## Version 0.14.2 (2026-07-03): Sentinel-2 biophysical scaling fixed
 
 ### Fixes
 
 * `estimate_biophysical()`: the default reflectance scaling no longer applies
   the Baseline-04.00 `BOA_ADD_OFFSET` (`apply_offset` now defaults to `FALSE`).
-  The bundled scenes — and most analysis-ready L2A products (Copernicus
-  harmonized, Google Earth Engine `HARMONIZED`, sen2r) — already store
+  The bundled scenes, and most analysis-ready L2A products (Copernicus
+  harmonized, Google Earth Engine `HARMONIZED`, sen2r), already store
   offset-applied surface reflectance × 10000, which is the 0–1 range the bundled
   GPR models were trained on (per-band training means 0.04–0.41) and the same
   convention `compute_vi()` uses. The old `apply_offset = TRUE` default
@@ -231,7 +231,7 @@ were exact only for the sample field shipped with Fert_Office.
 * `data-raw/run_nni_timeseries.R`: its `apply_offset` default is aligned to
   `FALSE` to match the corrected pipeline.
 
-## Version 0.14.1 (2026-06-30) — QUEFTS coupling fixed + cleaner build
+## Version 0.14.1 (2026-06-30): QUEFTS coupling fixed + cleaner build
 
 ### Fixes
 
@@ -267,7 +267,7 @@ were exact only for the sample field shipped with Fert_Office.
   removing the "non-standard files at top level" `R CMD check` NOTE and trimming
   the build size.
 
-## Version 0.13.3 (2026-05-09) — Forg aligned with DPI when texture omitted
+## Version 0.13.3 (2026-05-09): Forg aligned with DPI when texture omitted
 
 ### Fixes
 
@@ -281,7 +281,7 @@ were exact only for the sample field shipped with Fert_Office.
 
 ### farm_balance
 
-* Reads optional column **`organic_previous_year_N`** (kg N ha⁻¹, DPI term **F**) and passes it to `N_balance()`. **`farm_balance()` documentation** for **`forg_quantity`** now matches **`N_balance()`** (current-year organic material dose, m³/ha or t/ha — not kg N/ha).
+* Reads optional column **`organic_previous_year_N`** (kg N ha⁻¹, DPI term **F**) and passes it to `N_balance()`. **`farm_balance()` documentation** for **`forg_quantity`** now matches **`N_balance()`** (current-year organic material dose, m³/ha or t/ha: not kg N/ha).
 
 ## Version 0.13.2 (2026-05-09) - Leaching C1/C2 vs Fert_Office C&D
 

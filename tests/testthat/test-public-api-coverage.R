@@ -3,7 +3,7 @@
 # computed quantities are checked for structure and plausible ranges.
 
 # ---------------------------------------------------------------------------
-# get_MAS() / check_MAS() — DPI Allegato 9 benchmark (Reg. reg. 2/2024)
+# get_MAS() / check_MAS(): DPI Allegato 9 benchmark (Reg. reg. 2/2024)
 # ---------------------------------------------------------------------------
 test_that("get_MAS returns DPI 2026 MAS values (Fert_Office v1.26 MAS sheet)", {
   # Column "MAS" of Fert_Office v1.26 (Reg. reg. 2/2024), not "teorico massimo"
@@ -70,7 +70,7 @@ test_that("check_MAS treats a crop with no MAS_N as compliant", {
 })
 
 # ---------------------------------------------------------------------------
-# farm_balance() — enrich an sf farm with N_target / MAS_cap / N_total_kg
+# farm_balance(): enrich an sf farm with N_target / MAS_cap / N_total_kg
 # ---------------------------------------------------------------------------
 test_that("farm_balance enriches the bundled example farm", {
   skip_if_not_installed("sf")
@@ -94,7 +94,7 @@ test_that("farm_balance enriches the bundled example farm", {
 })
 
 # ---------------------------------------------------------------------------
-# compute_vi() — vegetation-index engine (terra SpatRaster)
+# compute_vi(): vegetation-index engine (terra SpatRaster)
 # ---------------------------------------------------------------------------
 test_that("compute_vi computes the correct NDVI from known bands", {
   skip_if_not_installed("terra")
@@ -138,7 +138,7 @@ test_that("diagnose_N_status returns the three NNI classes", {
 })
 
 # ---------------------------------------------------------------------------
-# variable_rate_N() — agronomic mean preserved, MAS cap respected
+# variable_rate_N(): agronomic mean preserved, MAS cap respected
 # ---------------------------------------------------------------------------
 test_that("variable_rate_N preserves the field mean and respects the MAS cap", {
   skip_if_not_installed("terra")
@@ -163,7 +163,7 @@ test_that("variable_rate_N preserves the field mean and respects the MAS cap", {
 })
 
 # ---------------------------------------------------------------------------
-# spatial_N_balance() — pixel-wise balance to a SpatRaster
+# spatial_N_balance(): pixel-wise balance to a SpatRaster
 # ---------------------------------------------------------------------------
 test_that("spatial_N_balance returns a SpatRaster with an N_to_apply layer", {
   skip_if_not_installed("terra")
@@ -195,7 +195,7 @@ test_that("spatial_N_balance returns a SpatRaster with an N_to_apply layer", {
 })
 
 # ---------------------------------------------------------------------------
-# dose_standard_PK() — Scheda a dose Standard P/K
+# dose_standard_PK(): Scheda a dose Standard P/K
 # ---------------------------------------------------------------------------
 test_that("dose_standard_PK returns finite base/final P and K doses", {
   res <- dose_standard_PK(crop = "Grano duro (pianta intera)",

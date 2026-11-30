@@ -32,7 +32,7 @@ R package; Nutrient balance; Fertilisation planning; Nitrogen; Precision agricul
 | C4 | Legal code license | MIT License |
 | C5 | Code versioning system used | git |
 | C6 | Software code languages, tools and services used | R |
-| C7 | Compilation requirements, operating environments and dependencies | R ≥ 4.0; imports terra; optional (Suggests): sf, jsonlite, xml2, Rquefts, geodata, shiny, shinyjs, DT, ggplot2, patchwork, leaflet; tested on Windows, macOS and Linux |
+| C7 | Compilation requirements, operating environments and dependencies | R ≥ 4.0; imports terra; optional (Suggests): sf, jsonlite, xml2, Rquefts, limSolve, geodata, shiny, shinyjs, DT, ggplot2, patchwork, leaflet; tested on Windows, macOS and Linux |
 | C8 | If available, link to developer documentation/manual | https://mcroci.github.io/agrinutri/ |
 | C9 | Support email for questions | michele.croci@unicatt.it |
 
@@ -75,15 +75,15 @@ Table: Table 1. Main functionalities of agrinutri 1.2.3.
 | Coefficient tables | 38 datasets; `agrinutri_tables()` replaces any of them for the session |
 | Export and interface | `export_prescription()` (ISOXML, Shapefile, GeoJSON, KML, GeoPackage, John Deere, Trimble), `run_app()` |
 
-`run_app()` opens a Shiny interface that runs the same functions without code, from the balance of one field to the farm map and the prescription (Fig. 2).
-
-![Fig. 2. The Shiny interface (`run_app()`), nitrogen balance tab with the inputs of plot P01 in 2024 (left) and the balance as a waterfall from crop demand A to the net mineral N dose of 175 kg N ha^−1^ (Section 3.2), with the crop maximum dose (dashed).](figures/fig2_app.png){width=16cm}
-
 The P~2~O~5~ and K~2~O balances follow the same structure. Their doses depend on the availability class of Olsen P and exchangeable K for the texture group: enrichment, maintenance or reduction, with a carbonate-dependent P immobilisation factor and a clay-dependent K leaching term.
 
 The remote-sensing module goes from a Sentinel-2 Level-2A scene to a nitrogen diagnosis. `estimate_biophysical()` is an R port of the Sentinel-2 Level-2A Gaussian-process regression models of the pyeogpr library [@kovacs2025; @estevez2022], a retrieval approach reviewed by Verrelst et al. [-@verrelst2015]. It estimates leaf area index, leaf dry matter, chlorophyll and canopy nitrogen content, and processes rasters in blocks so that whole tiles fit in memory. `compute_NNI_from_S2()` combines these traits into the NNI, the ratio of actual to critical N concentration along the critical dilution curve of the species [@lemaire1997; @plenet1999]. The same call classes the map into deficient (< 0.9), optimal and luxury (> 1.1) zones [@houles2007]; `diagnose_N_status()` does the same from measured N content and biomass.
 
 The variable-rate functions turn a vegetation index, such as the normalised difference vegetation index (NDVI), or an NNI map into rates with a calibration ramp, the sufficiency index of Holland and Schepers [-@holland2010], quantile classes or NNI zones. Whatever the method, the rates are rescaled so that their area-weighted mean equals the balance dose N\* within user bounds: the map changes where nitrogen goes, not how much. `build_strip_prescription()` tiles a field along the A–B line of the machine, in the local UTM zone so that working width and cell length are true ground distances.
+
+`run_app()` opens a Shiny interface that runs the same functions without code, from the balance of one field to the farm map and the prescription (Fig. 2).
+
+![Fig. 2. The Shiny interface (`run_app()`), nitrogen balance tab with the inputs of plot P01 in 2024 (left) and the balance as a waterfall from crop demand A to the net mineral N dose of 175 kg N ha^−1^ (Section 3.2), with the crop maximum dose (dashed).](figures/fig2_app.png){width=16cm}
 
 ## 2.3. Quality assurance
 

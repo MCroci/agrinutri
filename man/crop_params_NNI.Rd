@@ -20,7 +20,7 @@ canonical \code{crop} name.
 This function returns the default parameters used by the remote-sensing
 NNI pipeline (\code{\link{compute_NNI_from_S2}}) for a given crop. Values
 are taken from the peer-reviewed literature and represent first-guess
-defaults — they almost always require local recalibration before
+defaults: they almost always require local recalibration before
 operational use (see the \emph{Calibration caveats} section below).
 }
 \section{Parameters}{
