@@ -1,5 +1,5 @@
 ---
-title: "agrinutri: an R package for multi-scale nutrient balances, variable-rate fertiliser prescriptions and their emissions"
+title: "agrinutri: an R package for multi-scale nutrient balances and variable-rate fertiliser prescriptions"
 bibliography: references.bib
 link-citations: true
 ---
@@ -99,7 +99,7 @@ The variable-rate functions turn a vegetation index, such as the normalised diff
 
 ## 2.3. Quality assurance
 
-The default coefficients follow the regional guidelines, and the documentation lists where the implementation departs from the printed text, for example in the mineralisation rates of sandy soils. The test suite covers every balance term, the crop maximum dose checks, the exact mass balance of the prescriptions, the emission calculations and the export formats, and runs on Windows, macOS and Linux through continuous integration.
+The default coefficients follow the regional guidelines, and the documentation lists where the implementation departs from the printed text, for example in the mineralisation rates of sandy soils. The test suite covers every balance term, the crop maximum dose checks, the exact mass balance of the prescriptions, the emission calculations and the export formats, and runs on Windows, macOS and Linux through continuous integration; it also checks every N, P and K term against the values that the reference spreadsheet of the guidelines (Fert_Office v1.26) computes for 400 random field scenarios, within 10^−6^ kg ha^−1^.
 
 # 3. Illustrative examples
 
