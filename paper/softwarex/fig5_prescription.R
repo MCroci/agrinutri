@@ -79,6 +79,6 @@ p8 <- ggplot() + annotate("rect", xmin = 0, xmax = 1, ymin = 0, ymax = 1, fill =
 # each panel in its own equal cell, so titles and legends never overlap whatever the shape of the field;
 # the figure grows with the height/width ratio of the field (capped)
 bb <- st_bbox(field); asp <- min(max(as.numeric((bb["ymax"] - bb["ymin"]) / (bb["xmax"] - bb["xmin"])), 0.8), 1.7)
-fig <- wrap_plots(lapply(list(p1, p2, p3, p4, p5, p6, p7, p8), function(p) wrap_elements(full = p)), nrow = 2)
+fig <- wrap_plots(lapply(list(p1, p2, p3, p4, p5, p6, p7), function(p) wrap_elements(full = p)), nrow = 2)   # p8 (ISOXML excerpt) left out of the figure
 save_fig(fig, "fig5_prescription", "double", 2 * (36 * asp + 24))
 cat("zone mean", round(m0, 1), "-> final mean", round(m1, 1), "| XML:", basename(xmlf), "\n")

@@ -58,7 +58,6 @@ M <- list("On-farm trial" = ofe$dose,
           "Calibration (inverse)" = strip("calibration", TRUE)$dose,
           "Calibration (direct)" = strip("calibration", FALSE)$dose,
           "NDVI quantile classes" = strip("classes", TRUE)$dose,
-          "NNI zones" = strip("nni")$dose,
           "Holland-Schepers" = .preserve_mean(zonal(hs_r), as.numeric(st_area(cells)), Nstar, lo, hi))  # cell means rescaled like the pixels
 mm <- do.call(rbind, lapply(names(M), function(k) {
   g <- cells[, "geometry"]; g$dose <- M[[k]]; g$method <- k; g }))

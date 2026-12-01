@@ -26,6 +26,16 @@ for name in ("Source Code", "Verbatim Char"):
         rfonts.set(qn(attr), "Consolas")
     if name == "Source Code":
         st.paragraph_format.alignment = 0  # left, not justified
+# table cells (pandoc style "Compact"): left-aligned, slightly smaller, so short cells are not stretched
+from docx.enum.style import WD_STYLE_TYPE
+try:
+    cp = doc.styles["Compact"]
+except KeyError:
+    cp = doc.styles.add_style("Compact", WD_STYLE_TYPE.PARAGRAPH)
+    cp.base_style = doc.styles["Normal"]
+cp.paragraph_format.alignment = 0
+cp.paragraph_format.space_before = cp.paragraph_format.space_after = Pt(1)
+cp.font.size = Pt(10)
 # explicit A4 page with 2.5 cm margins: pandoc reads the text width (16 cm) from here to size figures
 from docx.shared import Cm
 for sec in doc.sections:
