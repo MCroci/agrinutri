@@ -45,12 +45,12 @@
 }
 
 # Palette matching the scientific article
-.C_ADD_DARK   <- "#C0392B"
-.C_ADD_FILL   <- "#F2D7D5"
-.C_GREEN_DARK <- "#2F7A44"
-.C_GREEN_FILL <- "#D5ECDB"
-.C_BLUE_DARK  <- "#1F4E79"
-.C_BLUE_FILL  <- "#D5E4F0"
+.C_ADD_DARK   <- "#C2452D"
+.C_ADD_FILL   <- "#FBE7E2"
+.C_GREEN_DARK <- "#0F7378"
+.C_GREEN_FILL <- "#DDF3EC"
+.C_BLUE_DARK  <- "#2F5E9E"
+.C_BLUE_FILL  <- "#E3ECF8"
 .C_GOLD       <- "#C08A3C"
 .C_GREY       <- "#888888"
 

@@ -1,5 +1,12 @@
 # agrinutri News
 
+## Development version
+
+* Shiny app restyled: Bootstrap 5 theme (bslib) with the logo's palette,
+  Manrope font, white navigation bar with pill tabs, softer cards and tinted
+  result tiles, the logo in the header and as favicon; the research-mode switch
+  floats at the bottom right on phones. Layout and functions are unchanged.
+
 ## Version 1.3.0 (2026-11-30)
 
 * New `design_strip_trial()`: adds an on-farm rate trial to a strip

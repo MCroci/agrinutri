@@ -1,185 +1,175 @@
-/* agrinutri Shiny app -- custom styling.
-   Follows the same palette as the scientific article:
-     dark green  #2F7A44  (brand / balance reduces N)
-     dark red    #C0392B  (balance adds to N / warnings)
-     dark blue   #1F4E79  (informational accents)
-*/
+/* agrinutri Shiny app: fresh, light look (Bootstrap 5 via bslib; fonts and base colours in app.R).
+   Palette from the logo: ink #10233A, teal #0F7378, mint #DDF3EC, navy-blue #2F5E9E, coral #C2452D. */
 
 :root {
-  --agrinutri-green-dark: #2F7A44;
-  --agrinutri-green-soft: #D5ECDB;
-  --agrinutri-red-dark:   #C0392B;
-  --agrinutri-red-soft:   #F2D7D5;
-  --agrinutri-blue-dark:  #1F4E79;
-  --agrinutri-blue-soft:  #D5E4F0;
-  --agrinutri-gold:       #C08A3C;
-  --agrinutri-grey-soft:  #F5F5F5;
-  --agrinutri-grey-mid:   #BFBFBF;
-  --agrinutri-grey-dark:  #333333;
+  --ag-ink:        #10233A;
+  --ag-ink-soft:   #4A5B6E;
+  --ag-teal:       #0F7378;
+  --ag-teal-deep:  #0A5A5E;
+  --ag-mint:       #DDF3EC;
+  --ag-mint-deep:  #B8E5D3;
+  --ag-blue:       #2F5E9E;
+  --ag-blue-soft:  #E3ECF8;
+  --ag-coral:      #C2452D;
+  --ag-coral-soft: #FBE7E2;
+  --ag-gold:       #9A6512;
+  --ag-gold-soft:  #FDF3E1;
+  --ag-canvas:     #F3F6F5;
+  --ag-line:       #E3E9E7;
+  --ag-shadow:     0 1px 2px rgba(16, 35, 58, 0.04), 0 8px 24px rgba(16, 35, 58, 0.06);
 }
 
-/* --- Global layout --- */
+/* --- Page --- */
 body {
-  background: var(--agrinutri-grey-soft);
-  color: var(--agrinutri-grey-dark);
-  font-family: "Inter", "Segoe UI", Arial, sans-serif;
-  font-size: 14px;
+  background: var(--ag-canvas);
+  color: var(--ag-ink);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
 }
+::selection { background: var(--ag-mint-deep); color: var(--ag-ink); }
+* { scrollbar-color: #C3CFCB transparent; scrollbar-width: thin; }
+.container-fluid { padding: 20px 28px 32px; }
+h1, h2, h3, h4, h5 { color: var(--ag-ink); letter-spacing: -0.02em; }
+h3 { font-weight: 800; font-size: 1.45rem; }
+h4 { font-weight: 700; font-size: 1.08rem; margin-top: 1.4rem; }
+a { color: var(--ag-teal); text-underline-offset: 3px; }
+a:hover { color: var(--ag-teal-deep); }
+:focus-visible { outline: 3px solid rgba(15, 115, 120, 0.35); outline-offset: 2px; }
 
-.container-fluid {
-  padding: 12px 24px 24px 24px;
+/* --- Navbar: white bar, pill tabs --- */
+.navbar {
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: saturate(160%) blur(10px);
+  box-shadow: 0 1px 0 var(--ag-line), 0 6px 20px rgba(16, 35, 58, 0.05);
+  padding: 8px 20px;
+  position: sticky; top: 0; z-index: 1020;
 }
+.agrinutri-brand { display: flex; align-items: center; gap: 10px; }
+.agrinutri-brand-name { font-weight: 800; font-size: 1.25rem; letter-spacing: -0.03em; color: var(--ag-ink); }
+.agrinutri-brand-version {
+  font-size: 0.72rem; font-weight: 600; color: var(--ag-teal);
+  background: var(--ag-mint); border-radius: 999px; padding: 2px 8px;
+}
+.navbar .nav-link {
+  color: var(--ag-ink-soft) !important; font-weight: 600; font-size: 0.92rem;
+  border-radius: 999px; padding: 7px 14px !important; margin: 0 2px;
+  transition: background-color .2s ease, color .2s ease;
+}
+.navbar .nav-link:hover { background: var(--ag-mint); color: var(--ag-teal-deep) !important; }
+.navbar .nav-link.active, .navbar .nav-link.active:focus {
+  background: var(--ag-teal); color: #fff !important;
+  box-shadow: 0 4px 12px rgba(15, 115, 120, 0.28);
+}
+.navbar .nav-link .fa, .navbar .nav-link .fas, .navbar .nav-link svg { margin-right: 6px; opacity: .85; }
 
-/* --- Navbar --- */
-.navbar-default {
-  background-color: var(--agrinutri-green-dark);
-  border-color: #1F5B30;
-}
-.navbar-default .navbar-brand,
-.navbar-default .navbar-nav > li > a { color: #fff !important; }
-.navbar-default .navbar-nav > .active > a,
-.navbar-default .navbar-nav > .active > a:focus,
-.navbar-default .navbar-nav > .active > a:hover,
-.navbar-default .navbar-nav > li > a:hover {
-  background-color: rgba(255,255,255,0.18);
-  color: #fff !important;
-}
-
-/* Mode toggle in the navbar */
+/* Research-mode switch, top right */
 .agrinutri-mode-toggle {
-  background: rgba(255,255,255,0.15);
-  padding: 4px 10px;
-  border-radius: 4px;
-  z-index: 1030;
-  color: #fff !important;
+  background: var(--ag-gold-soft); border-radius: 999px; padding: 4px 14px;
+  z-index: 1030; box-shadow: var(--ag-shadow);
 }
-.agrinutri-mode-toggle .checkbox label { color: #fff !important; }
+.agrinutri-mode-toggle .checkbox, .agrinutri-mode-toggle .form-group { margin: 0; }
+.agrinutri-mode-toggle label { color: var(--ag-gold) !important; font-weight: 700; font-size: 0.85rem; }
 
 /* --- Cards --- */
 .agrinutri-card {
-  background: #fff;
-  border: 1px solid #E2E2E2;
-  border-radius: 8px;
-  padding: 18px 22px;
-  margin-bottom: 18px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  background: #fff; border: 0; border-radius: 16px;
+  padding: 22px 26px; margin-bottom: 20px; box-shadow: var(--ag-shadow);
 }
+.agrinutri-card h3 { margin-top: 0; }
+.agrinutri-card > h3:first-child { margin-bottom: 1rem; }
 
-.agrinutri-card h3 { margin-top: 0; color: var(--agrinutri-green-dark); }
-.agrinutri-card h4 { margin-top: 18px; color: var(--agrinutri-grey-dark); }
-
-/* --- Research overrides box --- */
+/* --- Research overrides --- */
 .agrinutri-research-box {
-  border: 2px dashed var(--agrinutri-gold);
-  background: #FDF7E7;
-  padding: 12px 16px;
-  border-radius: 6px;
-  margin: 12px 0 6px 0;
+  border: 1px dashed #D9B36E; background: var(--ag-gold-soft);
+  padding: 14px 18px; border-radius: 12px; margin: 14px 0 6px;
 }
-.agrinutri-research-box h4 { color: var(--agrinutri-gold); margin-top: 0; }
+.agrinutri-research-box h4 { color: var(--ag-gold); margin-top: 0; }
 
-/* --- KPI boxes --- */
-.agrinutri-kpi-row {
-  display: flex; gap: 10px; flex-wrap: wrap;
-  margin-bottom: 12px;
-}
+/* --- KPI tiles: tinted, no side stripe --- */
+.agrinutri-kpi-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
 .agrinutri-kpi {
-  flex: 1 1 0;
-  min-width: 100px;
-  background: var(--agrinutri-blue-soft);
-  border-left: 4px solid var(--agrinutri-blue-dark);
-  padding: 10px 14px;
-  border-radius: 4px;
-  display: flex; flex-direction: column;
+  flex: 1 1 0; min-width: 120px; background: var(--ag-blue-soft);
+  border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column;
 }
 .agrinutri-kpi-value {
-  font-size: 22px; font-weight: 700; color: var(--agrinutri-blue-dark);
+  font-size: 1.75rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1;
+  color: var(--ag-blue); font-variant-numeric: tabular-nums;
 }
-.agrinutri-kpi-label {
-  font-size: 12px; color: var(--agrinutri-grey-dark); opacity: 0.8;
-  margin-top: 2px;
-}
+.agrinutri-kpi-label { font-size: 0.8rem; font-weight: 600; color: var(--ag-ink-soft); margin-top: 4px; }
+.agrinutri-kpi.kpi-deficient { background: var(--ag-coral-soft); }
+.agrinutri-kpi.kpi-deficient .agrinutri-kpi-value { color: var(--ag-coral); }
+.agrinutri-kpi.kpi-optimal { background: var(--ag-mint); }
+.agrinutri-kpi.kpi-optimal .agrinutri-kpi-value { color: var(--ag-teal-deep); }
+.agrinutri-kpi.kpi-excessive { background: var(--ag-blue-soft); }
+.agrinutri-kpi.kpi-excessive .agrinutri-kpi-value { color: var(--ag-blue); }
 
 /* --- Alerts --- */
-.agrinutri-alert {
-  border-radius: 6px;
-  padding: 10px 14px;
-  margin: 8px 0;
-  border-left: 4px solid;
-}
-.agrinutri-alert-ok   { background: var(--agrinutri-green-soft);
-                    border-left-color: var(--agrinutri-green-dark); }
-.agrinutri-alert-warn { background: var(--agrinutri-red-soft);
-                    border-left-color: var(--agrinutri-red-dark); }
-.agrinutri-alert-info { background: var(--agrinutri-blue-soft);
-                    border-left-color: var(--agrinutri-blue-dark); }
+.agrinutri-alert { border-radius: 12px; padding: 12px 16px; margin: 10px 0; border: 1px solid transparent; }
+.agrinutri-alert-ok   { background: var(--ag-mint);       border-color: var(--ag-mint-deep); color: #0B4A45; }
+.agrinutri-alert-warn { background: var(--ag-coral-soft); border-color: #F2C7BC; color: #7A2414; }
+.agrinutri-alert-info { background: var(--ag-blue-soft);  border-color: #CBDAF0; color: #1E3F6E; }
 
-/* --- Landing tab --- */
-.agrinutri-lead { font-size: 16px; line-height: 1.55; color: #222; }
-.agrinutri-btn-cta {
-  border-radius: 6px; padding: 14px 12px; white-space: normal;
-  line-height: 1.2; font-size: 15px;
-}
-.btn.btn-primary       { background: var(--agrinutri-green-dark);
-                         border-color: #1F5B30; }
-.btn.btn-primary:hover { background: #256335; border-color: #184524; }
-.btn.btn-success       { background: var(--agrinutri-blue-dark);
-                         border-color: #163D5F; }
+/* --- Text --- */
+.agrinutri-lead { font-size: 1.08rem; line-height: 1.65; color: var(--ag-ink); max-width: 72ch; }
+.agrinutri-muted { color: var(--ag-ink-soft); font-size: 0.85rem; }
+.agrinutri-footer { color: var(--ag-ink-soft); font-size: 0.8rem; margin-top: 14px; }
 
-/* --- Footer --- */
-.agrinutri-footer {
-  color: var(--agrinutri-grey-mid); font-size: 12px; margin-top: 12px;
-}
-.agrinutri-muted { color: var(--agrinutri-grey-mid); font-size: 13px; }
+/* --- Buttons --- */
+.btn { border-radius: 999px; font-weight: 700; padding: 8px 18px; transition: transform .15s ease, box-shadow .2s ease, background-color .2s ease; }
+.btn:active { transform: translateY(1px); }
+/* actionButton() always adds btn-default: keep it first so btn-primary / btn-success win */
+.btn-default { background: #fff; border: 1px solid var(--ag-line); color: var(--ag-ink); }
+.btn-default:hover { background: var(--ag-mint); border-color: var(--ag-mint-deep); color: var(--ag-teal-deep); }
+.btn-primary { background: var(--ag-teal); border-color: var(--ag-teal); color: #fff; box-shadow: 0 4px 14px rgba(15, 115, 120, 0.25); }
+.btn-primary:hover, .btn-primary:focus { background: var(--ag-teal-deep); border-color: var(--ag-teal-deep); color: #fff; }
+.btn-success { background: var(--ag-blue); border-color: var(--ag-blue); color: #fff; }
+.btn-success:hover { background: #244A7E; border-color: #244A7E; color: #fff; }
+.btn-lg { padding: 12px 24px; font-size: 1rem; }
+.agrinutri-btn-cta { border-radius: 16px; padding: 16px 14px; white-space: normal; line-height: 1.25; font-size: 0.98rem; }
 
-/* --- Plot containers: neutral frame + caption space --- */
-.shiny-plot-output {
-  background: #fff;
-  border: 1px solid #EDEDED;
-  border-radius: 6px;
-  padding: 6px;
+/* --- Inputs --- */
+.form-control, .selectize-input, .form-select {
+  border-radius: 10px !important; border-color: var(--ag-line) !important; box-shadow: none !important;
+  font-variant-numeric: tabular-nums;
 }
+.form-control:focus, .selectize-input.focus {
+  border-color: var(--ag-teal) !important; box-shadow: 0 0 0 3px rgba(15, 115, 120, 0.15) !important;
+}
+.control-label, .form-label { font-weight: 700; font-size: 0.85rem; color: var(--ag-ink); }
+.selectize-dropdown { border-radius: 10px; border-color: var(--ag-line); box-shadow: var(--ag-shadow); }
+.selectize-dropdown .active { background: var(--ag-mint); color: var(--ag-ink); }
+.irs--shiny .irs-bar, .irs--shiny .irs-single, .irs--shiny .irs-from, .irs--shiny .irs-to { background: var(--ag-teal); border-color: var(--ag-teal); }
+.form-check-input:checked { background-color: var(--ag-teal); border-color: var(--ag-teal); }
 
-/* --- Workflow breadcrumb (optional, for the top of a card) --- */
-.agrinutri-stepbar {
-  display: flex; gap: 6px; flex-wrap: wrap;
-  margin: 0 0 14px 0; padding: 0;
-}
+/* --- Plots --- */
+.shiny-plot-output { background: #fff; border-radius: 12px; padding: 6px; }
+
+/* --- Workflow steps --- */
+.agrinutri-stepbar { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 16px; padding: 0; }
 .agrinutri-stepbar li {
-  list-style: none;
-  padding: 5px 12px;
-  border-radius: 14px;
-  font-size: 12px;
-  background: #E9ECEF; color: var(--agrinutri-grey-mid);
+  list-style: none; padding: 5px 13px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+  background: #EEF2F1; color: var(--ag-ink-soft);
 }
-.agrinutri-stepbar li.active {
-  background: var(--agrinutri-green-dark); color: #fff; font-weight: 600;
-}
-.agrinutri-stepbar li.done {
-  background: var(--agrinutri-green-soft); color: var(--agrinutri-green-dark);
-}
+.agrinutri-stepbar li.active { background: var(--ag-teal); color: #fff; }
+.agrinutri-stepbar li.done { background: var(--ag-mint); color: var(--ag-teal-deep); }
 
-/* --- Polished DataTable look --- */
-table.dataTable {
-  font-size: 13px !important;
-}
-table.dataTable thead th {
-  background: var(--agrinutri-grey-soft);
-  border-bottom: 2px solid var(--agrinutri-green-dark) !important;
-}
+/* --- Tabs inside pages --- */
+.nav-tabs { border-bottom: 1px solid var(--ag-line); gap: 4px; }
+.nav-tabs .nav-link { border: 0; border-radius: 10px 10px 0 0; color: var(--ag-ink-soft); font-weight: 600; }
+.nav-tabs .nav-link.active { color: var(--ag-teal-deep); box-shadow: inset 0 -3px 0 var(--ag-teal); background: transparent; }
 
-/* --- KPI variants for zones --- */
-.agrinutri-kpi.kpi-deficient {
-  background: var(--agrinutri-red-soft);
-  border-left-color: var(--agrinutri-red-dark);
+/* --- Tables --- */
+table.dataTable { font-size: 0.85rem !important; font-variant-numeric: tabular-nums; }
+table.dataTable thead th { background: #F7FAF9; border-bottom: 2px solid var(--ag-teal) !important; font-weight: 700; }
+table.dataTable tbody tr:hover { background: #F2F8F6 !important; }
+
+@media (max-width: 991px) {
+  /* the switch would cover the menu button: float it bottom right */
+  .agrinutri-mode-toggle { position: fixed !important; top: auto !important; bottom: 16px; right: 16px !important; }
 }
-.agrinutri-kpi.kpi-deficient .agrinutri-kpi-value { color: var(--agrinutri-red-dark); }
-.agrinutri-kpi.kpi-optimal {
-  background: var(--agrinutri-green-soft);
-  border-left-color: var(--agrinutri-green-dark);
-}
-.agrinutri-kpi.kpi-optimal .agrinutri-kpi-value { color: var(--agrinutri-green-dark); }
-.agrinutri-kpi.kpi-excessive {
-  background: var(--agrinutri-blue-soft);
-  border-left-color: var(--agrinutri-blue-dark);
+@media (max-width: 768px) {
+  .container-fluid { padding: 14px 14px 24px; }
+  .agrinutri-card { padding: 18px; border-radius: 14px; }
+  .agrinutri-kpi-value { font-size: 1.45rem; }
 }

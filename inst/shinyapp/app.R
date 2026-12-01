@@ -10,13 +10,21 @@ source("global.R", local = TRUE)
 # ---------- UI -------------------------------------------------------
 ui <- navbarPage(
   id = "agrinutri_nav",
-  title = div(
-    tags$span("agrinutri", style = "font-weight: 700; letter-spacing: 0.5px;"),
-    tags$span(sprintf(" v%s", APP_VERSION),
-              style = "font-weight: 300; opacity: 0.7; font-size: 13px; margin-left: 4px;")
+  title = div(class = "agrinutri-brand",
+    tags$img(src = "logo.png", alt = "", height = "30"),
+    tags$span("agrinutri", class = "agrinutri-brand-name"),
+    tags$span(sprintf("v%s", APP_VERSION), class = "agrinutri-brand-version")
   ),
   windowTitle = "agrinutri -- Balance-based & sensor-based N management",
-  theme = NULL,
+  theme = bslib::bs_theme(
+    version = 5, bg = "#FFFFFF", fg = "#10233A",
+    primary = "#0F7378", secondary = "#5B6B7C", success = "#1F8A5B",
+    info = "#2F5E9E", warning = "#C9861E", danger = "#C2452D",
+    # fonts loaded by the browser from Google Fonts (no download on the server)
+    base_font = bslib::font_link("Manrope", href = "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"),
+    code_font = bslib::font_link("JetBrains Mono", href = "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap"),
+    "border-radius" = "0.75rem", "navbar-bg" = "#FFFFFF"
+  ),
   collapsible = TRUE,
 
   header = tagList(
