@@ -129,13 +129,16 @@ the direct factor is 0.016 in wet and 0.005 in dry climates.</p></dd>
 
 
 <dt id="arg-irrigated-drip">irrigated, drip<a class="anchor" aria-label="anchor" href="#arg-irrigated-drip"></a></dt>
-<dd><p>With the disaggregated method in a dry climate, leaching
-is counted only under irrigation other than drip.</p></dd>
+<dd><p>In a dry climate, leaching is counted only under
+irrigation other than drip.</p></dd>
 
 
 <dt id="arg-leaching">leaching<a class="anchor" aria-label="anchor" href="#arg-leaching"></a></dt>
 <dd><p><code>TRUE</code>/<code>FALSE</code> forces the leaching pathway; <code>NA</code> follows the
-method (always counted except for the disaggregated method in dry climates).</p></dd>
+IPCC rule: leaching is counted in wet climates and, in dry climates, only
+under irrigation other than drip. With the IPCC 2006 and aggregated 2019
+methods and no <code>climate</code>, it is always counted; the <code>ispra_nid2026</code>
+fraction is already a national mean that includes the dry areas.</p></dd>
 
 
 <dt id="arg-volatilization">volatilization<a class="anchor" aria-label="anchor" href="#arg-volatilization"></a></dt>

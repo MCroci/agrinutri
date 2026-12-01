@@ -81,13 +81,17 @@ N_footprint(
 
 - irrigated, drip:
 
-  With the disaggregated method in a dry climate, leaching is counted
-  only under irrigation other than drip.
+  In a dry climate, leaching is counted only under irrigation other than
+  drip.
 
 - leaching:
 
-  `TRUE`/`FALSE` forces the leaching pathway; `NA` follows the method
-  (always counted except for the disaggregated method in dry climates).
+  `TRUE`/`FALSE` forces the leaching pathway; `NA` follows the IPCC
+  rule: leaching is counted in wet climates and, in dry climates, only
+  under irrigation other than drip. With the IPCC 2006 and aggregated
+  2019 methods and no `climate`, it is always counted; the
+  `ispra_nid2026` fraction is already a national mean that includes the
+  dry areas.
 
 - volatilization:
 
