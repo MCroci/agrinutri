@@ -11,6 +11,9 @@
 - [`N_balance()`](https://mcroci.github.io/agrinutri/reference/N_balance.md)
   : Nitrogen Balance Calculation
 
+- [`N_footprint()`](https://mcroci.github.io/agrinutri/reference/N_footprint.md)
+  : Greenhouse gas and ammonia footprint of a nitrogen plan
+
 - [`P_balance()`](https://mcroci.github.io/agrinutri/reference/P_balance.md)
   : Phosphorus balance (DPI Emilia-Romagna 2026 balance method)
 
@@ -148,12 +151,24 @@
 - [`get_MAS()`](https://mcroci.github.io/agrinutri/reference/get_MAS.md)
   : Maximum Allowed Doses (MAS) per DPI Emilia-Romagna
 
+- [`ghg_factors.table`](https://mcroci.github.io/agrinutri/reference/ghg_factors.table.md)
+  : Emission factors of N_footprint()
+
+- [`ghg_fertilizers.table`](https://mcroci.github.io/agrinutri/reference/ghg_fertilizers.table.md)
+  : Mineral N fertilisers of N_footprint()
+
 - [`crop_en2it`](https://mcroci.github.io/agrinutri/reference/i18n.md)
   [`prev_crop_en2it`](https://mcroci.github.io/agrinutri/reference/i18n.md)
   [`source_en2it`](https://mcroci.github.io/agrinutri/reference/i18n.md)
   [`modality_epoch_en2it`](https://mcroci.github.io/agrinutri/reference/i18n.md)
   [`level_en2it`](https://mcroci.github.io/agrinutri/reference/i18n.md)
   : English alias dictionaries for the agrinutri reference tables
+
+- [`ipcc_climate()`](https://mcroci.github.io/agrinutri/reference/ipcc_climate.md)
+  : IPCC 2019 climate class
+
+- [`ipcc_residues.table`](https://mcroci.github.io/agrinutri/reference/ipcc_residues.table.md)
+  : Crop residue factors (IPCC 2019)
 
 - [`leaching_loss()`](https://mcroci.github.io/agrinutri/reference/leaching_loss.md)
   : Leaching Loss of Nitrogen
@@ -166,6 +181,9 @@
 
 - [`natural_contribution()`](https://mcroci.github.io/agrinutri/reference/natural_contribution.md)
   : Natural Nitrogen Contribution
+
+- [`nh3_emep.table`](https://mcroci.github.io/agrinutri/reference/nh3_emep.table.md)
+  : Ammonia emission factors of mineral fertilisers
 
 - [`nitrogen_from_previous_crop_residues()`](https://mcroci.github.io/agrinutri/reference/nitrogen_from_previous_crop_residues.md)
   : Nitrogen from previous crop residues
@@ -208,6 +226,9 @@
   Mg/K ratio assessment (Fert_Office K sheet) 0-0.1 low; 0.1-2.1
   balanced; 2.1-5.1 high; \>5.1 very high, returned as the Italian
   labels `"basso"`, `"equilibrato"`, `"alto"`, `"molto alto"`.
+
+- [`residue_N_ipcc()`](https://mcroci.github.io/agrinutri/reference/residue_N_ipcc.md)
+  : N returned to the soil with crop residues (IPCC 2019)
 
 - [`resolve_ccp()`](https://mcroci.github.io/agrinutri/reference/resolve_ccp.md)
   :

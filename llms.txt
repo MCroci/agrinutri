@@ -109,6 +109,7 @@ opens a Shiny interface with the same workflow.
 | Regulatory limits and plan | [`get_MAS()`](https://mcroci.github.io/agrinutri/reference/get_MAS.md), [`check_MAS()`](https://mcroci.github.io/agrinutri/reference/check_MAS.md) (Regional Regulation 2/2024), [`plan_distribution()`](https://mcroci.github.io/agrinutri/reference/plan_distribution.md) (organic + mineral, 170 kg N/ha ZVN check), [`max_SO_input()`](https://mcroci.github.io/agrinutri/reference/max_SO_input.md) |
 | Soil | [`tri2()`](https://mcroci.github.io/agrinutri/reference/tri2.md), [`tri3()`](https://mcroci.github.io/agrinutri/reference/tri3.md), [`calc_soil_group_and_id_rag()`](https://mcroci.github.io/agrinutri/reference/calc_soil_group_and_id_rag.md), [`classify_pH()`](https://mcroci.github.io/agrinutri/reference/classify_pH.md), [`classify_SOM()`](https://mcroci.github.io/agrinutri/reference/classify_SOM.md), [`classify_CEC()`](https://mcroci.github.io/agrinutri/reference/classify_CEC.md), carbonate classes, [`soilgrids_input()`](https://mcroci.github.io/agrinutri/reference/soilgrids_input.md) |
 | Farm and spatial balance | [`farm_balance()`](https://mcroci.github.io/agrinutri/reference/farm_balance.md), [`spatial_N_balance()`](https://mcroci.github.io/agrinutri/reference/spatial_N_balance.md) |
+| Emissions | [`N_footprint()`](https://mcroci.github.io/agrinutri/reference/N_footprint.md) (N2O by IPCC 2006, IPCC 2019 or the Italian inventory, NH3 by EMEP/EEA 2023, CO2 of urea and of fertiliser production, per hectare and per tonne), [`residue_N_ipcc()`](https://mcroci.github.io/agrinutri/reference/residue_N_ipcc.md), [`ipcc_climate()`](https://mcroci.github.io/agrinutri/reference/ipcc_climate.md) |
 | Remote sensing | [`compute_vi()`](https://mcroci.github.io/agrinutri/reference/compute_vi.md) (NDVI, NDRE, GNDVI, CIred-edge, MCARI, MSAVI2), [`estimate_biophysical()`](https://mcroci.github.io/agrinutri/reference/estimate_biophysical.md) (Gaussian-process retrieval from Sentinel-2 L2A), [`compute_NNI()`](https://mcroci.github.io/agrinutri/reference/compute_NNI.md), [`compute_NNI_from_S2()`](https://mcroci.github.io/agrinutri/reference/compute_NNI_from_S2.md), [`diagnose_N_status()`](https://mcroci.github.io/agrinutri/reference/diagnose_N_status.md) |
 | Variable rate | [`variable_rate_N()`](https://mcroci.github.io/agrinutri/reference/variable_rate_N.md), [`estimate_N_rate_from_calibration_curve()`](https://mcroci.github.io/agrinutri/reference/estimate_N_rate_from_calibration_curve.md), [`estimate_N_rate_from_holland_schepers()`](https://mcroci.github.io/agrinutri/reference/estimate_N_rate_from_holland_schepers.md), [`build_strip_prescription()`](https://mcroci.github.io/agrinutri/reference/build_strip_prescription.md), [`optimize_VR_DPI()`](https://mcroci.github.io/agrinutri/reference/optimize_VR_DPI.md) (optional QUEFTS economic optimum) |
 | Export | [`export_prescription()`](https://mcroci.github.io/agrinutri/reference/export_prescription.md), [`export_prescription_all()`](https://mcroci.github.io/agrinutri/reference/export_prescription_all.md) (Shapefile, GeoJSON, KML, GeoPackage, ISOXML, John Deere, Trimble) |
@@ -199,6 +200,9 @@ MIT. See `LICENSE`.
 
 - [`N_balance()`](https://mcroci.github.io/agrinutri/reference/N_balance.md)
   : Nitrogen Balance Calculation
+
+- [`N_footprint()`](https://mcroci.github.io/agrinutri/reference/N_footprint.md)
+  : Greenhouse gas and ammonia footprint of a nitrogen plan
 
 - [`P_balance()`](https://mcroci.github.io/agrinutri/reference/P_balance.md)
   : Phosphorus balance (DPI Emilia-Romagna 2026 balance method)
@@ -337,12 +341,24 @@ MIT. See `LICENSE`.
 - [`get_MAS()`](https://mcroci.github.io/agrinutri/reference/get_MAS.md)
   : Maximum Allowed Doses (MAS) per DPI Emilia-Romagna
 
+- [`ghg_factors.table`](https://mcroci.github.io/agrinutri/reference/ghg_factors.table.md)
+  : Emission factors of N_footprint()
+
+- [`ghg_fertilizers.table`](https://mcroci.github.io/agrinutri/reference/ghg_fertilizers.table.md)
+  : Mineral N fertilisers of N_footprint()
+
 - [`crop_en2it`](https://mcroci.github.io/agrinutri/reference/i18n.md)
   [`prev_crop_en2it`](https://mcroci.github.io/agrinutri/reference/i18n.md)
   [`source_en2it`](https://mcroci.github.io/agrinutri/reference/i18n.md)
   [`modality_epoch_en2it`](https://mcroci.github.io/agrinutri/reference/i18n.md)
   [`level_en2it`](https://mcroci.github.io/agrinutri/reference/i18n.md)
   : English alias dictionaries for the agrinutri reference tables
+
+- [`ipcc_climate()`](https://mcroci.github.io/agrinutri/reference/ipcc_climate.md)
+  : IPCC 2019 climate class
+
+- [`ipcc_residues.table`](https://mcroci.github.io/agrinutri/reference/ipcc_residues.table.md)
+  : Crop residue factors (IPCC 2019)
 
 - [`leaching_loss()`](https://mcroci.github.io/agrinutri/reference/leaching_loss.md)
   : Leaching Loss of Nitrogen
@@ -355,6 +371,9 @@ MIT. See `LICENSE`.
 
 - [`natural_contribution()`](https://mcroci.github.io/agrinutri/reference/natural_contribution.md)
   : Natural Nitrogen Contribution
+
+- [`nh3_emep.table`](https://mcroci.github.io/agrinutri/reference/nh3_emep.table.md)
+  : Ammonia emission factors of mineral fertilisers
 
 - [`nitrogen_from_previous_crop_residues()`](https://mcroci.github.io/agrinutri/reference/nitrogen_from_previous_crop_residues.md)
   : Nitrogen from previous crop residues
@@ -397,6 +416,9 @@ MIT. See `LICENSE`.
   Mg/K ratio assessment (Fert_Office K sheet) 0-0.1 low; 0.1-2.1
   balanced; 2.1-5.1 high; \>5.1 very high, returned as the Italian
   labels `"basso"`, `"equilibrato"`, `"alto"`, `"molto alto"`.
+
+- [`residue_N_ipcc()`](https://mcroci.github.io/agrinutri/reference/residue_N_ipcc.md)
+  : N returned to the soil with crop residues (IPCC 2019)
 
 - [`resolve_ccp()`](https://mcroci.github.io/agrinutri/reference/resolve_ccp.md)
   :

@@ -16,6 +16,7 @@
 <url><loc>https://mcroci.github.io/agrinutri/reference/K_balance.html</loc></url>
 <url><loc>https://mcroci.github.io/agrinutri/reference/K_leaching_by_clay.html</loc></url>
 <url><loc>https://mcroci.github.io/agrinutri/reference/N_balance.html</loc></url>
+<url><loc>https://mcroci.github.io/agrinutri/reference/N_footprint.html</loc></url>
 <url><loc>https://mcroci.github.io/agrinutri/reference/P_balance.html</loc></url>
 <url><loc>https://mcroci.github.io/agrinutri/reference/agrinutri-data.html</loc></url>
 <url><loc>https://mcroci.github.io/agrinutri/reference/agrinutri_crop_pars_quefts.html</loc></url>
@@ -62,12 +63,17 @@
 <url><loc>https://mcroci.github.io/agrinutri/reference/export_prescription_all.html</loc></url>
 <url><loc>https://mcroci.github.io/agrinutri/reference/farm_balance.html</loc></url>
 <url><loc>https://mcroci.github.io/agrinutri/reference/get_MAS.html</loc></url>
+<url><loc>https://mcroci.github.io/agrinutri/reference/ghg_factors.table.html</loc></url>
+<url><loc>https://mcroci.github.io/agrinutri/reference/ghg_fertilizers.table.html</loc></url>
 <url><loc>https://mcroci.github.io/agrinutri/reference/i18n.html</loc></url>
 <url><loc>https://mcroci.github.io/agrinutri/reference/index.html</loc></url>
+<url><loc>https://mcroci.github.io/agrinutri/reference/ipcc_climate.html</loc></url>
+<url><loc>https://mcroci.github.io/agrinutri/reference/ipcc_residues.table.html</loc></url>
 <url><loc>https://mcroci.github.io/agrinutri/reference/leaching_loss.html</loc></url>
 <url><loc>https://mcroci.github.io/agrinutri/reference/list_crops.html</loc></url>
 <url><loc>https://mcroci.github.io/agrinutri/reference/max_SO_input.html</loc></url>
 <url><loc>https://mcroci.github.io/agrinutri/reference/natural_contribution.html</loc></url>
+<url><loc>https://mcroci.github.io/agrinutri/reference/nh3_emep.table.html</loc></url>
 <url><loc>https://mcroci.github.io/agrinutri/reference/nitrogen_from_previous_crop_residues.html</loc></url>
 <url><loc>https://mcroci.github.io/agrinutri/reference/nni_from_vi_empirical.html</loc></url>
 <url><loc>https://mcroci.github.io/agrinutri/reference/normalise_soil_group.html</loc></url>
@@ -79,6 +85,7 @@
 <url><loc>https://mcroci.github.io/agrinutri/reference/plan_distribution.html</loc></url>
 <url><loc>https://mcroci.github.io/agrinutri/reference/ratio_K_CEC.html</loc></url>
 <url><loc>https://mcroci.github.io/agrinutri/reference/ratio_Mg_K.html</loc></url>
+<url><loc>https://mcroci.github.io/agrinutri/reference/residue_N_ipcc.html</loc></url>
 <url><loc>https://mcroci.github.io/agrinutri/reference/resolve_ccp.html</loc></url>
 <url><loc>https://mcroci.github.io/agrinutri/reference/resolve_crop.html</loc></url>
 <url><loc>https://mcroci.github.io/agrinutri/reference/resolve_id_rag.html</loc></url>
