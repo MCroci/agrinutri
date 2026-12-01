@@ -103,6 +103,7 @@ export_prescription(rx, file.path(tempdir(), "rx.shp"), format = "shp")
 | Regulatory limits and plan | `get_MAS()`, `check_MAS()` (Regional Regulation 2/2024), `plan_distribution()` (organic + mineral, 170 kg N/ha ZVN check), `max_SO_input()` |
 | Soil | `tri2()`, `tri3()`, `calc_soil_group_and_id_rag()`, `classify_pH()`, `classify_SOM()`, `classify_CEC()`, carbonate classes, `soilgrids_input()` |
 | Farm and spatial balance | `farm_balance()`, `spatial_N_balance()` |
+| Emissions | `N_footprint()` (N2O by IPCC 2006, IPCC 2019 or the Italian inventory, NH3 by EMEP/EEA 2023, CO2 of urea and of fertiliser production, per hectare and per tonne), `residue_N_ipcc()`, `ipcc_climate()` |
 | Remote sensing | `compute_vi()` (NDVI, NDRE, GNDVI, CIred-edge, MCARI, MSAVI2), `estimate_biophysical()` (Gaussian-process retrieval from Sentinel-2 L2A), `compute_NNI()`, `compute_NNI_from_S2()`, `diagnose_N_status()` |
 | Variable rate | `variable_rate_N()`, `estimate_N_rate_from_calibration_curve()`, `estimate_N_rate_from_holland_schepers()`, `build_strip_prescription()`, `optimize_VR_DPI()` (optional QUEFTS economic optimum) |
 | Export | `export_prescription()`, `export_prescription_all()` (Shapefile, GeoJSON, KML, GeoPackage, ISOXML, John Deere, Trimble) |

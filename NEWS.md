@@ -1,5 +1,20 @@
 # agrinutri News
 
+## Version 1.4.0 (development)
+
+* New `N_footprint()`: greenhouse gas and ammonia footprint of a nitrogen plan,
+  per hectare and per tonne. Direct and indirect N2O from mineral fertilisers,
+  organic inputs and crop residues (IPCC 2006, IPCC 2019 aggregated or
+  disaggregated by climate and N form, or the national means of the Italian
+  inventory, ISPRA 2026), NH3 by fertiliser type and soil pH (EMEP/EEA 2023),
+  CO2 of urea hydrolysis and of fertiliser production (Fertilizers Europe).
+  Vectorised, so it runs on `farm_balance()` columns and prescription cells.
+  Ported from the author's Python engine agrifoot 0.2.0.
+* New `residue_N_ipcc()` (IPCC 2019 Eq. 11.6) and `ipcc_climate()`.
+* New editable tables `ghg_factors.table`, `ghg_fertilizers.table`,
+  `nh3_emep.table` and `ipcc_residues.table`, with their sources; replace them
+  with `agrinutri_tables()`.
+
 ## Version 1.3.3 (2026-12-01)
 
 * Shiny app: larger logo and name in the header.
