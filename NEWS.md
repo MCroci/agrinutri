@@ -1,6 +1,6 @@
 # agrinutri News
 
-## Version 1.4.0 (development)
+## Version 1.4.0 (2026-12-01)
 
 * New `N_footprint()`: greenhouse gas and ammonia footprint of a nitrogen plan,
   per hectare and per tonne. Direct and indirect N2O from mineral fertilisers,
