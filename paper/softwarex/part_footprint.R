@@ -1,7 +1,8 @@
 # Emissions of the farm of Section 3.3 with N_footprint(): balance doses against
 # standard doses, mineral N as urea or calcium ammonium nitrate, crop year 2024.
 # Also the IPCC 2019 climate class of the plain from ERA5 annual rainfall and
-# reference evapotranspiration (Open-Meteo archive, 2019-2025).
+# reference evapotranspiration (Open-Meteo archive, 2019-2025). Maize is
+# sprinkler-irrigated and processing tomato drip-irrigated (leaching counted for maize only).
 # Run from the package root after part_farm.R:  Rscript paper/softwarex/part_footprint.R
 pkgload::load_all(".", quiet = TRUE)
 D <- "paper/softwarex/data"
@@ -28,8 +29,11 @@ cmap <- read.csv("paper/softwarex/piacenza/crop_map.csv", stringsAsFactors = FAL
 crop <- cmap$dpi_crop[match(f$c2024, cmap$class)]
 std <- vapply(crop, function(cr) dose_standard_N(cr)$dose_final, numeric(1))
 farm_t <- function(x) sum(x * f$area_ha) / 1000
+irr  <- f$c2024 %in% c("Maize", "Processing tomato")   # maize sprinkler-irrigated, tomato drip
+drip <- f$c2024 == "Processing tomato"
 fp <- function(dose, fert = "urea", climate = CLASS, ...)
-  N_footprint(dose, fert, climate = climate, yield = f$expected_yield_tons_ha, ...)
+  N_footprint(dose, fert, climate = climate, yield = f$expected_yield_tons_ha,
+              irrigated = irr, drip = drip, ...)
 
 out <- data.frame(
   plot = f$plot, crop = f$c2024, area_ha = f$area_ha, N_balance = f$N_target, N_standard = std,
