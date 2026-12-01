@@ -224,6 +224,10 @@
 - [`run_app()`](https://mcroci.github.io/agrinutri/reference/run_app.md)
   : Launch the agrinutri Shiny web interface
 
+- [`s2_scenes()`](https://mcroci.github.io/agrinutri/reference/s2_scenes.md)
+  [`s2_download()`](https://mcroci.github.io/agrinutri/reference/s2_scenes.md)
+  : Find and download Sentinel-2 scenes over a field
+
 - [`soil_K_availability()`](https://mcroci.github.io/agrinutri/reference/soil_K_availability.md)
   : Compute soil K availability terms for the K balance
 

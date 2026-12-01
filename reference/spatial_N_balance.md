@@ -117,9 +117,9 @@ the field (yield target, crop, rainfall, previous crop, organic history)
 are treated as scalars: the spatial variability of the balance is driven
 exclusively by the soil-property rasters.
 
-The function iterates over all non-NA cells. For a 96 \\\times\\ 101
-raster (~10 000 pixels) the computation takes approximately one second
-on a modern laptop.
+The function iterates over all non-NA cells; the terms that do not
+depend on the soil are computed once per call. The 5441 valid cells of
+the bundled Cremonesi field take about ten seconds on a laptop.
 
 ## See also
 
