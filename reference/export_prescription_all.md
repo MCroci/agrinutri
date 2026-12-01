@@ -55,10 +55,14 @@ Invisibly, a named list of file paths written (one entry per format).
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-farm <- agrinutri::farm_balance(
-  system.file("extdata/example_farm.geojson", package = "agrinutri"))
-export_prescription_all(farm, "rx_maps", "farm_2026",
-  formats = c("shp", "geojson", "isoxml", "johndeere"))
-} # }
+if (requireNamespace("sf", quietly = TRUE) && requireNamespace("xml2", quietly = TRUE)) {
+  farm <- farm_balance(system.file("extdata/example_farm.geojson", package = "agrinutri"))
+  export_prescription_all(farm, file.path(tempdir(), "rx_maps"), "farm_2026",
+    formats = c("shp", "geojson", "isoxml", "johndeere"))
+}
+#> Wrote /tmp/RtmpuncB8n/rx_maps/farm_2026.shp  (8 polygons)
+#> Wrote /tmp/RtmpuncB8n/rx_maps/farm_2026.geojson  (8 polygons)
+#> Wrote /tmp/RtmpuncB8n/rx_maps/johndeere/farm_2026_JD.shp  (8 polygons)
+#> ISOXML written to /tmp/RtmpuncB8n/rx_maps/TASKDATA/TASKDATA.XML
+#> Exported 4 format(s) to /tmp/RtmpuncB8n/rx_maps
 ```

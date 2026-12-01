@@ -101,15 +101,64 @@ class = 3.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-# Scalar diagnosis
-diagnose_N_status(N_content = 2.8, biomass = 4,
-                  crop = "maize", is_percent = TRUE)
+# Field-average diagnosis
+diagnose_N_status(N_content = 2.8, biomass = 4, crop = "maize", is_percent = TRUE)
+#> $NNI
+#> [1] 1.375439
+#> 
+#> $class
+#> [1] 3
+#> 
+#> $labels
+#> [1] "excessive"
+#> 
+#> $summary
+#> NULL
+#> 
+#> $thresholds
+#> deficient excessive 
+#>       0.9       1.1 
+#> 
+#> $curve
+#> $curve$a
+#> [1] 3.4
+#> 
+#> $curve$b
+#> [1] 0.37
+#> 
+#> $curve$W_min
+#> [1] 1
+#> 
+#> $curve$reference
+#> [1] "Plenet & Lemaire 1999"
+#> 
+#> 
 
 # Pixel-wise diagnosis
-d <- diagnose_N_status(N_content = n_raster, biomass = w_raster,
-                       crop = "wheat", is_percent = TRUE)
-terra::plot(d$class)
+n_raster <- terra::rast(nrows = 3, ncols = 3, vals = seq(2.2, 3.4, length.out = 9))
+w_raster <- terra::rast(nrows = 3, ncols = 3, vals = 3)
+d <- diagnose_N_status(n_raster, w_raster, crop = "wheat", is_percent = TRUE)
 d$summary
-} # }
+#> $counts
+#> $counts$deficient
+#> [1] 6
+#> 
+#> $counts$optimal
+#> [1] 3
+#> 
+#> $counts$excessive
+#> [1] 0
+#> 
+#> 
+#> $fractions
+#> $fractions$deficient
+#> [1] 0.6666667
+#> 
+#> $fractions$optimal
+#> [1] 0.3333333
+#> 
+#> $fractions$excessive
+#> [1] 0
+#> 
+#> 
 ```

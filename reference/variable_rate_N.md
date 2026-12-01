@@ -117,7 +117,7 @@ ZVN) is kept.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
+# \donttest{
 library(terra)
 library(agrinutri)
 # NDVI raster
@@ -142,6 +142,8 @@ n_dose <- calculate_N_fertilization(bal)   # ~128 kg/ha
 vr <- variable_rate_N(ndvi, n_dose = n_dose, method = "calibration",
                       mas_cap = get_MAS("Durum wheat (whole plant)")$mas_N)
 terra::plot(vr$rate_raster)
+
 vr$mean_kg_ha
-} # }
+#> [1] 127.82
+# }
 ```

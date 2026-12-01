@@ -60,12 +60,26 @@ reference yields of the guidelines where missing.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-farm <- sf::st_read(system.file("extdata/piacenza_farm.geojson",
-                                package = "agrinutri"), quiet = TRUE)
-farm_balance(farm)[, c("plot", "crop", "N_target", "MAS_ok")]
-
+if (requireNamespace("sf", quietly = TRUE)) {
+  farm <- sf::st_read(system.file("extdata/piacenza_farm.geojson",
+                                  package = "agrinutri"), quiet = TRUE)
+  print(farm_balance(farm)[, c("plot", "crop", "N_target", "MAS_ok")])
+}
+#> Simple feature collection with 4 features and 4 fields
+#> Geometry type: POLYGON
+#> Dimension:     XY
+#> Bounding box:  xmin: 551810.7 ymin: 4976810 xmax: 552845 ymax: 4978035
+#> Projected CRS: WGS 84 / UTM zone 32N
+#>   plot                             crop N_target MAS_ok
+#> 1  P01      Grain maize 500-700 (grain)    175.0   TRUE
+#> 2  P02 Processing tomato (medium yield)    193.1  FALSE
+#> 3  P03        Soft wheat FP/FPS (grain)    133.6   TRUE
+#> 4  P04              Durum wheat (grain)    105.4   TRUE
+#>                         geometry
+#> 1 POLYGON ((552380 4977315, 5...
+#> 2 POLYGON ((552350 4976900, 5...
+#> 3 POLYGON ((552350 4977745, 5...
+#> 4 POLYGON ((551810.7 4977096,...
 soil <- terra::rast(system.file("extdata/rer_soil_piacenza.tif", package = "agrinutri"))
 terra::plot(soil[["clay"]])
-} # }
 ```

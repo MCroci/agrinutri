@@ -93,20 +93,20 @@ WGS84, validity cleaning, field renaming and sliver removal).
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-farm <- agrinutri::farm_balance(
-  system.file("extdata/example_farm.geojson", package = "agrinutri"))
-
-# Universal Shapefile
-export_prescription(farm, "field_rx.shp")
-
-# John Deere-ready Shapefile (integer RATE)
-export_prescription(farm, "JD/field_rx.shp", format = "johndeere")
-
-# ISOXML directory
-export_prescription(farm, "TASKDATA", format = "isoxml",
-  isoxml_opts = list(task_name = "N top-dress",
-                      product = "Urea 46 pct",
-                      unit = "kg/ha"))
-} # }
+if (requireNamespace("sf", quietly = TRUE) && requireNamespace("xml2", quietly = TRUE)) {
+  farm <- farm_balance(system.file("extdata/example_farm.geojson", package = "agrinutri"))
+  out <- tempfile()
+  dir.create(out)
+  # Universal Shapefile
+  export_prescription(farm, file.path(out, "field_rx.shp"))
+  # John Deere-ready Shapefile (integer RATE)
+  export_prescription(farm, file.path(out, "jd_rx.shp"), format = "johndeere")
+  # ISOXML directory
+  export_prescription(farm, file.path(out, "TASKDATA"), format = "isoxml",
+    isoxml_opts = list(task_name = "N top-dress", product = "Urea 46 pct",
+                       unit = "kg/ha"))
+}
+#> Wrote /tmp/RtmpuncB8n/file1e0713f1ac12/field_rx.shp  (8 polygons)
+#> Wrote /tmp/RtmpuncB8n/file1e0713f1ac12/jd_rx.shp  (8 polygons)
+#> ISOXML written to /tmp/RtmpuncB8n/file1e0713f1ac12/TASKDATA/TASKDATA.XML
 ```

@@ -98,10 +98,8 @@ for index computation from raw bands.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-library(terra)
-ndre <- rast("ndre.tif")
+ndre <- compute_vi(terra::rast(system.file("extdata/sentinel-2/S2_piacenza_P01_20240721.tif", package = "agrinutri")), "NDRE",
+                   scale_factor = 10000)
 out  <- nni_from_vi_empirical(ndre, index = "NDRE", crop = "wheat")
 terra::plot(out$NNI)
-} # }
 ```

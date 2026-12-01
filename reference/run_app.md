@@ -44,8 +44,8 @@ Invisibly, the value returned by
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-agrinutri::run_app()                              # local, open in browser
-agrinutri::run_app(host = "0.0.0.0", port = 3838) # serve on the LAN
-} # }
+if (interactive()) {
+  agrinutri::run_app()                              # local, open in browser
+  agrinutri::run_app(host = "0.0.0.0", port = 3838) # serve on the LAN
+}
 ```

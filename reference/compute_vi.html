@@ -169,22 +169,15 @@ status: An evaluation of two sensor systems. Comput. Electron. Agric. 112.</p>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
-<span class="r-in"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://rspatial.org/" class="external-link">terra</a></span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/mcroci/agrinutri" class="external-link">agrinutri</a></span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Sentinel-2 L2A stack (integer DN, 0-10000)</span></span></span>
-<span class="r-in"><span><span class="va">s2</span> <span class="op">&lt;-</span> <span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/rast.html" class="external-link">rast</a></span><span class="op">(</span><span class="st">"S2_Cremonesi_20260415.tif"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rspatial.github.io/terra/reference/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">s2</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"B03"</span>, <span class="st">"B04"</span>, <span class="st">"B05"</span>, <span class="st">"B08"</span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># Sentinel-2 L2A scene of plot P01 (integer reflectance, 0-10000)</span></span></span>
+<span class="r-in"><span><span class="va">s2</span> <span class="op">&lt;-</span> <span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/rast.html" class="external-link">rast</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata/sentinel-2/S2_piacenza_P01_20240721.tif"</span>, package <span class="op">=</span> <span class="st">"agrinutri"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">ndvi</span>  <span class="op">&lt;-</span> <span class="fu">compute_vi</span><span class="op">(</span><span class="va">s2</span>, <span class="st">"NDVI"</span>,  scale_factor <span class="op">=</span> <span class="fl">10000</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">ndre</span>  <span class="op">&lt;-</span> <span class="fu">compute_vi</span><span class="op">(</span><span class="va">s2</span>, <span class="st">"NDRE"</span>,  scale_factor <span class="op">=</span> <span class="fl">10000</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">gndvi</span> <span class="op">&lt;-</span> <span class="fu">compute_vi</span><span class="op">(</span><span class="va">s2</span>, <span class="st">"GNDVI"</span>, scale_factor <span class="op">=</span> <span class="fl">10000</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Use any VI as input to the VRT pipeline</span></span></span>
+<span class="r-in"><span><span class="co"># Any index can drive the variable-rate functions</span></span></span>
 <span class="r-in"><span><span class="va">vr</span> <span class="op">&lt;-</span> <span class="fu"><a href="variable_rate_N.html">variable_rate_N</a></span><span class="op">(</span><span class="va">ndre</span>, n_dose <span class="op">=</span> <span class="fl">142</span>, method <span class="op">=</span> <span class="st">"holland"</span>,</span></span>
 <span class="r-in"><span>                      minN <span class="op">=</span> <span class="fl">60</span>, maxN <span class="op">=</span> <span class="fl">180</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
