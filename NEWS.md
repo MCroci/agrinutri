@@ -1,5 +1,9 @@
 # agrinutri News
 
+## Version 1.3.3 (2026-12-01)
+
+* Shiny app: larger logo and name in the header.
+
 ## Version 1.3.2 (2026-12-01)
 
 * Shiny app: the field boundary is loaded once and used by every tab (strip
