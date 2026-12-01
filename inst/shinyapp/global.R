@@ -179,3 +179,31 @@ source("modules/farm.R",      local = TRUE)
   terra::rast(lapply(r, function(x) if (terra::compareGeom(x, r[[1]], stopOnError = FALSE)) x
                                     else terra::resample(x, r[[1]], method = "bilinear")))
 }
+
+# Plot labels in the language chosen in the browser (input$lang, set by www/i18n.js).
+# Reading the input inside renderPlot() redraws the plot when the language changes;
+# outside a session (e.g. the HTML report) labels stay in English.
+.PLOT_IT <- c(
+  "Net N*" = "N* netto", "Net" = "Netto", "max" = "massimo", "limit" = "limite", "N target" = "Obiettivo N",
+  "Net N*  vs  crop maximum" = "N* netto  vs  massimo coltura",
+  "Livestock N  vs  170 kg/ha" = "N effluenti  vs  170 kg/ha",
+  "no balance terms available" = "nessun termine del bilancio disponibile",
+  "value" = "valore", "no data" = "nessun dato", "pixel count" = "numero di pixel",
+  "area fraction (%)" = "quota di superficie (%)",
+  "Deficient" = "Carente", "Optimal" = "Ottimale", "Excessive" = "Eccessivo",
+  "Applied N" = "N apportato", "Pre-sowing organic" = "Organico in pre-semina",
+  "In-season mineral" = "Minerale in copertura",
+  "N* (kg N/ha)" = "N* (kg N/ha)", "Input VI" = "Indice di vegetazione in ingresso",
+  "VRT prescription (kg N/ha)" = "Prescrizione a dose variabile (kg N/ha)",
+  "N rate (kg N/ha)" = "Dose di N (kg N/ha)",
+  "NNI (%s -> %s regression)" = "NNI (regressione %s -> %s)",
+  "Zones (1 deficient / 2 optimal / 3 excessive)" = "Zone (1 carente / 2 ottimale / 3 eccessivo)",
+  "dose (kg N/ha)" = "dose (kg N/ha)", "area (ha)" = "superficie (ha)",
+  "Mineral N to apply (kg N/ha)" = "N minerale da apportare (kg N/ha)"
+)
+.L <- function(x) {
+  d <- shiny::getDefaultReactiveDomain()
+  lang <- if (!is.null(d)) tryCatch(d$rootScope()$input$lang, error = function(e) NULL)
+  if (identical(lang, "it") && !is.na(.PLOT_IT[x])) unname(.PLOT_IT[x]) else x
+}
+.L_all <- function(x) vapply(as.character(x), .L, character(1), USE.NAMES = FALSE)

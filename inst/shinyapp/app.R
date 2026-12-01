@@ -103,7 +103,8 @@ server <- function(input, output, session) {
   app_state <- reactiveValues(
     n_target  = NULL, p_target = NULL, k_target = NULL,
     n_bal_obj = NULL, p_bal_obj = NULL, k_bal_obj = NULL,
-    crop      = NULL, mas_cap  = NULL, plan_obj  = NULL
+    crop      = NULL, mas_cap  = NULL, plan_obj  = NULL,
+    field     = NULL, field_name = NULL   # the user's field boundary, shared by the tabs
   )
 
   welcomeServer("welcome",   parent_session = session)

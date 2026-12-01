@@ -22,7 +22,7 @@ nBalanceUI <- function(id) {
         fluidRow(
           column(4, numericInput(ns("sand"), "Sand (%)", 50,  min = 0, max = 100)),
           column(4, numericInput(ns("clay"), "Clay (%)", 35,  min = 0, max = 100)),
-          column(4, numericInput(ns("ntot"), "N tot (%)", 1.2, step = 0.1, min = 0))
+          column(4, numericInput(ns("ntot"), "N tot (g/kg)", 1.2, step = 0.1, min = 0))
         ),
         fluidRow(
           column(4, numericInput(ns("som"),  "SOM (%)",  1.2, step = 0.1)),

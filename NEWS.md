@@ -1,5 +1,17 @@
 # agrinutri News
 
+## Version 1.3.2 (2026-12-01)
+
+* Shiny app: the field boundary is loaded once and used by every tab (strip
+  prescription and Sentinel-2 search), with its name and area shown.
+* Shiny app: the Sentinel-2 scenes are listed in one scrollable table, with
+  the scenes where the field is clear highlighted and a filter that keeps only
+  them; the download button names the scene it will fetch.
+* Shiny app: plot titles and axes follow the interface language (English or
+  Italian); empty result panels say what to do instead of staying blank; the
+  total N input is labelled in g/kg, the unit `N_balance()` uses.
+* The Sentinel-2 network test is skipped when the `curl` package is missing.
+
 ## Version 1.3.1 (2026-12-01)
 
 * Shiny app restyled: Bootstrap 5 theme (bslib) with the logo's palette,

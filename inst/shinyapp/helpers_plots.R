@@ -66,7 +66,7 @@
       nrow(df) == 0)
     return(ggplot2::ggplot() + ggplot2::theme_void() +
              ggplot2::annotate("text", x = 0, y = 0,
-               label = "no balance terms available", size = 4,
+               label = .L("no balance terms available"), size = 4,
                colour = "#888"))
   # Replace any NA value with 0 so cumsum doesn't propagate NA
   df$value[is.na(df$value) | !is.finite(df$value)] <- 0
@@ -87,7 +87,7 @@
   df$idx  <- seq_len(nrow(df))
 
   net_df <- data.frame(
-    term      = "Net N*",
+    term      = .L("Net N*"),
     idx       = nrow(df) + 1,
     cum_start = 0,
     cum_end   = net_value,
@@ -129,7 +129,7 @@
     # Net bar value at the bottom
     ggplot2::annotate("text",
       x = nrow(df) + 1, y = net_value * 0.5,
-      label = sprintf("Net\n%.0f", net_value),
+      label = sprintf("%s\n%.0f", .L("Net"), net_value),
       fontface = "bold", colour = .C_BLUE_DARK, size = 4.2) +
     ggplot2::scale_x_continuous(
       breaks = plot_df$idx,
@@ -148,7 +148,7 @@
                            colour = .C_ADD_DARK, linewidth = 0.7) +
       ggplot2::annotate("text",
         x = nrow(df) + 1, y = mas_cap,
-        label = sprintf("max = %.0f", mas_cap),
+        label = sprintf("%s = %.0f", .L("max"), mas_cap),
         hjust = 1, vjust = -0.4, colour = .C_ADD_DARK, size = 3.3)
   g
 }
@@ -239,11 +239,11 @@
   zvn_applied <- sc(zvn_applied)
   zvn_limit   <- sc(zvn_limit)
   if (!requireNamespace("patchwork", quietly = TRUE)) {
-    return(.agrinutri_gauge(net, mas, "Net N*  vs  crop maximum"))
+    return(.agrinutri_gauge(net, mas, .L("Net N*  vs  crop maximum")))
   }
-  g1 <- .agrinutri_gauge(net, mas, "Net N*  vs  crop maximum")
+  g1 <- .agrinutri_gauge(net, mas, .L("Net N*  vs  crop maximum"))
   g2 <- .agrinutri_gauge(zvn_applied, zvn_limit,
-                     "Livestock N  vs  170 kg/ha")
+                     .L("Livestock N  vs  170 kg/ha"))
   patchwork::wrap_plots(g1, g2, ncol = 2)
 }
 
@@ -251,7 +251,7 @@
 # Histogram of a raster layer, coloured by user-supplied bins.
 # ---------------------------------------------------------------------
 .agrinutri_raster_hist <- function(r, breaks, bin_colors = NULL,
-                               xlab = "value", cumulative = TRUE) {
+                               xlab = .L("value"), cumulative = TRUE) {
   vals <- tryCatch({
     v <- if (inherits(r, "SpatRaster"))
            terra::values(r, na.rm = TRUE)
@@ -260,13 +260,13 @@
   }, error = function(e) NULL)
   if (is.null(vals) || length(vals) == 0)
     return(ggplot2::ggplot() + ggplot2::theme_void() +
-             ggplot2::annotate("text", x = 0, y = 0, label = "no data"))
+             ggplot2::annotate("text", x = 0, y = 0, label = .L("no data")))
   df <- data.frame(v = vals)
   b  <- seq(min(vals), max(vals), length.out = 30)
   g <- ggplot2::ggplot(df, ggplot2::aes(x = v)) +
     ggplot2::geom_histogram(bins = 30, fill = .C_BLUE_FILL,
                             colour = .C_BLUE_DARK, linewidth = 0.3) +
-    ggplot2::labs(x = xlab, y = "pixel count") +
+    ggplot2::labs(x = xlab, y = .L("pixel count")) +
     ggplot2::theme_minimal(base_size = 11)
   # Add threshold lines
   if (!is.null(breaks)) {
@@ -320,7 +320,8 @@
     ggplot2::geom_text(ggplot2::aes(
       label = sprintf("%.1f %%\n(%.1f ha)", percent, ha)),
       vjust = -0.2, size = 3.6) +
-    ggplot2::labs(x = NULL, y = "area fraction (%)") +
+    ggplot2::labs(x = NULL, y = .L("area fraction (%)")) +
+    ggplot2::scale_x_discrete(labels = .L_all) +
     ggplot2::ylim(0, max(zone_df$percent) * 1.20 + 5) +
     ggplot2::theme_minimal(base_size = 12) +
     ggplot2::theme(panel.grid.major.x = ggplot2::element_blank())
@@ -338,16 +339,16 @@
   )
   d$source <- factor(d$source, levels = rev(d$source))
   g <- ggplot2::ggplot(d,
-    ggplot2::aes(x = "Applied N", y = value, fill = source)) +
+    ggplot2::aes(x = .L("Applied N"), y = value, fill = source)) +
     ggplot2::geom_col(width = 0.45, colour = "grey30") +
     ggplot2::scale_fill_manual(values = c(
       "Pre-sowing organic" = .C_GREEN_FILL,
-      "In-season mineral"  = .C_BLUE_FILL)) +
+      "In-season mineral"  = .C_BLUE_FILL), labels = .L_all) +
     ggplot2::geom_hline(yintercept = n_target, linetype = "dashed",
                         colour = .C_BLUE_DARK, linewidth = 0.7) +
     ggplot2::annotate("text",
                        x = 1.3, y = n_target,
-                       label = sprintf("N target = %.0f", n_target),
+                       label = sprintf("%s = %.0f", .L("N target"), n_target),
                        hjust = 0, size = 3.4, colour = .C_BLUE_DARK)
   if (is.finite(mas_cap))
     g <- g +
@@ -355,13 +356,13 @@
                           colour = .C_ADD_DARK, linewidth = 0.8) +
       ggplot2::annotate("text",
         x = 1.3, y = mas_cap,
-        label = sprintf("max = %.0f", mas_cap),
+        label = sprintf("%s = %.0f", .L("max"), mas_cap),
         hjust = 0, size = 3.4, colour = .C_ADD_DARK)
   g +
     ggplot2::geom_hline(yintercept = zvn, linetype = "dotted",
                         colour = "grey40", linewidth = 0.6) +
     ggplot2::annotate("text", x = 1.3, y = zvn,
-                       label = sprintf("limit = %.0f", zvn),
+                       label = sprintf("%s = %.0f", .L("limit"), zvn),
                        hjust = 0, size = 3.2, colour = "grey40") +
     ggplot2::coord_flip(clip = "off") +
     ggplot2::labs(x = NULL, y = expression("kg N ha"^-1),

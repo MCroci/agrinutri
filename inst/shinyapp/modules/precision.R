@@ -24,7 +24,8 @@ precisionUI <- function(id) {
               selected = 1),
             conditionalPanel(
               condition = "input.strip_plot == 'upload'", ns = ns,
-              .agrinutri_field_input(ns("strip_field_file"))),
+              .agrinutri_field_input(ns("strip_field_file")),
+              uiOutput(ns("strip_field_status"))),
             fluidRow(
               column(4, numericInput(ns("machine_w"),
                                       "Machine width (m)",
@@ -278,15 +279,17 @@ precisionUI <- function(id) {
                           selected = "P01"),
               conditionalPanel(
                 condition = "input.s2_plot == 'upload'", ns = ns,
-                .agrinutri_field_input(ns("s2_field_file"))),
+                .agrinutri_field_input(ns("s2_field_file")),
+                uiOutput(ns("s2_field_status"))),
               dateRangeInput(ns("s2_dates"), "Period",
                              start = as.Date("2024-06-15"), end = as.Date("2024-08-15")),
               actionButton(ns("s2_find"), tagList(icon("magnifying-glass"), " Find scenes"),
                            class = "btn btn-default", width = "100%"),
               p(class = "agrinutri-muted", style = "margin-top: 8px;",
                 "Pick a row (clear field, right crop stage) and download it."),
+              checkboxInput(ns("s2_clear_only"), "Only scenes with the field clear (at least 90 %)", value = TRUE),
               DT::DTOutput(ns("s2_table")),
-              actionButton(ns("s2_get"), tagList(icon("download"), " Download selected scene"),
+              actionButton(ns("s2_get"), tagList(icon("download"), " Download the clearest scene"),
                            class = "btn btn-default", width = "100%")
             ),
             conditionalPanel(
@@ -406,14 +409,14 @@ precisionServer <- function(id, research_mode, app_state) {
 
     output$vi_plot <- renderPlot({
       r <- vi_rast(); req(r)
-      terra::plot(r, main = "Input VI", col = hcl.colors(100, "YlGn"))
+      terra::plot(r, main = .L("Input VI"), col = hcl.colors(100, "YlGn"))
     })
 
     output$vrt_plot <- renderPlot({
       o <- vrt_out(); req(o)
       r <- o$rate_raster %||% o
       terra::plot(r,
-        main = "VRT prescription (kg N/ha)",
+        main = .L("VRT prescription (kg N/ha)"),
         col = hcl.colors(100, "RdYlGn", rev = TRUE))
     })
     output$vrt_hist <- renderPlot({
@@ -424,7 +427,7 @@ precisionServer <- function(id, research_mode, app_state) {
               .as_num(app_state$n_target)
             else .as_num(input$n_dose)
       .agrinutri_raster_hist(r, breaks = nt,
-                         xlab = "N rate (kg N/ha)")
+                         xlab = .L("N rate (kg N/ha)"))
     })
     `%||%` <- function(a, b) if (is.null(a)) b else a
 
@@ -493,14 +496,14 @@ precisionServer <- function(id, research_mode, app_state) {
 
     output$emp_nni_plot <- renderPlot({
       o <- emp_nni_out(); req(o)
-      terra::plot(o$NNI, main = sprintf("NNI (%s -> %s regression)",
+      terra::plot(o$NNI, main = sprintf(.L("NNI (%s -> %s regression)"),
                                          o$index, o$crop),
                   col = hcl.colors(100, "RdYlGn"))
     })
     output$emp_zones_plot <- renderPlot({
       o <- emp_nni_out(); req(o)
       terra::plot(o$zones,
-                  main = "Zones (1 deficient / 2 optimal / 3 excessive)",
+                  main = .L("Zones (1 deficient / 2 optimal / 3 excessive)"),
                   col = c("#C0392B", "#2F7A44", "#1F4E79"))
     })
     output$emp_summary <- renderUI({
@@ -576,10 +579,32 @@ precisionServer <- function(id, research_mode, app_state) {
     })
 
     # ---- Sentinel-2 image: online search, example scene or upload ----
+    # ---- The user's field: loaded once (from either uploader), used by every tab ----
+    load_field <- function(f) {
+      x <- tryCatch(.agrinutri_read_field(f), error = function(e) {
+        showNotification(conditionMessage(e), type = "error", duration = 10); NULL })
+      if (is.null(x)) return()
+      app_state$field <- x
+      app_state$field_name <- f$name[grepl("[.](geojson|json|gpkg|kml|shp)$", f$name, ignore.case = TRUE)][1]
+      updateSelectInput(session, "strip_plot", selected = "upload")
+      updateSelectInput(session, "s2_plot", selected = "upload")
+    }
+    observeEvent(input$strip_field_file, load_field(input$strip_field_file))
+    observeEvent(input$s2_field_file, load_field(input$s2_field_file))
+    field_status <- renderUI({
+      x <- app_state$field
+      if (is.null(x)) return(NULL)
+      ha <- as.numeric(sf::st_area(x)) / 1e4
+      div(class = "agrinutri-alert agrinutri-alert-ok", style = "margin-top: 0;",
+          icon("check"), " ", sprintf("Field loaded: %s (%.1f ha), used in every tab.", app_state$field_name, ha))
+    })
+    output$strip_field_status <- field_status
+    output$s2_field_status <- field_status
+
     s2_field <- reactive({
       if (identical(input$s2_plot, "upload")) {
-        req(input$s2_field_file)
-        .agrinutri_read_field(input$s2_field_file)
+        req(app_state$field)
+        app_state$field
       } else {
         farm <- sf::st_read(system.file("extdata/piacenza_farm.geojson", package = "agrinutri"), quiet = TRUE)
         farm[farm$plot == input$s2_plot, ]
@@ -593,15 +618,33 @@ precisionServer <- function(id, research_mode, app_state) {
                                                         type = "error", duration = 10); NULL })
       })
     })
-    output$s2_table <- DT::renderDT({
+    # scenes shown in the table; row indices of the table refer to this data frame
+    s2_view <- reactive({
       sc <- s2_scn(); req(sc)
-      DT::datatable(sc[, c("date", "field_clear", "ndvi", "tile_cloud")], selection = "single", rownames = FALSE,
-                    colnames = c("Date", "Clear field %", "NDVI", "Tile cloud %"),
-                    options = list(pageLength = 6, dom = "tp", ordering = FALSE))
+      if (isTRUE(input$s2_clear_only)) sc[sc$field_clear >= 90, , drop = FALSE] else sc
+    })
+    output$s2_table <- DT::renderDT({
+      sc <- s2_view()
+      DT::formatStyle(
+        DT::datatable(sc[, c("date", "field_clear", "ndvi", "tile_cloud")], selection = "single", rownames = FALSE,
+                      colnames = c("Date", "Clear field %", "NDVI", "Tile cloud %"),
+                      options = list(dom = "t", paging = FALSE, ordering = FALSE, scrollY = "240px",
+                                     scrollCollapse = TRUE, language = list(emptyTable = "No scene in this period."))),
+        "field_clear", target = "row",
+        backgroundColor = DT::styleInterval(c(50, 95), c("#F4F6F6", "#FFFFFF", "#EAF7F1")),
+        color = DT::styleInterval(50, c("#8A97A3", "#10233A")))
+    })
+    # the button says which scene it will download
+    observe({
+      sc <- tryCatch(s2_view(), error = function(e) NULL)
+      i <- input$s2_table_rows_selected
+      lbl <- if (!is.null(sc) && length(i)) sprintf(" Download the scene of %s", as.character(sc$date[i]))
+             else " Download the clearest scene"
+      updateActionButton(session, "s2_get", label = lbl, icon = icon("download"))
     })
     s2_dl <- reactiveVal(NULL)
     observeEvent(input$s2_get, {
-      sc <- s2_scn(); req(sc, nrow(sc) > 0)
+      sc <- s2_view(); req(nrow(sc) > 0)
       i <- input$s2_table_rows_selected
       if (!length(i)) i <- which.max(sc$field_clear)
       dest <- tempfile("s2_", fileext = ".tif")
@@ -688,7 +731,7 @@ precisionServer <- function(id, research_mode, app_state) {
     })
     output$zones_plot <- renderPlot({
       o <- nni_out(); req(o)
-      terra::plot(o$zones, main = "Zones (1 deficient / 2 optimal / 3 excessive)",
+      terra::plot(o$zones, main = .L("Zones (1 deficient / 2 optimal / 3 excessive)"),
                   col = c("#C0392B", "#2F7A44", "#1F4E79"))
     })
 
@@ -698,8 +741,8 @@ precisionServer <- function(id, research_mode, app_state) {
       ex <- system.file("extdata/example_farm.geojson", package = "agrinutri")
       farm <- sf::st_read(ex, quiet = TRUE)
       if (identical(input$strip_plot, "upload")) {
-        req(input$strip_field_file)
-        return(sf::st_transform(.agrinutri_read_field(input$strip_field_file), sf::st_crs(farm)))
+        req(app_state$field)
+        return(sf::st_transform(app_state$field, sf::st_crs(farm)))
       }
       idx <- as.integer(input$strip_plot %||% 1)
       farm[idx, , drop = FALSE]
@@ -854,7 +897,7 @@ precisionServer <- function(id, research_mode, app_state) {
       ggplot2::ggplot(df, ggplot2::aes(x = dose, weight = area_ha)) +
         ggplot2::geom_histogram(bins = 20, fill = "#D5E4F0",
                                 colour = "#1F4E79", linewidth = 0.4) +
-        ggplot2::labs(x = "dose (kg N/ha)", y = "area (ha)") +
+        ggplot2::labs(x = .L("dose (kg N/ha)"), y = .L("area (ha)")) +
         ggplot2::theme_minimal(base_size = 11)
     })
 

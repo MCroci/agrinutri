@@ -125,7 +125,7 @@ spatialServer <- function(id, research_mode, app_state) {
       r <- result(); req(r)
       lyr <- tryCatch(r[["N_to_apply"]], error = function(e) r)
       terra::plot(lyr,
-        main = "Mineral N to apply (kg N/ha)",
+        main = .L("Mineral N to apply (kg N/ha)"),
         col = hcl.colors(100, "RdYlGn"))
     })
     output$nmap_hist <- renderPlot({
@@ -134,7 +134,7 @@ spatialServer <- function(id, research_mode, app_state) {
       mean_val <- tryCatch(terra::global(lyr, "mean", na.rm = TRUE)[1,1],
                             error = function(e) NA)
       .agrinutri_raster_hist(lyr, breaks = mean_val,
-                          xlab = "N rate (kg N/ha)")
+                          xlab = .L("N rate (kg N/ha)"))
     })
     output$spat_summary <- renderUI({
       r <- result(); req(r)

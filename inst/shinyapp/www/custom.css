@@ -154,6 +154,16 @@ a:hover { color: var(--ag-teal-deep); }
 
 /* --- Plots --- */
 .shiny-plot-output { background: #fff; border-radius: 12px; padding: 6px; }
+/* before the first calculation: a hint instead of a blank frame */
+.shiny-plot-output:empty {
+  display: flex; align-items: center; justify-content: center;
+  background: #FAFCFB; border: 1.5px dashed var(--ag-line);
+}
+.shiny-plot-output:empty::before {
+  content: "Run the calculation on the left to see this result.";
+  color: var(--ag-ink-soft); font-size: 0.9rem; padding: 0 20px; text-align: center;
+}
+html[lang="it"] .shiny-plot-output:empty::before { content: "Avvia il calcolo a sinistra per vedere questo risultato."; }
 
 /* --- Workflow steps --- */
 .agrinutri-stepbar { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 16px; padding: 0; }

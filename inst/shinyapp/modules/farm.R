@@ -259,7 +259,7 @@ farmServer <- function(id, research_mode, app_state) {
         ggplot2::scale_fill_manual(values = c(
           ok = "#D5E4F0", breach = "#F2D7D5"),
           guide = "none") +
-        ggplot2::labs(x = NULL, y = "N* (kg N/ha)") +
+        ggplot2::labs(x = NULL, y = .L("N* (kg N/ha)")) +
         ggplot2::theme_minimal(base_size = 12) +
         ggplot2::theme(panel.grid.major.x = ggplot2::element_blank())
     })

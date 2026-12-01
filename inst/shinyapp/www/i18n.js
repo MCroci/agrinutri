@@ -44,7 +44,7 @@
     "Soil analysis": "Analisi del suolo",
     "Sand (%)": "Sabbia (%)",
     "Clay (%)": "Argilla (%)",
-    "N tot (%)": "N totale (%)",
+    "N tot (g/kg)": "N totale (g/kg)",
     "SOM (%)": "Sostanza organica (%)",
     "O2 availability": "Disponibilità di O2",
     "Weather and history": "Meteo e storia del campo",
@@ -274,6 +274,22 @@
     "Find scenes": "Cerca le scene",
     "Pick a row (clear field, right crop stage) and download it.": "Scegli una riga (campo sereno, fase colturale giusta) e scaricala.",
     "Download selected scene": "Scarica la scena scelta",
+    "Download the clearest scene": "Scarica la scena più serena",
+    "No image selected yet.": "Nessuna immagine scelta.",
+    "Bundled GPR models detected.": "Modelli GPR inclusi trovati.",
+    "Found 8 PROSAIL-trained .json files in": "Trovati 8 file .json addestrati con PROSAIL in",
+    ". The pipeline will use them automatically.": ". Il calcolo li usa automaticamente.",
+    "Calibration caveat.": "Attenzione alla calibrazione.",
+    "Defaults for alpha_leaf and k (N:Chl) usually introduce": "I valori predefiniti di alpha_leaf e k (N:Chl) introducono di solito",
+    "15-30 % bias": "un errore sistematico del 15-30 %",
+    "in operational NNI. A minimal local recalibration dataset is 30-50 plot-level samples of biomass and total N across the target growing season.":
+      "nell'NNI operativo. Per ricalibrare localmente servono almeno 30-50 campioni per parcella di biomassa e N totale nella stagione di interesse.",
+    "term": "termine", "sign": "segno", "value": "valore",
+    "Only scenes with the field clear (at least 90 %)": "Solo scene con il campo sereno (almeno 90 %)",
+    "No scene in this period.": "Nessuna scena in questo periodo.",
+    "Clear field %": "Campo sereno %",
+    "Tile cloud %": "Nubi sulla tile %",
+    "Date": "Data",
     "S2 L2A 10-band GeoTIFF": "GeoTIFF S2 L2A a 10 bande",
     "Path to GPR models directory (leave empty to use bundled models)": "Cartella dei modelli GPR (lascia vuoto per usare quelli inclusi)",
     "Canopy-N path": "Via di stima dell'N della chioma",
@@ -386,6 +402,8 @@
     [/^Downloading the scene of (.+)\.\.\.$/, "Scarico la scena del $1..."],
     [/^Scene of (.+) downloaded and ready\.$/, "Scena del $1 scaricata e pronta."],
     [/^Showing (\d+) to (\d+) of (\d+) entries$/, "Righe da $1 a $2 di $3"],
+    [/^Download the scene of (.+)$/, "Scarica la scena del $1"],
+    [/^Field loaded: (.+) \((.+) ha\), used in every tab\.$/, "Campo caricato: $1 ($2 ha), usato in tutte le schede."],
     [/^Download failed:(.*)$/, "Download non riuscito:$1"],
     [/^Search failed:(.*)$/, "Ricerca non riuscita:$1"]
   ];
@@ -462,7 +480,15 @@
       b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false");
     });
     if (lang === "it") walk(document.body); else restore();
+    sendLang();
   }
+
+  // plot labels are drawn by R: tell the server (input$lang)
+  function sendLang() {
+    if (window.Shiny && Shiny.setInputValue) Shiny.setInputValue("lang", lang);
+  }
+  document.addEventListener("shiny:connected", sendLang);
+  if (window.jQuery) jQuery(document).on("shiny:connected", sendLang);
 
   document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll(".ag-lang button").forEach(function (b) {
