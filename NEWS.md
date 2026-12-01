@@ -7,6 +7,17 @@
   result tiles, the logo in the header and as favicon; the research-mode switch
   floats at the bottom right on phones. Layout and functions are unchanged.
 
+* New `s2_scenes()` and `s2_download()`: list the Sentinel-2 L2A scenes over a
+  field with the clear share of the field and its median NDVI, and download one
+  scene cut to the field as the 10-band GeoTIFF read by
+  `estimate_biophysical()` (Microsoft Planetary Computer, anonymous access).
+* Shiny app: Italian interface (EN/IT switch in the header; crop names from
+  `crop_en2it`); Sentinel-2 scenes searched and downloaded from the NNI tab;
+  the strip prescription and the Sentinel-2 search take the user's field
+  boundary (GeoJSON, GeoPackage, KML or Shapefile); the P and K strategy is
+  shown in English; the spatial balance no longer fails on the bundled demo
+  (soil layers on different grids are aligned).
+
 ## Version 1.3.0 (2026-11-30)
 
 * New `design_strip_trial()`: adds an on-farm rate trial to a strip

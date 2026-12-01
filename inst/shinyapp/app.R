@@ -31,14 +31,21 @@ ui <- navbarPage(
     useShinyjs(),
     tags$head(
       tags$link(rel = "stylesheet", type = "text/css", href = "custom.css"),
-      tags$link(rel = "icon", type = "image/png", href = "favicon.png")
+      tags$link(rel = "icon", type = "image/png", href = "favicon.png"),
+      tags$script(HTML(sprintf("window.AG_CROPS = %s;",
+                               jsonlite::toJSON(as.list(agrinutri::crop_en2it), auto_unbox = TRUE)))),
+      tags$script(src = "i18n.js")
     ),
     # Mode toggle - visible on every tab, top-right of the navbar
     absolutePanel(
       class = "agrinutri-mode-toggle",
       top = "10px", right = "14px", width = "auto",
-      checkboxInput("research_mode",
-                    label = "Research mode", value = FALSE, width = "auto")
+      div(class = "agrinutri-mode-row",
+        div(class = "ag-lang", role = "group", `aria-label` = "Language / Lingua",
+            tags$button(type = "button", `data-lang` = "en", `aria-pressed` = "true", "EN"),
+            tags$button(type = "button", `data-lang` = "it", `aria-pressed` = "false", "IT")),
+        checkboxInput("research_mode",
+                      label = "Research mode", value = FALSE, width = "auto"))
     )
   ),
 

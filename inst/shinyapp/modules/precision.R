@@ -16,11 +16,15 @@ precisionUI <- function(id) {
               "farm plot and assign a dose per strip. Output is ready to",
               "be exported in any tractor-monitor format."),
             selectInput(ns("strip_plot"),
-              "Plot (from demo farm)",
-              choices = c("P01 Campo Grande"   = 1,
-                          "P03 Lower Ditch"    = 3,
-                          "P06 Riverbank"      = 6),
+              "Field",
+              choices = c("My field (upload its boundary)" = "upload",
+                          "Example farm: P01 Campo Grande" = 1,
+                          "Example farm: P03 Lower Ditch"  = 3,
+                          "Example farm: P06 Riverbank"    = 6),
               selected = 1),
+            conditionalPanel(
+              condition = "input.strip_plot == 'upload'", ns = ns,
+              .agrinutri_field_input(ns("strip_field_file"))),
             fluidRow(
               column(4, numericInput(ns("machine_w"),
                                       "Machine width (m)",
@@ -260,9 +264,36 @@ precisionUI <- function(id) {
             selectInput(ns("nni_crop"), "Crop",
                         choices = .NNI_CROP_CHOICES,
                         selected = "wheat"),
-            fileInput(ns("s2_file"),
-                      "S2 L2A 10-band GeoTIFF",
-                      accept = c(".tif", ".tiff")),
+            radioButtons(ns("s2_source"), "Sentinel-2 image",
+                         choices = c("Find it online (Sentinel-2 L2A)" = "online",
+                                     "Example scene (plot P01, 21 Jul 2024)" = "example",
+                                     "Upload a 10-band GeoTIFF" = "upload"),
+                         selected = "online"),
+            conditionalPanel(
+              condition = "input.s2_source == 'online'", ns = ns,
+              selectInput(ns("s2_plot"), "Field",
+                          choices = c("My field (upload its boundary)" = "upload",
+                                      "Example farm: P01" = "P01", "Example farm: P02" = "P02",
+                                      "Example farm: P03" = "P03", "Example farm: P04" = "P04"),
+                          selected = "P01"),
+              conditionalPanel(
+                condition = "input.s2_plot == 'upload'", ns = ns,
+                .agrinutri_field_input(ns("s2_field_file"))),
+              dateRangeInput(ns("s2_dates"), "Period",
+                             start = as.Date("2024-06-15"), end = as.Date("2024-08-15")),
+              actionButton(ns("s2_find"), tagList(icon("magnifying-glass"), " Find scenes"),
+                           class = "btn btn-default", width = "100%"),
+              p(class = "agrinutri-muted", style = "margin-top: 8px;",
+                "Pick a row (clear field, right crop stage) and download it."),
+              DT::DTOutput(ns("s2_table")),
+              actionButton(ns("s2_get"), tagList(icon("download"), " Download selected scene"),
+                           class = "btn btn-default", width = "100%")
+            ),
+            conditionalPanel(
+              condition = "input.s2_source == 'upload'", ns = ns,
+              fileInput(ns("s2_file"), "S2 L2A 10-band GeoTIFF", accept = c(".tif", ".tiff"))
+            ),
+            uiOutput(ns("s2_status")),
             textInput(ns("model_dir"),
                       "Path to GPR models directory (leave empty to use bundled models)",
                       value = ""),
@@ -544,8 +575,63 @@ precisionServer <- function(id, research_mode, app_state) {
       }
     })
 
+    # ---- Sentinel-2 image: online search, example scene or upload ----
+    s2_field <- reactive({
+      if (identical(input$s2_plot, "upload")) {
+        req(input$s2_field_file)
+        .agrinutri_read_field(input$s2_field_file)
+      } else {
+        farm <- sf::st_read(system.file("extdata/piacenza_farm.geojson", package = "agrinutri"), quiet = TRUE)
+        farm[farm$plot == input$s2_plot, ]
+      }
+    })
+    s2_scn <- eventReactive(input$s2_find, {
+      withProgress(message = "Searching Sentinel-2 scenes...", value = 0.4, {
+        tryCatch({ sc <- agrinutri::s2_scenes(s2_field(), input$s2_dates[1], input$s2_dates[2])
+                   sc[order(sc$date, decreasing = TRUE), , drop = FALSE] },   # newest first, same order in table and download
+                 error = function(e) { showNotification(paste("Search failed:", conditionMessage(e)),
+                                                        type = "error", duration = 10); NULL })
+      })
+    })
+    output$s2_table <- DT::renderDT({
+      sc <- s2_scn(); req(sc)
+      DT::datatable(sc[, c("date", "field_clear", "ndvi", "tile_cloud")], selection = "single", rownames = FALSE,
+                    colnames = c("Date", "Clear field %", "NDVI", "Tile cloud %"),
+                    options = list(pageLength = 6, dom = "tp", ordering = FALSE))
+    })
+    s2_dl <- reactiveVal(NULL)
+    observeEvent(input$s2_get, {
+      sc <- s2_scn(); req(sc, nrow(sc) > 0)
+      i <- input$s2_table_rows_selected
+      if (!length(i)) i <- which.max(sc$field_clear)
+      dest <- tempfile("s2_", fileext = ".tif")
+      ok <- withProgress(message = sprintf("Downloading the scene of %s...", sc$date[i]), value = 0.5, {
+        tryCatch({ agrinutri::s2_download(s2_field(), id = sc$id[i], dest = dest); TRUE },
+                 error = function(e) { showNotification(paste("Download failed:", conditionMessage(e)),
+                                                        type = "error", duration = 10); FALSE })
+      })
+      if (isTRUE(ok)) s2_dl(list(path = dest, date = sc$date[i]))
+    })
+    s2_path <- reactive({
+      switch(input$s2_source,
+             example = system.file("extdata/sentinel-2/S2_piacenza_P01_20240721.tif", package = "agrinutri"),
+             upload  = input$s2_file$datapath,
+             online  = s2_dl()$path)
+    })
+    output$s2_status <- renderUI({
+      path <- s2_path()
+      if (is.null(path) || !nzchar(path)) return(p(class = "agrinutri-muted", "No image selected yet."))
+      lab <- switch(input$s2_source, example = "Example scene ready (P01, 21 July 2024).",
+                    upload = "Uploaded image ready.",
+                    online = sprintf("Scene of %s downloaded and ready.", s2_dl()$date))
+      div(class = "agrinutri-alert agrinutri-alert-ok", icon("circle-check"), " ", lab)
+    })
+
     nni_out <- eventReactive(input$run_nni, {
-      req(input$s2_file)
+      s2_raster <- s2_path()
+      if (is.null(s2_raster) || !nzchar(s2_raster)) {
+        showNotification("Choose a Sentinel-2 image first.", type = "warning"); return(NULL)
+      }
       model_path <- .nni_model_dir()
       if (is.null(model_path) || is.na(model_path) ||
           !nzchar(model_path) || !dir.exists(model_path)) {
@@ -570,7 +656,7 @@ precisionServer <- function(id, research_mode, app_state) {
                 "FVC")
       withProgress(message = "Running S2 -> NNI pipeline...", value = 0.3, {
         maps <- tryCatch(agrinutri::estimate_biophysical(
-          raster_path = input$s2_file$datapath,
+          raster_path = s2_raster,
           output_dir  = tempfile("nni_", fileext = ""),
           variables   = vars,
           model_dir   = model_path
@@ -611,6 +697,10 @@ precisionServer <- function(id, research_mode, app_state) {
       if (!requireNamespace("sf", quietly = TRUE)) return(NULL)
       ex <- system.file("extdata/example_farm.geojson", package = "agrinutri")
       farm <- sf::st_read(ex, quiet = TRUE)
+      if (identical(input$strip_plot, "upload")) {
+        req(input$strip_field_file)
+        return(sf::st_transform(.agrinutri_read_field(input$strip_field_file), sf::st_crs(farm)))
+      }
       idx <- as.integer(input$strip_plot %||% 1)
       farm[idx, , drop = FALSE]
     })

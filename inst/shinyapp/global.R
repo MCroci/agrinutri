@@ -146,3 +146,36 @@ source("modules/plan.R",      local = TRUE)
 source("modules/precision.R", local = TRUE)
 source("modules/spatial.R",   local = TRUE)
 source("modules/farm.R",      local = TRUE)
+
+# Field boundary uploaded by the user: GeoJSON, GeoPackage, KML, or a Shapefile given as its
+# .shp + .shx + .dbf (+ .prj) files selected together. Returns the first feature, valid, in WGS84.
+.agrinutri_read_field <- function(f) {
+  paths <- file.path(dirname(f$datapath[1]), f$name)
+  todo <- !file.exists(paths)  # shapefile parts need their own names; skip if already renamed
+  ok <- file.rename(f$datapath[todo], paths[todo])
+  main <- paths[grepl("[.](geojson|json|gpkg|kml|shp)$", paths, ignore.case = TRUE)][1]
+  validate(need(!is.na(main) && all(ok),
+                "Choose a .geojson, .gpkg or .kml file, or the .shp together with its .shx, .dbf and .prj."))
+  x <- tryCatch(sf::st_read(main, quiet = TRUE), error = function(e) NULL)
+  validate(need(!is.null(x) && nrow(x) > 0, "The file could not be read as a vector layer."))
+  x <- x[sf::st_geometry_type(x) %in% c("POLYGON", "MULTIPOLYGON"), ]
+  validate(need(nrow(x) > 0, "The file has no polygon."),
+           need(!is.na(sf::st_crs(x)), "The file has no coordinate reference system (add the .prj)."))
+  sf::st_transform(sf::st_make_valid(x[1, ]), 4326)
+}
+
+.agrinutri_field_input <- function(id) {
+  tagList(
+    fileInput(id, "Field boundary (polygon)", multiple = TRUE,
+              accept = c(".geojson", ".json", ".gpkg", ".kml", ".shp", ".shx", ".dbf", ".prj", ".cpg")),
+    div(class = "agrinutri-muted", style = "margin-top: -10px; margin-bottom: 12px;",
+        "GeoJSON, GeoPackage or KML; for a Shapefile select the .shp, .shx, .dbf and .prj together. The first polygon is used.")
+  )
+}
+
+# Soil rasters on slightly different grids (e.g. the bundled Sand layer): resample onto the first one.
+.agrinutri_align_stack <- function(paths) {
+  r <- lapply(paths, terra::rast)
+  terra::rast(lapply(r, function(x) if (terra::compareGeom(x, r[[1]], stopOnError = FALSE)) x
+                                    else terra::resample(x, r[[1]], method = "bilinear")))
+}

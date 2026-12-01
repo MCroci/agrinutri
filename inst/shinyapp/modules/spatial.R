@@ -78,13 +78,13 @@ spatialServer <- function(id, research_mode, app_state) {
                                   "Cremonesi_Sand.tif",
                                   "Cremonesi_CNratio.tif"))
         if (!all(file.exists(paths))) return(NULL)
-        s <- terra::rast(paths)
+        s <- .agrinutri_align_stack(paths)
         names(s) <- c("TN", "SOM", "Clay", "Sand", "CNratio")
         s
       } else {
         req(input$tn_tif, input$som_tif, input$clay_tif,
             input$sand_tif, input$cn_tif)
-        s <- terra::rast(c(input$tn_tif$datapath,
+        s <- .agrinutri_align_stack(c(input$tn_tif$datapath,
                            input$som_tif$datapath,
                            input$clay_tif$datapath,
                            input$sand_tif$datapath,

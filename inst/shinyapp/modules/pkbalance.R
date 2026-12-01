@@ -116,7 +116,7 @@ pkBalanceServer <- function(id, research_mode, app_state) {
                    paste0(target_name, " to apply (kg ha\u207B\u00B9)"))),
           div(class = "agrinutri-kpi",
               span(class = "agrinutri-kpi-value",
-                   as.character(b$strategy %||% "--")),
+                   .agrinutri_strategy_en(b$strategy)),
               span(class = "agrinutri-kpi-label", "Strategy")))
     }
     `%||%` <- function(a, b) if (is.null(a)) b else a
@@ -161,4 +161,11 @@ pkBalanceServer <- function(id, research_mode, app_state) {
                        type = "message", duration = 3)
     })
   })
+}
+
+# P_balance() / K_balance() return the strategy labels of the guidelines (Italian); show them in English
+.agrinutri_strategy_en <- function(x) {
+  x <- as.character(x %||% "--")
+  en <- c(Arricchimento = "Enrichment", Mantenimento = "Maintenance", Riduzione = "Reduction")
+  ifelse(x %in% names(en), en[x], x)
 }

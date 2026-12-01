@@ -15,7 +15,7 @@ farmUI <- function(id) {
           "Each feature needs the columns required by ", tags$code("N_balance()"),
           " (crop, soil analysis, organic history)."),
         radioButtons(ns("source_sel"),
-          "Origine dati",
+          "Data source",
           choices = c("Bundled demo (35.5 ha, 8 fields)" = "demo",
                       "Upload your GeoJSON / Shapefile"      = "upload"),
           selected = "demo"),
