@@ -26,9 +26,9 @@ R package; Nutrient balance; Fertilisation planning; Nitrogen; Precision agricul
 
 | Nr | Code metadata description | Metadata |
 |----|-----------------------|--------------------------------------|
-| C1 | Current code version | v1.3.2 |
+| C1 | Current code version | v1.3.3 |
 | C2 | Permanent link to code/repository used for this code version | https://github.com/mcroci/agrinutri |
-| C3 | Permanent link to reproducible capsule | https://doi.org/10.5281/zenodo.24719166 |
+| C3 | Permanent link to reproducible capsule | https://doi.org/10.5281/zenodo.24719779 |
 | C4 | Legal code license | MIT License |
 | C5 | Code versioning system used | git |
 | C6 | Software code languages, tools and services used | R |
@@ -60,7 +60,7 @@ The nitrogen balance is N = A − B + C + D − E − F − G, where A is crop d
 
 The main functionalities are grouped in Table 1.
 
-Table: Table 1. Main functionalities of agrinutri 1.3.2.
+Table: Table 1. Main functionalities of agrinutri 1.3.3.
 
 | Area | Functions |
 |------------|------------------------------------|
@@ -81,12 +81,12 @@ The remote-sensing module goes from a Sentinel-2 Level-2A scene to a nitrogen di
 
 The variable-rate functions turn a vegetation index, such as the normalised difference vegetation index (NDVI), or an NNI map into rates with a calibration ramp, the sufficiency index of Holland and Schepers [-@holland2010], quantile classes or NNI zones. Whatever the method, the rates are rescaled so that their area-weighted mean equals the balance dose N\* within user bounds: the map changes where nitrogen goes, not how much. `build_strip_prescription()` tiles a field along the A–B line of the machine, in the local UTM zone so that working width and cell length are true ground distances, and `design_strip_trial()` turns some of its machine passes into an on-farm rate trial.
 
-`run_app()` opens a Shiny interface, in English or Italian, that runs the same functions without code, from the balance of one field to the search of a Sentinel-2 scene, the farm map and the prescription; a public instance runs at https://01a231b5-ca65-c694-f802-9c8420aff04d.share.connect.posit.cloud/.
+`run_app()` opens a Shiny interface, in English or Italian, that runs the same functions without code, from the balance of one field to the Sentinel-2 scene search, the farm map and the prescription; a public instance runs at https://01a231b5-ca65-c694-f802-9c8420aff04d.share.connect.posit.cloud/.
 
 
 ## 2.3. Quality assurance
 
-The default coefficients follow the regional guidelines, and the documentation lists where the implementation departs from the printed text, for example in the mineralisation rates of sandy soils. The test suite (187 tests, 862 expectations, about 88 percent line coverage) covers every balance term, the crop maximum dose checks, the exact mass balance of the prescriptions and the export formats, and runs on Windows, macOS and Linux through continuous integration.
+The default coefficients follow the regional guidelines, and the documentation lists where the implementation departs from the printed text, for example in the mineralisation rates of sandy soils. The test suite (187 tests, 862 expectations, about 86 percent line coverage) covers every balance term, the crop maximum dose checks, the exact mass balance of the prescriptions and the export formats, and runs on Windows, macOS and Linux through continuous integration.
 
 # 3. Illustrative examples
 
