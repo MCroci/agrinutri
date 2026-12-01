@@ -24,7 +24,16 @@ NFERT = r"""@misc{agrinutri2026,
   doi = {10.5281/zenodo.24719779}
 }"""
 
-EXTRA = [r"""@misc{ipcc2019,
+EXTRA = [r"""@article{hillier2011,
+  author = {Hillier, Jonathan and Walter, Christof and Malin, Daniella and Garcia-Suarez, Tirma and Mila-i-Canals, Llorenc and Smith, Pete},
+  title = {A farm-focused calculator for emissions from crop and livestock production},
+  journal = {Environmental Modelling \& Software},
+  volume = {26},
+  number = {9},
+  pages = {1070--1078},
+  year = {2011},
+  doi = {10.1016/j.envsoft.2011.03.014}
+}""", r"""@misc{ipcc2019,
   author = {{IPCC}},
   title = {2019 Refinement to the 2006 {IPCC} Guidelines for National Greenhouse Gas Inventories, Volume 4, Chapter 11: {N2O} emissions from managed soils, and {CO2} emissions from lime and urea application},
   year = {2019},
