@@ -209,11 +209,13 @@ rx <- build_strip_prescription(field, machine_width = 24,
 pf   <- sf::st_read(system.file("extdata/piacenza_farm.geojson", package = "agrinutri"),
                     quiet = TRUE)
 p01  <- pf[pf$plot == "P01", ]
-ndvi <- compute_vi(terra::rast(system.file("extdata/sentinel-2/S2_piacenza_P01_20240721.tif", package = "agrinutri")), "NDVI",
+s2_file <- system.file("extdata/sentinel-2/S2_piacenza_P01_20240721.tif",
+                       package = "agrinutri")
+ndvi <- compute_vi(terra::rast(s2_file), "NDVI",
                    scale_factor = 10000)
 rx2  <- build_strip_prescription(p01, machine_width = 24, cell_length = 30,
                                  variability = "calibration", vi_raster = ndvi,
                                  n_target = 175, min_dose = 140, max_dose = 210)
 export_prescription(rx2, file.path(tempdir(), "strips.shp"), format = "shp")
-#> Wrote /tmp/RtmpuncB8n/strips.shp  (149 polygons)
+#> Wrote /tmp/RtmpGpqVhS/strips.shp  (149 polygons)
 ```

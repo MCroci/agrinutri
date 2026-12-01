@@ -106,7 +106,7 @@ if (requireNamespace("sf", quietly = TRUE) && requireNamespace("xml2", quietly =
     isoxml_opts = list(task_name = "N top-dress", product = "Urea 46 pct",
                        unit = "kg/ha"))
 }
-#> Wrote /tmp/RtmpuncB8n/file1e0713f1ac12/field_rx.shp  (8 polygons)
-#> Wrote /tmp/RtmpuncB8n/file1e0713f1ac12/jd_rx.shp  (8 polygons)
-#> ISOXML written to /tmp/RtmpuncB8n/file1e0713f1ac12/TASKDATA/TASKDATA.XML
+#> Wrote /tmp/RtmpGpqVhS/file1de0195267f0/field_rx.shp  (8 polygons)
+#> Wrote /tmp/RtmpGpqVhS/file1de0195267f0/jd_rx.shp  (8 polygons)
+#> ISOXML written to /tmp/RtmpGpqVhS/file1de0195267f0/TASKDATA/TASKDATA.XML
 ```
