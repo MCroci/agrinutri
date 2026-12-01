@@ -1,4 +1,4 @@
-# CRAN submission comments: agrinutri 1.0.0
+# CRAN submission comments: agrinutri 1.4.0
 
 This is a new submission.
 
@@ -6,11 +6,11 @@ This is a new submission.
 
 - Local: Windows 11, R 4.5.1
 - GitHub Actions: macOS (release), Windows (release), Ubuntu (devel, release, oldrel-1)
-- (Before submission, also run win-builder (release and devel).)
+- win-builder: R-devel and R-release
 
 ## R CMD check results
 
-`R CMD check --as-cran` (with vignettes) returns
+`R CMD check --as-cran` (with vignettes and `--run-donttest`) returns
 
     0 errors | 0 warnings | 1 note
 
@@ -18,22 +18,25 @@ This is a new submission.
   Maintainer: 'Michele Croci <michele.croci@unicatt.it>'
   New submission
 
-(A local "unable to verify current time" note depends on network access
-during the check.)
-
 ## Notes on the package
 
-- `inst/extdata` (about 4 MB) holds the example data needed to run the
-  documented workflows: a cropped Sentinel-2 scene and field boundaries, six
-  small soil-property GeoTIFFs and the pre-trained Gaussian-process models
-  (JSON) used by `estimate_biophysical()`.
-- The example of `estimate_biophysical()` is in `\donttest{}` because loading
-  the Gaussian-process model takes about 8 s.
+- `inst/extdata` holds the example data used by the documented workflows:
+  three cropped Sentinel-2 scenes, field boundaries, small soil-property
+  GeoTIFFs and the pre-trained Gaussian-process models (JSON) used by
+  `estimate_biophysical()`. The source package is about 2.7 MB.
+- Examples run on the bundled data and write only to `tempdir()`. Examples in
+  `\donttest{}` are the ones that take more than a few seconds
+  (`spatial_N_balance()`, `variable_rate_N()`, `compute_NNI_from_S2()`), need
+  the optional package 'Rquefts' (`optimize_VR_DPI()`), or need internet
+  access to the Microsoft Planetary Computer catalogue (`s2_scenes()`,
+  `s2_download()`, guarded by `curl::has_internet()`). `run_app()` is wrapped
+  in `if (interactive())`.
+- Tests that need the network (Sentinel-2 search, SoilGrids) or a browser
+  (Shiny app) are skipped on CRAN.
 - Bundled data are ASCII; Italian crop names with accents are matched
   accent-insensitively.
-- The only hard dependency is `terra`. Other features (sf, jsonlite, Rquefts,
-  limSolve, shiny, geodata) are optional and loaded from Suggests. Tests and
-  examples that need the network (`soilgrids_input()`) are skipped on CRAN.
+- The only hard dependency is 'terra'. Other features (sf, jsonlite, xml2,
+  Rquefts, limSolve, shiny, geodata) are optional and loaded from Suggests.
 
 ## Reverse dependencies
 

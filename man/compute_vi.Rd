@@ -74,7 +74,9 @@ transparently.
 }
 \examples{
 # Sentinel-2 L2A scene of plot P01 (integer reflectance, 0-10000)
-s2 <- terra::rast(system.file("extdata/sentinel-2/S2_piacenza_P01_20240721.tif", package = "agrinutri"))
+s2_file <- system.file("extdata/sentinel-2/S2_piacenza_P01_20240721.tif",
+                       package = "agrinutri")
+s2 <- terra::rast(s2_file)
 ndvi  <- compute_vi(s2, "NDVI",  scale_factor = 10000)
 ndre  <- compute_vi(s2, "NDRE",  scale_factor = 10000)
 gndvi <- compute_vi(s2, "GNDVI", scale_factor = 10000)

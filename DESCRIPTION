@@ -44,7 +44,7 @@ Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.3
 Depends: R (>= 4.0.0)
 Imports: terra
-Suggests: testthat (>= 3.0.0), knitr, rmarkdown, jsonlite, shiny (>= 1.7.0),
+Suggests: testthat (>= 3.0.0), knitr, rmarkdown, curl, jsonlite, shiny (>= 1.7.0),
         shinyjs, DT, ggplot2, patchwork, sf, leaflet, xml2, spelling, Rquefts,
         limSolve, geodata
 VignetteBuilder: knitr

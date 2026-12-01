@@ -15,7 +15,9 @@
 #' @export
 #'
 #' @examples
-#' ndvi <- compute_vi(terra::rast(system.file("extdata/sentinel-2/S2_piacenza_P01_20240721.tif", package = "agrinutri")), "NDVI",
+#' s2_file <- system.file("extdata/sentinel-2/S2_piacenza_P01_20240721.tif",
+#'                        package = "agrinutri")
+#' ndvi <- compute_vi(terra::rast(s2_file), "NDVI",
 #'                    scale_factor = 10000)
 #' result <- estimate_N_rate_from_holland_schepers(ndvi, base_N_rate = 60)
 #' terra::plot(result$dose_raster, main = "Recommended N rates")

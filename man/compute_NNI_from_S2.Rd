@@ -136,7 +136,9 @@ Thresholds are user-configurable via the \code{nni_thresholds} argument.
 if (requireNamespace("jsonlite", quietly = TRUE)) {
   od <- tempfile()
   dir.create(od)
-  maps <- estimate_biophysical(system.file("extdata/sentinel-2/S2_piacenza_P01_20240721.tif", package = "agrinutri"), od,
+  s2_file <- system.file("extdata/sentinel-2/S2_piacenza_P01_20240721.tif",
+                         package = "agrinutri")
+  maps <- estimate_biophysical(s2_file, od,
                                variables = c("LAI", "Cm", "CNC_Cprot", "FVC"))
   nni <- compute_NNI_from_S2(maps$LAI, maps$Cm, maps$CNC_Cprot,
                              cnc_layer = "CNC_Cprot", crop = "maize", fvc = maps$FVC)
