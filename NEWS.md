@@ -1,6 +1,6 @@
 # agrinutri News
 
-## Development version
+## Version 1.3.1 (2026-12-01)
 
 * Shiny app restyled: Bootstrap 5 theme (bslib) with the logo's palette,
   Manrope font, white navigation bar with pill tabs, softer cards and tinted
