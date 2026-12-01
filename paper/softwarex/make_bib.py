@@ -18,10 +18,10 @@ EU2115 = r"""@misc{eu2021_2115,
 
 NFERT = r"""@misc{agrinutri2026,
   author = {Croci, Michele and Impollonia, Giorgio and Ferrarini, Andrea and Fiorini, Andrea and Ragazzi, Manuele and Franceschi, Nicolaj and Tabaglio, Vincenzo and Amaducci, Stefano},
-  title = {{agrinutri}: Nutrient Balances, Variable-Rate Fertilisation and Emission Footprints. {R} package version 1.3.3},
+  title = {{agrinutri}: Nutrient Balances, Variable-Rate Fertilisation and Emission Footprints. {R} package version 1.4.0},
   year = {2026},
   howpublished = {\url{https://github.com/mcroci/agrinutri}},
-  doi = {10.5281/zenodo.24719779}
+  doi = {10.5281/zenodo.24724022}
 }"""
 
 EXTRA = [r"""@article{hillier2011,
