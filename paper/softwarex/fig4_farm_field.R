@@ -31,5 +31,5 @@ pem <- ggplot(em, aes(dose, kg_CO2e_ha / 1000, fill = component)) +
                       strip.placement = "outside", panel.spacing.x = unit(1, "mm"),
                       axis.text.x = element_text(size = BASE - 1))
 bottom <- pkr + pem + plot_layout(widths = c(1.45, 1))
-save_fig(add_tags(top / rot / bottom + plot_layout(heights = c(1, 1.15, 0.6))) & theme(plot.tag.location = "margin"),
-         "fig4_farm_field", "double", 205)
+save_fig(add_tags(top / rot / bottom + plot_layout(heights = c(1, 1.1, 0.8))) & theme(plot.tag.location = "margin"),
+         "fig4_farm_field", "double", 225)
