@@ -16,6 +16,21 @@
   chartr(from, to, s)
 }
 
+#' Normalised copy of a lookup-table column, computed once per column object.
+#' The lookups run once per pixel in spatial_N_balance(), and normalising the
+#' whole column each time dominated the run time. identical() on the same
+#' column object is a pointer check, so a changed table (agrinutri_tables())
+#' is normalised again.
+#' @noRd
+.norm_cache <- new.env(parent = emptyenv())
+.cached_norm <- function(key, col, f) {
+  e <- .norm_cache[[key]]
+  if (!is.null(e) && identical(e$col, col)) return(e$val)
+  val <- f(col)
+  assign(key, list(col = col, val = val), envir = .norm_cache)
+  val
+}
+
 #' @noRd
 .crop_alias_to_canonical <- function() {
   # Only truly non-obvious variants that are neither in the English
@@ -78,13 +93,13 @@ resolve_crop <- function(x, table = agrinutri_data_get("uptake_table")) {
   if (!is.na(i_alias)) xn <- norm(amap[i_alias])
 
   # 1. Direct match on the primary column (English canonical since 0.12.0)
-  crop_norm <- norm(as.character(table$crop))
+  crop_norm <- .cached_norm("rc_crop", table$crop, function(v) norm(as.character(v)))
   i <- which(tolower(crop_norm) == tolower(xn))
   if (length(i) > 0) return(as.character(table$crop[i[1]]))
 
   # 2. Match on the Italian translation column (if present)
   if ("crop_it" %in% names(table)) {
-    it_norm <- norm(as.character(table$crop_it))
+    it_norm <- .cached_norm("rc_crop_it", table$crop_it, function(v) norm(as.character(v)))
     i <- which(tolower(it_norm) == tolower(xn))
     if (length(i) > 0) return(as.character(table$crop[i[1]]))
   }
@@ -93,7 +108,7 @@ resolve_crop <- function(x, table = agrinutri_data_get("uptake_table")) {
   #    useful for legacy tables where crop was Italian and crop_en
   #    held the English form)
   if ("crop_en" %in% names(table)) {
-    en_norm <- norm(as.character(table$crop_en))
+    en_norm <- .cached_norm("rc_crop_en", table$crop_en, function(v) norm(as.character(v)))
     i <- which(tolower(en_norm) == tolower(xn))
     if (length(i) > 0) return(as.character(table$crop[i[1]]))
   }
@@ -132,12 +147,12 @@ resolve_ccp <- function(x, table = agrinutri_data_get("coef_time")) {
     tolower(s)
   }
   xn <- norm(x)
-  cands <- norm(as.character(table$ccp))
+  cands <- .cached_norm("ccp", table$ccp, function(v) norm(as.character(v)))
   i <- which(cands == xn)
   if (length(i) > 0) return(as.character(table$ccp[i[1]]))
   # Last-resort: also try Italian alias if present
   if ('ccp_it' %in% names(table)) {
-    cands_it <- norm(as.character(table$ccp_it))
+    cands_it <- .cached_norm("ccp_it", table$ccp_it, function(v) norm(as.character(v)))
     i <- which(cands_it == xn)
     if (length(i) > 0) return(as.character(table$ccp[i[1]]))
   }
@@ -168,11 +183,11 @@ list_crops <- function() {
   if (is.null(ct)) return(out)
   norm <- function(x) .agrinutri_ascii_fold(tolower(gsub("[[:space:]]+", " ", trimws(as.character(x)))))
   key <- norm(crop)
-  i <- match(key, norm(ct$crop))
-  if (is.na(i) && "crop_it" %in% names(ct)) i <- match(key, norm(ct$crop_it))
+  i <- match(key, .cached_norm("ci_crop", ct$crop, norm))
+  if (is.na(i) && "crop_it" %in% names(ct)) i <- match(key, .cached_norm("ci_crop_it", ct$crop_it, norm))
   if (is.na(i)) {
     rc <- suppressWarnings(resolve_crop(crop))
-    i <- match(norm(rc), norm(ct$crop))
+    i <- match(norm(rc), .cached_norm("ci_crop", ct$crop, norm))
   }
   if (is.na(i)) return(out)
   fp <- suppressWarnings(as.numeric(ct$n_fixation_pct[i]))

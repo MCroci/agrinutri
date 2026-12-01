@@ -80,6 +80,7 @@ spatialServer <- function(id, research_mode, app_state) {
         if (!all(file.exists(paths))) return(NULL)
         s <- .agrinutri_align_stack(paths)
         names(s) <- c("TN", "SOM", "Clay", "Sand", "CNratio")
+        s[["TN"]] <- s[["TN"]] * 10  # TN rasters in percent; spatial_N_balance() wants g/kg
         s
       } else {
         req(input$tn_tif, input$som_tif, input$clay_tif,
@@ -90,6 +91,7 @@ spatialServer <- function(id, research_mode, app_state) {
                            input$sand_tif$datapath,
                            input$cn_tif$datapath))
         names(s) <- c("TN", "SOM", "Clay", "Sand", "CNratio")
+        s[["TN"]] <- s[["TN"]] * 10  # TN rasters in percent; spatial_N_balance() wants g/kg
         s
       }
     })

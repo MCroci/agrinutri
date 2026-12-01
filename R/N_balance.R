@@ -144,7 +144,7 @@ N_balance <- function(expected_yield_tons_ha = 15, crop = "Grano tenero FF (gran
 
   # Crop phase: time coefficient, precession rule and admitted share of N
   coef_time <- agrinutri_data_get("coef_time")
-  ccp <- resolve_ccp(ccp, table = coef_time)
+  ccp <- .memo(c("ccp", ccp), resolve_ccp(ccp, table = coef_time))
   ph <- coef_time[match(ccp, coef_time$ccp), , drop = FALSE]
   C_tempo <- as.numeric(ph$C_tempo)
   id_fa_d <- as.integer(ph$ID_Fa_D)
@@ -153,10 +153,11 @@ N_balance <- function(expected_yield_tons_ha = 15, crop = "Grano tenero FF (gran
 
   # A: crop demand, without the N-fixation discount (which Fert_Office books
   # under G, see below)
-  A_result <- calc_crop_N_demand(expected_yield_tons_ha = expected_yield_tons_ha,
-                                 crop = crop, apply_n_fixation = FALSE)
+  A_result <- .memo(c("A", expected_yield_tons_ha, crop),
+                    calc_crop_N_demand(expected_yield_tons_ha = expected_yield_tons_ha,
+                                       crop = crop, apply_n_fixation = FALSE))
   A <- A_result$N_requirement
-  crop_info <- .crop_info(crop)
+  crop_info <- .memo(c("crop_info", crop), .crop_info(crop))
   fix_default <- crop_info$n_fixation_pct
   if (is.null(n_fixation_pct)) n_fixation_pct <- fix_default
   if (!is.numeric(n_fixation_pct) || length(n_fixation_pct) != 1L ||
@@ -177,7 +178,7 @@ N_balance <- function(expected_yield_tons_ha = 15, crop = "Grano tenero FF (gran
                      autumn_loss = !(id_fa_d %in% c(1L, 5L, 8L, 15L)))
 
   # E: previous crop, counted only for phases where the DPI counts it
-  E_raw <- nitrogen_from_previous_crop_residues(previous_crop = prev_crop)
+  E_raw <- .memo(c("E", prev_crop), nitrogen_from_previous_crop_residues(previous_crop = prev_crop))
   E_counted <- if (count_precession) E_raw else 0
 
   # D: immobilisation, plus |E| when E < 0 (Fert_Office C&D!G23)
@@ -190,12 +191,12 @@ N_balance <- function(expected_yield_tons_ha = 15, crop = "Grano tenero FF (gran
   E <- if (isTRUE(E_to_D) && !is.na(E_counted) && E_counted < 0) 0 else E_counted
 
   # F: previous years' organic fertilisation, scaled by the time coefficient
-  F_prev <- organic_previous_years_N(
+  F_prev <- .memo(c("F", organic_previous_year_N, source, fertorg_frequency, C_tempo), organic_previous_years_N(
     N_applied_previous_year = if (is.null(organic_previous_year_N)) 0 else organic_previous_year_N,
     source = source,
     frequency = fertorg_frequency,
     c_tempo = C_tempo
-  )
+  ))
   # Current-year organic N (Forg): DPI path N_tot x efficiency when texture + distribution
   # are known. Defaults match Fert_Office-style behaviour when args omitted.
   soil_for_org <- if (!is.null(soil_group)) soil_group else soil.group
@@ -203,18 +204,19 @@ N_balance <- function(expected_yield_tons_ha = 15, crop = "Grano tenero FF (gran
   Forg <- if (isTRUE(forg_quantity == 0)) {
     0
   } else {
-    organic_fertilization(
-      source = source,
-      frequency = fertorg_frequency,
-      quantity = forg_quantity,
-      soil_group = soil_for_org,
-      distribution_efficiency = dist_for_org
-    )
+    .memo(c("Forg", source, fertorg_frequency, forg_quantity, soil_for_org, dist_for_org),
+          organic_fertilization(
+            source = source,
+            frequency = fertorg_frequency,
+            quantity = forg_quantity,
+            soil_group = soil_for_org,
+            distribution_efficiency = dist_for_org
+          ))
   }
 
   # G: natural deposition, plus biological N fixation of legumes when the
   # balance net of deposition is positive (Fert_Office foglio G, D13:D20)
-  G_deposition <- natural_contribution(location = location, ccp = ccp)
+  G_deposition <- .memo(c("G", location, ccp), natural_contribution(location = location, ccp = ccp))
   net <- A + C[["C1"]] + C[["C2"]] + D - B_total - E - F_prev - G_deposition
   G_fixation <- if (isTRUE(net > 0) && n_fixation_pct > 0) A * n_fixation_pct / 100 else 0
   G <- G_deposition + G_fixation
@@ -268,4 +270,17 @@ N_balance <- function(expected_yield_tons_ha = 15, crop = "Grano tenero FF (gran
   agrinutri <- as.data.frame(pieces, stringsAsFactors = FALSE)
 
   return(agrinutri)
+}
+
+# Results of the soil-independent parts of N_balance(), reused across the
+# pixels of one spatial_N_balance() run (which switches the cache on and
+# clears it on entry and exit). Off everywhere else, so a single N_balance()
+# call computes everything afresh. `expr` is lazy: evaluated only on a miss.
+.bal_memo <- new.env(parent = emptyenv())
+.memo <- function(key, expr) {
+  if (!isTRUE(.bal_memo$.on)) return(expr)
+  k <- paste(c(key, ""), collapse = "|")
+  v <- .bal_memo[[k]]
+  if (is.null(v)) { v <- expr; assign(k, v, envir = .bal_memo) }
+  v
 }

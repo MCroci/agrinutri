@@ -40,9 +40,9 @@
 #' treated as scalars: the spatial variability of the balance is driven
 #' exclusively by the soil-property rasters.
 #'
-#' The function iterates over all non-NA cells.
-#' For a 96 \eqn{\times}{x} 101 raster (~10 000 pixels) the computation
-#' takes approximately one second on a modern laptop.
+#' The function iterates over all non-NA cells; the terms that do not depend
+#' on the soil are computed once per call. The 5441 valid cells of the
+#' bundled Cremonesi field take about ten seconds on a laptop.
 #'
 #' @seealso \code{\link{N_balance}()}, \code{\link{estimate_N_rate_from_holland_schepers}()}
 #' @export
@@ -115,6 +115,11 @@ spatial_N_balance <- function(
   valid <- which(stats::complete.cases(vals[, idx, drop = FALSE]))
 
   # --- Run N_balance per pixel --------------------------------------------
+  # reuse the soil-independent terms across pixels (see .memo() in N_balance.R)
+  rm(list = ls(.bal_memo, all.names = TRUE), envir = .bal_memo)
+  .bal_memo$.on <- TRUE
+  on.exit(rm(list = ls(.bal_memo, all.names = TRUE), envir = .bal_memo), add = TRUE)
+
   # Pre-allocate a matrix: rows = pixels, cols filled after first call
   first <- N_balance(
     expected_yield_tons_ha = expected_yield_tons_ha,

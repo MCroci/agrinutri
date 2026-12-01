@@ -17,6 +17,12 @@
   boundary (GeoJSON, GeoPackage, KML or Shapefile); the P and K strategy is
   shown in English; the spatial balance no longer fails on the bundled demo
   (soil layers on different grids are aligned).
+* `spatial_N_balance()` about seven times faster (75 s to 10 s on the bundled
+  Cremonesi field) with identical results: the terms that do not depend on the
+  soil are computed once per call, and lookup tables are normalised once.
+* Shiny app, spatial balance: the TN rasters (percent) are converted to g/kg
+  before the balance, as `spatial_N_balance()` expects; earlier the soil
+  supply was underestimated tenfold.
 
 ## Version 1.3.0 (2026-11-30)
 

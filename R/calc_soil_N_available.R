@@ -49,7 +49,7 @@ soil_fertility <- function(Ntot = 1.2, SOM = 2, soil.group = "Sandy textures",
                            coefN_mineralised = agrinutri_data_get("coefN_mineralised"),
                            coef_time = agrinutri_data_get("coef_time")) {
   soil_seeding <- match.arg(soil_seeding)
-  ccp <- resolve_ccp(ccp, table = coef_time)
+  ccp <- .memo(c("ccp", ccp), resolve_ccp(ccp, table = coef_time))
   CN_class <- ifelse(CN < 9, "<9", ifelse(CN >= 9 & CN < 12, "9-12", ">12"))
 
   coef.N.readily <- as.numeric(coefN_readily[coefN_readily[, "group"] == soil.group, "coef.N.readily"])
