@@ -60,9 +60,9 @@ if (requireNamespace("sf", quietly = TRUE) && requireNamespace("xml2", quietly =
   export_prescription_all(farm, file.path(tempdir(), "rx_maps"), "farm_2026",
     formats = c("shp", "geojson", "isoxml", "johndeere"))
 }
-#> Wrote /tmp/RtmpHSFKAx/rx_maps/farm_2026.shp  (8 polygons)
-#> Wrote /tmp/RtmpHSFKAx/rx_maps/farm_2026.geojson  (8 polygons)
-#> Wrote /tmp/RtmpHSFKAx/rx_maps/johndeere/farm_2026_JD.shp  (8 polygons)
-#> ISOXML written to /tmp/RtmpHSFKAx/rx_maps/TASKDATA/TASKDATA.XML
-#> Exported 4 format(s) to /tmp/RtmpHSFKAx/rx_maps
+#> Wrote /tmp/Rtmp3RwWBA/rx_maps/farm_2026.shp  (8 polygons)
+#> Wrote /tmp/Rtmp3RwWBA/rx_maps/farm_2026.geojson  (8 polygons)
+#> Wrote /tmp/Rtmp3RwWBA/rx_maps/johndeere/farm_2026_JD.shp  (8 polygons)
+#> ISOXML written to /tmp/Rtmp3RwWBA/rx_maps/TASKDATA/TASKDATA.XML
+#> Exported 4 format(s) to /tmp/Rtmp3RwWBA/rx_maps
 ```
