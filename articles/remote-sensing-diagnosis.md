@@ -391,7 +391,7 @@ sessionInfo()
 #> [1] terra_1.9-60    agrinutri_1.4.0
 #> 
 #> loaded via a namespace (and not attached):
-#>  [1] cli_3.6.6         knitr_1.52        rlang_1.3.0       xfun_0.62        
+#>  [1] cli_3.6.6         knitr_1.52        rlang_1.3.0       xfun_0.63        
 #>  [5] otel_0.3.0        textshaping_1.1.0 jsonlite_2.0.0    htmltools_0.5.9  
 #>  [9] ragg_1.5.2        sass_0.5.0        rmarkdown_2.32    evaluate_1.0.5   
 #> [13] jquerylib_0.1.4   fastmap_1.2.0     yaml_2.3.12       lifecycle_1.0.5  

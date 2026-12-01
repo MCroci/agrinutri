@@ -217,5 +217,5 @@ rx2  <- build_strip_prescription(p01, machine_width = 24, cell_length = 30,
                                  variability = "calibration", vi_raster = ndvi,
                                  n_target = 175, min_dose = 140, max_dose = 210)
 export_prescription(rx2, file.path(tempdir(), "strips.shp"), format = "shp")
-#> Wrote /tmp/Rtmpxl84PJ/strips.shp  (149 polygons)
+#> Wrote /tmp/RtmpHSFKAx/strips.shp  (149 polygons)
 ```
