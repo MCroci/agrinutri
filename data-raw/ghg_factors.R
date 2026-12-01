@@ -68,11 +68,12 @@ ghg_fertilizers.table <- data.frame(
   prod, row.names = NULL)
 
 # g NH3 per kg N applied, surface broadcast; pH <= 7 normal, > 7 high.
-# EMEP/EEA guidebook 2023, ch. 3.D, Table 3-2.
+# EMEP/EEA guidebook 2023, ch. 3.D, Table 3-2 (checked on the 2023 FINAL chapter; "other
+# straight N compounds" are equivalent to calcium nitrate).
 nh3_emep.table <- data.frame(
   emep_class = c("anhydrous_ammonia", "AN", "ammonium_phosphate", "AS", "CAN", "NK",
                  "NPK", "NP", "N_solutions", "other_straight_N", "urea"),
-  normal_pH  = c(20, 24, 84, 84, 24, 24, 84, 84, 87, 84, 195),
+  normal_pH  = c(20, 24, 84, 84, 24, 24, 84, 84, 87, 24, 195),
   high_pH    = c(20, 52, 187, 187, 52, 52, 187, 187, 161, 187, 206))
 
 # IPCC 2019, Vol. 4, Ch. 11, Table 11.1A: N content of above- and below-ground
