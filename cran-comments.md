@@ -18,6 +18,10 @@ This is a new submission.
   Maintainer: 'Michele Croci <michele.croci@unicatt.it>'
   New submission
 
+  The words flagged as possibly misspelled in DESCRIPTION are author names
+  (Lemaire, Gastal), the Italian title of the regional guidelines
+  (Disciplinari di Produzione Integrata) and acronyms (IPCC, EMEP, EEA).
+
 ## Notes on the package
 
 - `inst/extdata` holds the example data used by the documented workflows:
