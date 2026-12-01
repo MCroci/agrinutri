@@ -5,11 +5,11 @@
 pkgload::load_all(".", quiet = TRUE)
 options(swx.nosave = TRUE)
 rot <- function() { e <- new.env(); capture.output(source("paper/softwarex/part_rotation.R", local = e)); e$yr }
-base <- rot()
 up <- uptake_table; up$N <- up$N * 1.1
 old <- agrinutri_tables(uptake_table = up)
 plus <- rot()
 options(agrinutri.tables = old)
+base <- rot()   # last, so that data/p01_years.csv written by part_rotation.R keeps the bundled tables
 d <- data.frame(year = base$year, crop = base$crop, N = base$N, N_plus10 = plus$N, diff = plus$N - base$N)
 print(d)
 nz <- d$N > 0 & !is.na(d$N)
