@@ -1,0 +1,25 @@
+"plot","crop","dose","component","kg_CO2e_ha"
+"P01","Maize","Balance","N2O",629.87925
+"P02","Processing tomato","Balance","N2O",476.329425
+"P03","Soft wheat","Balance","N2O",329.5578
+"P04","Durum wheat","Balance","N2O",259.99545
+"P01","Maize","Balance","CO2 of urea",278.985507246377
+"P02","Processing tomato","Balance","CO2 of urea",307.840579710145
+"P03","Soft wheat","Balance","CO2 of urea",212.985507246377
+"P04","Durum wheat","Balance","CO2 of urea",168.028985507246
+"P01","Maize","Balance","Fertiliser production",334.021739130435
+"P02","Processing tomato","Balance","Fertiliser production",368.569130434783
+"P03","Soft wheat","Balance","Fertiliser production",255.001739130435
+"P04","Durum wheat","Balance","Fertiliser production",201.17652173913
+"P01","Maize","Standard","N2O",863.8344
+"P02","Processing tomato","Standard","N2O",320.6775
+"P03","Soft wheat","Standard","N2O",382.34625
+"P04","Durum wheat","Standard","N2O",394.68
+"P01","Maize","Standard","CO2 of urea",382.608695652174
+"P02","Processing tomato","Standard","CO2 of urea",207.246376811594
+"P03","Soft wheat","Standard","CO2 of urea",247.101449275362
+"P04","Durum wheat","Standard","CO2 of urea",255.072463768116
+"P01","Maize","Standard","Fertiliser production",458.086956521739
+"P02","Processing tomato","Standard","Fertiliser production",248.130434782609
+"P03","Soft wheat","Standard","Fertiliser production",295.847826086957
+"P04","Durum wheat","Standard","Fertiliser production",305.391304347826

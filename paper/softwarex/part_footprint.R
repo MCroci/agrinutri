@@ -40,6 +40,16 @@ out <- data.frame(
   CO2e_balance = fp(f$N_target)$CO2e_total, CO2e_standard = fp(std)$CO2e_total)
 write.csv(out, file.path(D, "footprint_2024.csv"), row.names = FALSE)
 
+# components per plot and dose, for panel (e) of Fig. 4
+comp <- function(dose, type) {
+  x <- fp(dose)
+  data.frame(plot = f$plot, crop = f$c2024, dose = type,
+             component = rep(c("N2O", "CO2 of urea", "Fertiliser production"), each = nrow(f)),
+             kg_CO2e_ha = c(x$CO2e_N2O, x$CO2_urea, x$CO2e_production))
+}
+write.csv(rbind(comp(f$N_target, "Balance"), comp(std, "Standard")),
+          file.path(D, "footprint_2024_components.csv"), row.names = FALSE)
+
 cat(sprintf("Farm t CO2e, urea, %s class: balance %.1f, standard %.1f\n", CLASS,
             farm_t(out$CO2e_balance), farm_t(out$CO2e_standard)))
 cat(sprintf("Same, wet class: balance %.1f, standard %.1f\n",
