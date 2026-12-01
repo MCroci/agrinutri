@@ -1,6 +1,6 @@
 Package: agrinutri
 Title: Nutrient Balances, Variable-Rate Fertilisation and Emission Footprints
-Version: 1.4.0
+Version: 1.4.1
 URL: https://github.com/mcroci/agrinutri, https://mcroci.github.io/agrinutri/
 BugReports: https://github.com/mcroci/agrinutri/issues
 Authors@R:

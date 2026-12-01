@@ -31,6 +31,9 @@ farmUI <- function(id) {
         checkboxInput(ns("run_k"),
           "Compute also K2O balance (needs k_value column)",
           FALSE),
+        selectInput(ns("em_fert"), "Mineral fertiliser (for the emissions)", c("Urea" = "urea", "Ammonium nitrate" = "AN",
+                      "Calcium ammonium nitrate" = "CAN", "Urea ammonium nitrate (UAN)" = "UAN")),
+        selectInput(ns("em_clim"), "IPCC climate class", c("Dry" = "dry", "Wet" = "wet")),
         actionButton(ns("run"),
           tagList(icon("play"), " Compute farm balance"),
           class = "btn btn-primary btn-lg", width = "100%"),
@@ -156,7 +159,22 @@ farmServer <- function(id, research_mode, app_state) {
           span(class = "agrinutri-kpi-label", "total kg N")),
         div(class = "agrinutri-kpi",
           span(class = "agrinutri-kpi-value", n_mas_ko),
-          span(class = "agrinutri-kpi-label", "MAS breaches")))
+          span(class = "agrinutri-kpi-label", "MAS breaches")),
+        div(class = "agrinutri-kpi",
+          span(class = "agrinutri-kpi-value", .agrinutri_fmt(farm_em()$t_CO2e, 1)),
+          span(class = "agrinutri-kpi-label", "t CO2e (mineral N)")))
+    })
+
+    # emissions of the balance dose of every plot, applied as the chosen fertiliser
+    farm_em <- reactive({
+      f <- farm_obj(); req(f)
+      fp <- tryCatch(agrinutri::N_footprint(as.numeric(f$N_target), input$em_fert,
+                                            yield = as.numeric(f$expected_yield_tons_ha),
+                                            climate = input$em_clim),
+                     error = function(e) NULL)
+      if (is.null(fp)) return(list(per_ha = rep(NA_real_, nrow(f)), t_CO2e = NA_real_))
+      list(per_ha = fp$CO2e_total,
+           t_CO2e = sum(fp$CO2e_total * as.numeric(f$area_ha), na.rm = TRUE) / 1000)
     })
 
     # ---- Leaflet map --------------------------------------------------
@@ -228,7 +246,9 @@ farmServer <- function(id, research_mode, app_state) {
           "source","forg_quantity","N_target","MAS_cap","MAS_ok",
           "N_total_kg","P2O5_target","K2O_target","balance_error"),
         names(df))
-      df[, keep, drop = FALSE]
+      df <- df[, keep, drop = FALSE]
+      df$kg_CO2e_ha <- round(farm_em()$per_ha)
+      df
     })
 
     output$summary_dt <- DT::renderDT({

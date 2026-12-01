@@ -1,5 +1,13 @@
 # agrinutri News
 
+## Version 1.4.1 (2026-12-01)
+
+* Shiny app: the N balance tab shows the emissions of the balance dose and of
+  the standard dose (N2O, NH3 and CO2 of urea and of fertiliser production,
+  per hectare and per tonne) for a chosen fertiliser, IPCC climate class, soil
+  pH and irrigation; the Farm tab adds the emissions of every plot and of the
+  farm. English and Italian.
+
 ## Version 1.4.0 (2026-12-01)
 
 * New `N_footprint()`: greenhouse gas and ammonia footprint of a nitrogen plan,

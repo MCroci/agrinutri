@@ -103,6 +103,19 @@ nBalanceUI <- function(id) {
         h4("Dose against the limits"),
         plotOutput(ns("gauge_plot"), height = "190px"),
         tags$hr(),
+        h4("Emissions of the dose"),
+        p(class = "agrinutri-muted",
+          "N2O, NH3 and the CO2 of urea and of fertiliser production for the mineral N, with the inventory factors of IPCC 2019 and EMEP/EEA 2023. In temperate zones the climate class is dry where annual rainfall is below potential evapotranspiration."),
+        fluidRow(
+          column(3, selectInput(ns("em_fert"), "Mineral fertiliser", c("Urea" = "urea", "Ammonium nitrate" = "AN",
+                      "Calcium ammonium nitrate" = "CAN", "Urea ammonium nitrate (UAN)" = "UAN"))),
+          column(3, selectInput(ns("em_clim"), "IPCC climate class",
+                                c("Dry" = "dry", "Wet" = "wet"))),
+          column(3, numericInput(ns("em_ph"), "Soil pH", 7.5, min = 4, max = 9, step = 0.1)),
+          column(3, checkboxInput(ns("em_irr"), "Irrigated (not drip)", FALSE))
+        ),
+        tableOutput(ns("em_table")),
+        tags$hr(),
         h4("Breakdown of every balance term"),
         DT::DTOutput(ns("terms_dt")),
         tags$hr(),
@@ -163,6 +176,27 @@ nBalanceServer <- function(id, research_mode, app_state) {
                  })
       })
     })
+
+    output$em_table <- renderTable({
+      net <- net_value(); req(is.finite(net))
+      std <- tryCatch(agrinutri::dose_standard_N(input$crop)$dose_final,
+                      error = function(e) NA_real_)
+      dose <- c(net, std); ok <- is.finite(dose)
+      fp <- tryCatch(agrinutri::N_footprint(dose[ok], input$em_fert, yield = input$yield,
+                                            climate = input$em_clim, irrigated = isTRUE(input$em_irr),
+                                            volatilization = "emep2023", soil_pH = input$em_ph),
+                     error = function(e) { showNotification(conditionMessage(e), type = "error"); NULL })
+      req(fp)
+      f0 <- function(x) formatC(x, format = "f", digits = 0, big.mark = ",")
+      f1 <- function(x) formatC(x, format = "f", digits = 1)
+      data.frame("Dose" = c("Balance dose (N*)", "Standard dose")[ok],
+                 "kg N/ha" = f0(dose[ok]),
+                 "kg CO2e/ha" = f0(fp$CO2e_total),
+                 "of which N2O" = f0(fp$CO2e_N2O),
+                 "kg CO2e/t" = f1(fp$CO2e_per_t),
+                 "kg NH3/ha" = f1(fp$NH3),
+                 check.names = FALSE)
+    }, striped = TRUE, align = "lrrrrr")
 
     output$summary_box <- renderUI({
       b <- bal(); req(b)
