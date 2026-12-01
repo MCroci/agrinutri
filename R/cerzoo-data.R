@@ -22,19 +22,17 @@
 #' @seealso [compute_vi()], [build_strip_prescription()], [spatial_N_balance()],
 #'   [farm_balance()]
 #' @examples
-#' \dontrun{
-#' field <- sf::st_read(system.file("extdata/cerzoo_field.geojson",
-#'                                  package = "agrinutri"), quiet = TRUE)
-#' field3 <- field[field$id == 3, ]
-#'
-#' s2   <- terra::rast(system.file("extdata/sentinel-2/S2_cerzoo_field3_20240813.tif",
-#'                                 package = "agrinutri"))
-#' ndvi <- compute_vi(s2, "NDVI", scale_factor = 10000)
-#'
-#' rx <- build_strip_prescription(
-#'   field3, machine_width = 24, cell_length = 30,
-#'   variability = "calibration", vi_raster = ndvi,
-#'   vi_low = 0.35, vi_high = 0.80,
-#'   n_target = 200, min_dose = 165, max_dose = 235)
+#' if (requireNamespace("sf", quietly = TRUE)) {
+#'   field <- sf::st_read(system.file("extdata/cerzoo_field.geojson",
+#'                                    package = "agrinutri"), quiet = TRUE)
+#'   field3 <- field[field$id == 3, ]
+#'   s2   <- terra::rast(system.file("extdata/sentinel-2/S2_cerzoo_field3_20240813.tif",
+#'                                   package = "agrinutri"))
+#'   ndvi <- compute_vi(s2, "NDVI", scale_factor = 10000)
+#'   rx <- build_strip_prescription(
+#'     field3, machine_width = 24, cell_length = 30,
+#'     variability = "calibration", vi_raster = ndvi,
+#'     vi_low = 0.35, vi_high = 0.80,
+#'     n_target = 200, min_dose = 165, max_dose = 235)
 #' }
 NULL

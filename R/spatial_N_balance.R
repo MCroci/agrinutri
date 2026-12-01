@@ -48,16 +48,13 @@
 #' @export
 #'
 #' @examples
-#' \dontrun{
+#' \donttest{
 #' library(terra)
 #' ext <- system.file("extdata", package = "agrinutri")
-#' soil <- terra::rast(c(
-#'   file.path(ext, "Cremonesi_TN.tif"),
-#'   file.path(ext, "Cremonesi_SOM.tif"),
-#'   file.path(ext, "Cremonesi_Clay.tif"),
-#'   file.path(ext, "Cremonesi_Sand.tif"),
-#'   file.path(ext, "Cremonesi_CNratio.tif")
-#' ))
+#' layers <- lapply(file.path(ext, paste0("Cremonesi_", c("TN", "SOM", "Clay", "Sand", "CNratio"),
+#'                                          ".tif")), terra::rast)
+#' # the maps differ slightly in extent: resample them on the grid of the first one
+#' soil <- terra::rast(lapply(layers, terra::resample, y = layers[[1]]))
 #' names(soil) <- c("TN", "SOM", "Clay", "Sand", "CNratio")
 #' soil[["TN"]] <- soil[["TN"]] * 10   # the Cremonesi TN raster is in percent; Ntot is g/kg
 #'

@@ -46,7 +46,7 @@
 #' }
 #'
 #' @examples
-#' \dontrun{
+#' \donttest{
 #' library(terra)
 #' library(agrinutri)
 #' # NDVI raster

@@ -40,12 +40,11 @@
 #' @seealso [farm_balance()], [spatial_N_balance()], [estimate_biophysical()],
 #'   [build_strip_prescription()], `vignette("farm-and-prescription-map")`
 #' @examples
-#' \dontrun{
-#' farm <- sf::st_read(system.file("extdata/piacenza_farm.geojson",
-#'                                 package = "agrinutri"), quiet = TRUE)
-#' farm_balance(farm)[, c("plot", "crop", "N_target", "MAS_ok")]
-#'
+#' if (requireNamespace("sf", quietly = TRUE)) {
+#'   farm <- sf::st_read(system.file("extdata/piacenza_farm.geojson",
+#'                                   package = "agrinutri"), quiet = TRUE)
+#'   print(farm_balance(farm)[, c("plot", "crop", "N_target", "MAS_ok")])
+#' }
 #' soil <- terra::rast(system.file("extdata/rer_soil_piacenza.tif", package = "agrinutri"))
 #' terra::plot(soil[["clay"]])
-#' }
 NULL

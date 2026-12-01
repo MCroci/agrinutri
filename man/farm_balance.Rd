@@ -80,14 +80,12 @@ otherwise (rows that fail are not dropped).}
 }
 
 \examples{
-\dontrun{
-ex <- system.file("extdata/example_farm.geojson", package = "agrinutri")
-farm <- farm_balance(ex)
-print(farm[, c("plot_id", "crop", "area_ha",
-                "N_target", "MAS_cap", "N_total_kg")])
-
-# Write the enriched layer for GIS use:
-farm_balance(ex, output = "my_farm_with_Ntargets.geojson")
+if (requireNamespace("sf", quietly = TRUE)) {
+  ex <- system.file("extdata/example_farm.geojson", package = "agrinutri")
+  farm <- farm_balance(ex)
+  print(farm[, c("plot_id", "crop", "area_ha", "N_target", "MAS_cap", "N_total_kg")])
+  # Write the enriched layer for GIS use
+  farm_balance(ex, output = file.path(tempdir(), "farm_with_Ntargets.geojson"))
 }
 }
 \seealso{

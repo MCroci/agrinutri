@@ -49,21 +49,18 @@
 #'   \code{\link{variable_rate_N}}, \code{\link{farm_balance}}
 #'
 #' @examples
-#' \dontrun{
-#' farm <- agrinutri::farm_balance(
-#'   system.file("extdata/example_farm.geojson", package = "agrinutri"))
-#'
-#' # Universal Shapefile
-#' export_prescription(farm, "field_rx.shp")
-#'
-#' # John Deere-ready Shapefile (integer RATE)
-#' export_prescription(farm, "JD/field_rx.shp", format = "johndeere")
-#'
-#' # ISOXML directory
-#' export_prescription(farm, "TASKDATA", format = "isoxml",
-#'   isoxml_opts = list(task_name = "N top-dress",
-#'                       product = "Urea 46 pct",
-#'                       unit = "kg/ha"))
+#' if (requireNamespace("sf", quietly = TRUE) && requireNamespace("xml2", quietly = TRUE)) {
+#'   farm <- farm_balance(system.file("extdata/example_farm.geojson", package = "agrinutri"))
+#'   out <- tempfile()
+#'   dir.create(out)
+#'   # Universal Shapefile
+#'   export_prescription(farm, file.path(out, "field_rx.shp"))
+#'   # John Deere-ready Shapefile (integer RATE)
+#'   export_prescription(farm, file.path(out, "jd_rx.shp"), format = "johndeere")
+#'   # ISOXML directory
+#'   export_prescription(farm, file.path(out, "TASKDATA"), format = "isoxml",
+#'     isoxml_opts = list(task_name = "N top-dress", product = "Urea 46 pct",
+#'                        unit = "kg/ha"))
 #' }
 #' @export
 export_prescription <- function(x, path,
@@ -134,11 +131,10 @@ export_prescription <- function(x, path,
 #'   format).
 #' @seealso \code{\link{export_prescription}}
 #' @examples
-#' \dontrun{
-#' farm <- agrinutri::farm_balance(
-#'   system.file("extdata/example_farm.geojson", package = "agrinutri"))
-#' export_prescription_all(farm, "rx_maps", "farm_2026",
-#'   formats = c("shp", "geojson", "isoxml", "johndeere"))
+#' if (requireNamespace("sf", quietly = TRUE) && requireNamespace("xml2", quietly = TRUE)) {
+#'   farm <- farm_balance(system.file("extdata/example_farm.geojson", package = "agrinutri"))
+#'   export_prescription_all(farm, file.path(tempdir(), "rx_maps"), "farm_2026",
+#'     formats = c("shp", "geojson", "isoxml", "johndeere"))
 #' }
 #' @export
 export_prescription_all <- function(x,

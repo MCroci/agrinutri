@@ -46,14 +46,13 @@ Piacenza, or the reference yields of the guidelines where missing.
 }
 
 \examples{
-\dontrun{
-farm <- sf::st_read(system.file("extdata/piacenza_farm.geojson",
-                                package = "agrinutri"), quiet = TRUE)
-farm_balance(farm)[, c("plot", "crop", "N_target", "MAS_ok")]
-
+if (requireNamespace("sf", quietly = TRUE)) {
+  farm <- sf::st_read(system.file("extdata/piacenza_farm.geojson",
+                                  package = "agrinutri"), quiet = TRUE)
+  print(farm_balance(farm)[, c("plot", "crop", "N_target", "MAS_ok")])
+}
 soil <- terra::rast(system.file("extdata/rer_soil_piacenza.tif", package = "agrinutri"))
 terra::plot(soil[["clay"]])
-}
 }
 \seealso{
 \code{\link[=farm_balance]{farm_balance()}}, \code{\link[=spatial_N_balance]{spatial_N_balance()}}, \code{\link[=estimate_biophysical]{estimate_biophysical()}},

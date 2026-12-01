@@ -20,9 +20,9 @@
 #' @return Invisibly, the value returned by \code{\link[shiny]{runApp}}.
 #'
 #' @examples
-#' \dontrun{
-#' agrinutri::run_app()                              # local, open in browser
-#' agrinutri::run_app(host = "0.0.0.0", port = 3838) # serve on the LAN
+#' if (interactive()) {
+#'   agrinutri::run_app()                              # local, open in browser
+#'   agrinutri::run_app(host = "0.0.0.0", port = 3838) # serve on the LAN
 #' }
 #' @export
 run_app <- function(launch.browser = TRUE, port = NULL,

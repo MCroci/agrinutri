@@ -49,20 +49,16 @@ same grid. If any of them is a \code{SpatRaster}, the output is a
 objects are accepted and converted with \code{terra::rast()}.
 }
 \examples{
-\dontrun{
-# Scalar: wheat at GS30, N\% = 3.2, biomass = 2.5 t/ha
-compute_NNI(N_content = 3.2, biomass = 2.5, crop = "wheat",
-            is_percent = TRUE)
-# ~ 0.94 -> slightly deficient
+# Wheat at GS30: N 3.2 percent of dry matter, biomass 2.5 t/ha
+compute_NNI(N_content = 3.2, biomass = 2.5, crop = "wheat", is_percent = TRUE)
 
-# Field-average maize at V8, N\% = 2.8, biomass = 4 t/ha
+# Field-average maize at V8
 compute_NNI(2.8, 4, crop = "maize", is_percent = TRUE)
-# ~ 1.52 -> luxury consumption
 
-# Raster (pixel-wise): N_content and biomass as SpatRasters
-nni_map <- compute_NNI(N_content = n_map, biomass = w_map,
-                       crop = "wheat", is_percent = TRUE)
-}
+# Pixel-wise: N content and biomass as SpatRasters
+n_map <- terra::rast(nrows = 3, ncols = 3, vals = seq(2.2, 3.4, length.out = 9))
+w_map <- terra::rast(nrows = 3, ncols = 3, vals = 3)
+nni_map <- compute_NNI(n_map, w_map, crop = "wheat", is_percent = TRUE)
 }
 \references{
 Lemaire, G. & Gastal, F. (1997). N uptake and distribution in plant

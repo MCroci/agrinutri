@@ -131,20 +131,17 @@ Thresholds are user-configurable via the \code{nni_thresholds} argument.
 }
 
 \examples{
-\dontrun{
-maps <- estimate_biophysical("scene.tif", "out",
-  variables = c("LAI", "Cm", "CNC_Cprot", "FVC"),
-  model_dir = "models_json")
-nni <- compute_NNI_from_S2(
-  lai_rast = maps$LAI,
-  cm_rast  = maps$Cm,
-  cnc_rast = maps$CNC_Cprot,
-  cnc_layer = "CNC_Cprot",
-  crop     = "maize",
-  fvc      = maps$FVC
-)
-terra::writeRaster(nni$NNI,   "NNI.tif",   overwrite = TRUE)
-terra::writeRaster(nni$zones, "zones.tif", overwrite = TRUE)
+\donttest{
+# Loading the Gaussian-process models takes some seconds
+if (requireNamespace("jsonlite", quietly = TRUE)) {
+  od <- tempfile()
+  dir.create(od)
+  maps <- estimate_biophysical(system.file("extdata/sentinel-2/S2_piacenza_P01_20240721.tif", package = "agrinutri"), od,
+                               variables = c("LAI", "Cm", "CNC_Cprot", "FVC"))
+  nni <- compute_NNI_from_S2(maps$LAI, maps$Cm, maps$CNC_Cprot,
+                             cnc_layer = "CNC_Cprot", crop = "maize", fvc = maps$FVC)
+  terra::writeRaster(nni$NNI, file.path(od, "NNI.tif"), overwrite = TRUE)
+}
 }
 }
 \references{

@@ -165,16 +165,16 @@ rx <- build_strip_prescription(field, machine_width = 24,
                                 variability = "uniform",
                                 n_target = 180)
 
-\dontrun{
-# VI-based 40-180 band calibration, 36 m machine (supply `vi_raster` aligned to field)
-rx2 <- build_strip_prescription(field, machine_width = 36,
-                                 variability = "calibration",
-                                 vi_raster = my_ndvi,
-                                 n_target = 160,
-                                 min_dose = 40, max_dose = 200)
-
-export_prescription(rx, "strips.shp", format = "shp")
-}
+# Calibration ramp on the NDVI of the bundled Sentinel-2 scene of plot P01
+pf   <- sf::st_read(system.file("extdata/piacenza_farm.geojson", package = "agrinutri"),
+                    quiet = TRUE)
+p01  <- pf[pf$plot == "P01", ]
+ndvi <- compute_vi(terra::rast(system.file("extdata/sentinel-2/S2_piacenza_P01_20240721.tif", package = "agrinutri")), "NDVI",
+                   scale_factor = 10000)
+rx2  <- build_strip_prescription(p01, machine_width = 24, cell_length = 30,
+                                 variability = "calibration", vi_raster = ndvi,
+                                 n_target = 175, min_dose = 140, max_dose = 210)
+export_prescription(rx2, file.path(tempdir(), "strips.shp"), format = "shp")
 \dontshow{\}) # examplesIf}
 }
 \seealso{

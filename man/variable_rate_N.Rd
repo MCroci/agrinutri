@@ -72,7 +72,7 @@ raster of variable rates has a mean equal to the input \code{n_dose} (water-fill
 rescaling within ), so the agronomic constraint (MAS, ZVN) is kept.
 }
 \examples{
-\dontrun{
+\donttest{
 library(terra)
 library(agrinutri)
 # NDVI raster

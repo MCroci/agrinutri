@@ -69,21 +69,18 @@ following the ISOBUS ISO 11783-10 standard (VRT zones with DDI
 }
 
 \examples{
-\dontrun{
-farm <- agrinutri::farm_balance(
-  system.file("extdata/example_farm.geojson", package = "agrinutri"))
-
-# Universal Shapefile
-export_prescription(farm, "field_rx.shp")
-
-# John Deere-ready Shapefile (integer RATE)
-export_prescription(farm, "JD/field_rx.shp", format = "johndeere")
-
-# ISOXML directory
-export_prescription(farm, "TASKDATA", format = "isoxml",
-  isoxml_opts = list(task_name = "N top-dress",
-                      product = "Urea 46 pct",
-                      unit = "kg/ha"))
+if (requireNamespace("sf", quietly = TRUE) && requireNamespace("xml2", quietly = TRUE)) {
+  farm <- farm_balance(system.file("extdata/example_farm.geojson", package = "agrinutri"))
+  out <- tempfile()
+  dir.create(out)
+  # Universal Shapefile
+  export_prescription(farm, file.path(out, "field_rx.shp"))
+  # John Deere-ready Shapefile (integer RATE)
+  export_prescription(farm, file.path(out, "jd_rx.shp"), format = "johndeere")
+  # ISOXML directory
+  export_prescription(farm, file.path(out, "TASKDATA"), format = "isoxml",
+    isoxml_opts = list(task_name = "N top-dress", product = "Urea 46 pct",
+                       unit = "kg/ha"))
 }
 }
 \seealso{

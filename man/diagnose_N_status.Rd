@@ -66,15 +66,12 @@ The class raster can be fed straight into variable-rate logic: e.g. apply
 the full agronomic dose only where class = 1 or 2, zero dose where class = 3.
 }
 \examples{
-\dontrun{
-# Scalar diagnosis
-diagnose_N_status(N_content = 2.8, biomass = 4,
-                  crop = "maize", is_percent = TRUE)
+# Field-average diagnosis
+diagnose_N_status(N_content = 2.8, biomass = 4, crop = "maize", is_percent = TRUE)
 
 # Pixel-wise diagnosis
-d <- diagnose_N_status(N_content = n_raster, biomass = w_raster,
-                       crop = "wheat", is_percent = TRUE)
-terra::plot(d$class)
+n_raster <- terra::rast(nrows = 3, ncols = 3, vals = seq(2.2, 3.4, length.out = 9))
+w_raster <- terra::rast(nrows = 3, ncols = 3, vals = 3)
+d <- diagnose_N_status(n_raster, w_raster, crop = "wheat", is_percent = TRUE)
 d$summary
-}
 }

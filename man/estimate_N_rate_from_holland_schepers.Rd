@@ -31,16 +31,8 @@ This function estimates nitrogen (N) application rates based on NDVI values usin
 It calculates a sufficiency index (SI) for each pixel in the NDVI raster, then adjusts a base N rate to determine the recommended N dose.
 }
 \examples{
-\dontrun{
-library(terra)
-# Load NDVI raster (replace with your data)
-ndvi_raster <- terra::rast(system.file("extdata/sample_ndvi.tif", package = "yourpackage"))
-
-# Calculate N rates with plotting
-result <- estimate_N_rate_from_holland_schepers(ndvi_raster, base_N_rate = 60)
-
-# Visualize results
-terra::plot(result$dose_raster, main = "Recommended N Rates")
-terra::plot(result$sufficiency_index_raster, main = "Sufficiency Index")
-}
+ndvi <- compute_vi(terra::rast(system.file("extdata/sentinel-2/S2_piacenza_P01_20240721.tif", package = "agrinutri")), "NDVI",
+                   scale_factor = 10000)
+result <- estimate_N_rate_from_holland_schepers(ndvi, base_N_rate = 60)
+terra::plot(result$dose_raster, main = "Recommended N rates")
 }

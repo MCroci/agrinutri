@@ -78,7 +78,8 @@ Requires suggested packages \strong{Rquefts}, \strong{terra}, and \strong{limSol
 (via Rquefts for LP).
 }
 \examples{
-\dontrun{
+\donttest{
+if (requireNamespace("Rquefts", quietly = TRUE)) {
 fld <- list(
   crop = "Grano duro (granella)",   # durum wheat (grain): label of the QUEFTS table
   expected_yield_tons_ha = 6,
@@ -95,6 +96,7 @@ r <- terra::rast(nrows = 5, ncols = 5, xmin = 0, xmax = 50, ymin = 0, ymax = 50,
                  crs = "EPSG:32632", vals = runif(25, 0.7, 1.05))
 out <- optimize_VR_DPI(field_inputs = fld, NNI_raster = r, prices = list(p_y = 280))
 terra::plot(out$N_prescription)
+}
 }
 
 }

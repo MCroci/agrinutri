@@ -56,12 +56,10 @@
 #' 2010;116:318-324.
 #'
 #' @examples
-#' \dontrun{
-#' library(terra)
-#' ndre <- rast("ndre.tif")
+#' ndre <- compute_vi(terra::rast(system.file("extdata/sentinel-2/S2_piacenza_P01_20240721.tif", package = "agrinutri")), "NDRE",
+#'                    scale_factor = 10000)
 #' out  <- nni_from_vi_empirical(ndre, index = "NDRE", crop = "wheat")
 #' terra::plot(out$NNI)
-#' }
 #' @export
 nni_from_vi_empirical <- function(vi_raster,
                                    index  = c("NDRE", "NDVI", "CIred_edge"),

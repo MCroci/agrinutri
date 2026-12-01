@@ -73,22 +73,15 @@ a 0--1 scale, so the user can substitute NDVI with NDRE or GNDVI
 transparently.
 }
 \examples{
-\dontrun{
-library(terra)
-library(agrinutri)
-
-# Sentinel-2 L2A stack (integer DN, 0-10000)
-s2 <- terra::rast("S2_Cremonesi_20260415.tif")
-names(s2) <- c("B03", "B04", "B05", "B08")
-
+# Sentinel-2 L2A scene of plot P01 (integer reflectance, 0-10000)
+s2 <- terra::rast(system.file("extdata/sentinel-2/S2_piacenza_P01_20240721.tif", package = "agrinutri"))
 ndvi  <- compute_vi(s2, "NDVI",  scale_factor = 10000)
 ndre  <- compute_vi(s2, "NDRE",  scale_factor = 10000)
 gndvi <- compute_vi(s2, "GNDVI", scale_factor = 10000)
 
-# Use any VI as input to the VRT pipeline
+# Any index can drive the variable-rate functions
 vr <- variable_rate_N(ndre, n_dose = 142, method = "holland",
                       minN = 60, maxN = 180)
-}
 }
 \references{
 Rouse, J.W. et al. (1974). Monitoring vegetation systems in the Great

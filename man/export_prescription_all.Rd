@@ -40,11 +40,10 @@ Convenience wrapper around \code{\link{export_prescription}} that
 writes several formats side-by-side into the same output directory.
 }
 \examples{
-\dontrun{
-farm <- agrinutri::farm_balance(
-  system.file("extdata/example_farm.geojson", package = "agrinutri"))
-export_prescription_all(farm, "rx_maps", "farm_2026",
-  formats = c("shp", "geojson", "isoxml", "johndeere"))
+if (requireNamespace("sf", quietly = TRUE) && requireNamespace("xml2", quietly = TRUE)) {
+  farm <- farm_balance(system.file("extdata/example_farm.geojson", package = "agrinutri"))
+  export_prescription_all(farm, file.path(tempdir(), "rx_maps"), "farm_2026",
+    formats = c("shp", "geojson", "isoxml", "johndeere"))
 }
 }
 \seealso{

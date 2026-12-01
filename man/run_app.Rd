@@ -32,8 +32,8 @@ actually needed for on-farm recommendations) and \emph{research view}
 balance terms and coefficient overrides).
 }
 \examples{
-\dontrun{
-agrinutri::run_app()                              # local, open in browser
-agrinutri::run_app(host = "0.0.0.0", port = 3838) # serve on the LAN
+if (interactive()) {
+  agrinutri::run_app()                              # local, open in browser
+  agrinutri::run_app(host = "0.0.0.0", port = 3838) # serve on the LAN
 }
 }

@@ -20,7 +20,7 @@ Description: Calculates nitrogen, phosphorus (P2O5) and potassium (K2O) fertilis
     editable data tables, so the balance can be re-parameterised for other
     regional guidelines; the default parameterisation is that of the
     Emilia-Romagna Integrated Production Guidelines (Disciplinari di
-    Produzione Integrata, DPI 2026) and its reference tool Fert_Office (v1.26). The nitrogen balance
+    Produzione Integrata, DPI 2026) and its reference tool 'Fert_Office' (v1.26). The nitrogen balance
     accounts for crop demand, soil supply, leaching, immobilization, previous
     crop residues, current and previous organic fertilization and natural
     deposition. The package also provides soil texture and chemistry
@@ -29,13 +29,13 @@ Description: Calculates nitrogen, phosphorus (P2O5) and potassium (K2O) fertilis
     Nitrates Directive check, end-of-cycle soil P and K estimation, farm and
     pixel-level spatial balances, a vegetation index engine for Sentinel-2 and
     drone imagery, Gaussian-process retrieval of canopy traits from Sentinel-2
-    Level-2A data, the Nitrogen Nutrition Index (Lemaire and Gastal, 1997),
+    Level-2A data, the Nitrogen Nutrition Index (Lemaire and Gastal, 1997,
+    <doi:10.1007/978-3-642-60684-7_1>),
     and variable-rate prescriptions (calibration ramp, Holland and Schepers
-    sufficiency index, nutrition-index zones) constrained to the balance dose,
+    sufficiency index <doi:10.2134/agronj2010.0015>, nutrition-index zones) constrained to the balance dose,
     with optional economic optimisation through 'Rquefts' and export to
     machine formats. The nitrogen of a plan can be converted into N2O, NH3 and
-    CO2 emissions with IPCC, Italian inventory and EMEP/EEA factors. All coefficient tables are editable R objects, so the
-    balance can be re-parameterized for other guidelines.
+    CO2 emissions with IPCC, Italian inventory and EMEP/EEA factors.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Language: en-GB

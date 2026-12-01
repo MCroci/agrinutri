@@ -135,20 +135,16 @@ critical_N_curve <- function(crop) {
 #' management. Eur. J. Agron. 28, 614-624.
 #'
 #' @examples
-#' \dontrun{
-#' # Scalar: wheat at GS30, N% = 3.2, biomass = 2.5 t/ha
-#' compute_NNI(N_content = 3.2, biomass = 2.5, crop = "wheat",
-#'             is_percent = TRUE)
-#' # ~ 0.94 -> slightly deficient
+#' # Wheat at GS30: N 3.2 percent of dry matter, biomass 2.5 t/ha
+#' compute_NNI(N_content = 3.2, biomass = 2.5, crop = "wheat", is_percent = TRUE)
 #'
-#' # Field-average maize at V8, N% = 2.8, biomass = 4 t/ha
+#' # Field-average maize at V8
 #' compute_NNI(2.8, 4, crop = "maize", is_percent = TRUE)
-#' # ~ 1.52 -> luxury consumption
 #'
-#' # Raster (pixel-wise): N_content and biomass as SpatRasters
-#' nni_map <- compute_NNI(N_content = n_map, biomass = w_map,
-#'                        crop = "wheat", is_percent = TRUE)
-#' }
+#' # Pixel-wise: N content and biomass as SpatRasters
+#' n_map <- terra::rast(nrows = 3, ncols = 3, vals = seq(2.2, 3.4, length.out = 9))
+#' w_map <- terra::rast(nrows = 3, ncols = 3, vals = 3)
+#' nni_map <- compute_NNI(n_map, w_map, crop = "wheat", is_percent = TRUE)
 #' @export
 compute_NNI <- function(N_content, biomass, crop,
                         curve = NULL, is_percent = FALSE) {
@@ -252,17 +248,14 @@ compute_NNI <- function(N_content, biomass, crop,
 #' }
 #'
 #' @examples
-#' \dontrun{
-#' # Scalar diagnosis
-#' diagnose_N_status(N_content = 2.8, biomass = 4,
-#'                   crop = "maize", is_percent = TRUE)
+#' # Field-average diagnosis
+#' diagnose_N_status(N_content = 2.8, biomass = 4, crop = "maize", is_percent = TRUE)
 #'
 #' # Pixel-wise diagnosis
-#' d <- diagnose_N_status(N_content = n_raster, biomass = w_raster,
-#'                        crop = "wheat", is_percent = TRUE)
-#' terra::plot(d$class)
+#' n_raster <- terra::rast(nrows = 3, ncols = 3, vals = seq(2.2, 3.4, length.out = 9))
+#' w_raster <- terra::rast(nrows = 3, ncols = 3, vals = 3)
+#' d <- diagnose_N_status(n_raster, w_raster, crop = "wheat", is_percent = TRUE)
 #' d$summary
-#' }
 #' @export
 diagnose_N_status <- function(N_content, biomass, crop,
                               curve = NULL, is_percent = FALSE,

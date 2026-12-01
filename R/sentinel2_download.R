@@ -26,14 +26,17 @@
 #'   [build_strip_prescription()]
 #' @export
 #' @examples
-#' \dontrun{
-#' farm  <- sf::st_read(system.file("extdata/piacenza_farm.geojson",
+#' \donttest{
+#' # Needs internet access to the Microsoft Planetary Computer catalogue
+#' if (requireNamespace("sf", quietly = TRUE) && requireNamespace("curl", quietly = TRUE) &&
+#'     curl::has_internet()) {
+#'   farm <- sf::st_read(system.file("extdata/piacenza_farm.geojson",
 #'                                  package = "agrinutri"), quiet = TRUE)
-#' p01   <- farm[farm$plot == "P01", ]
-#' sc    <- s2_scenes(p01, "2024-06-15", "2024-08-15")
-#' sc[sc$field_clear > 95, ]
-#' f <- s2_download(p01, date = "2024-07-21", dest = tempfile(fileext = ".tif"))
-#' bio <- estimate_biophysical(f, output_dir = tempdir())
+#'   p01  <- farm[farm$plot == "P01", ]
+#'   sc   <- s2_scenes(p01, "2024-06-15", "2024-08-15")
+#'   sc[sc$field_clear > 95, ]
+#'   f <- s2_download(p01, date = "2024-07-21", dest = tempfile(fileext = ".tif"))
+#' }
 #' }
 s2_scenes <- function(field, from, to, max_cloud = 60) {
   items <- .s2_search(field, from, to)
