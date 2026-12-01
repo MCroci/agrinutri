@@ -68,8 +68,8 @@ box(0.6, 4.55, 4.05, 1.65, "Balance terms",
     "calc_crop_N_demand()\nsoil_fertility()\nleaching_loss()  ...", col=BAL)
 box(4.85, 4.55, 3.75, 1.65, "Doses",
     "N_balance()\nP_balance()\nK_balance()", col=BAL)
-box(0.6, 3.1, 4.05, 1.3, "Limits and plan",
-    "check_MAS()\nplan_distribution()", col=BAL)
+box(0.6, 3.1, 4.05, 1.3, "Plan and emissions",
+    "plan_distribution()\nN_footprint()", col=BAL)
 box(4.85, 3.1, 3.75, 1.3, "Scale: plot, year, pixel",
     "farm_balance()\nspatial_N_balance()", col=BAL)
 
@@ -85,8 +85,7 @@ arrow(14.0, 6.47, 14.25, 6.47, col=RS[0])
 
 # --- variable rate and outputs ---------------------------------------------
 box(9.55, 2.9, 9.15, 1.55, "Variable rate: field mean kept at N*",
-    "variable_rate_N()   build_strip_prescription()
-design_strip_trial()  (on-farm rate trial)", col=VR, lw=1.2)
+    "variable_rate_N()   build_strip_prescription()\ndesign_strip_trial()  (on-farm rate trial)", col=VR, lw=1.2)
 box(0.3, 0.6, 8.6, 1.55, "Coefficient tables (editable R data)",
     "uptake_table  mas.table  e.table  ...", ls="--")
 ax.text(4.6, 1.0, "Emilia-Romagna default; agrinutri_tables() replaces them",

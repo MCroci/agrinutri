@@ -1,5 +1,5 @@
 ---
-title: "agrinutri: an R package for multi-scale nutrient balances and variable-rate fertiliser prescriptions"
+title: "agrinutri: an R package for multi-scale nutrient balances, variable-rate fertiliser prescriptions and their emissions"
 bibliography: references.bib
 link-citations: true
 ---
@@ -12,7 +12,7 @@ link-citations: true
 
 # Abstract
 
-Fertiliser doses are often set with a predictive nutrient balance, but most balance tools compute one field at a time and are not designed for scripted batch use. agrinutri is an open-source R package that computes the nitrogen, phosphorus and potassium balance for any number of fields, years or soil-map pixels, reports every term and keeps the coefficients as replaceable tables. A Sentinel-2 module redistributes the balance dose with the Nitrogen Nutrition Index into variable-rate prescriptions that keep its field mean. Advisors and researchers can thus run traceable plans in batch. Examples run the same balance on 17,332 fields of a plain, a farm, one field through its rotation and the cells of a prescription, including an on-farm rate trial.
+Fertiliser doses are often set with a predictive nutrient balance, but most balance tools compute one field at a time and are not designed for scripted batch use. agrinutri is an open-source R package that computes the nitrogen, phosphorus and potassium balance for any number of fields, years or soil-map pixels, reports every term and the N~2~O, NH~3~ and CO~2~ emissions of the dose, and keeps the coefficients as replaceable tables. A Sentinel-2 module redistributes the balance dose with the Nitrogen Nutrition Index into variable-rate prescriptions that keep its field mean. Advisors and researchers can thus run traceable plans in batch. Examples run the same balance on 17,332 fields of a plain, a farm, one field through its rotation and the cells of a prescription, including an on-farm rate trial.
 
 # Keywords
 
@@ -50,9 +50,9 @@ agrinutri addresses these uses as an open R package [@rcore2025]. Each balance t
 
 ## 2.1. Software architecture
 
-agrinutri is a pure-R package whose only hard dependency is terra [@terra2024]; spatial vectors (sf), the Gaussian-process models (which need jsonlite) and the Shiny interface are optional. It exports 80 functions and 38 lazy-loaded datasets (Fig. 1).
+agrinutri is a pure-R package whose only hard dependency is terra [@terra2024]; spatial vectors (sf), the Gaussian-process models (which need jsonlite) and the Shiny interface are optional. It exports 83 functions and 42 lazy-loaded datasets (Fig. 1).
 
-![Fig. 1. agrinutri architecture. Inputs (top) feed the nutrient balance, built from one function per balance term and checked against crop maximum doses; the same balance runs per plot, per year or per pixel. The remote-sensing module derives canopy traits and the Nitrogen Nutrition Index from Sentinel-2 or unmanned aerial vehicle (UAV) imagery (GPR: Gaussian-process regression; LAI: leaf area index; Cm: leaf dry matter; CNC: canopy N content). The variable-rate functions redistribute the balance dose N\* in space while keeping its field mean, and export machine files. All coefficients are editable R tables (dashed).](figures/fig1_architecture.pdf){width=16cm}
+![Fig. 1. agrinutri architecture. Inputs (top) feed the nutrient balance, built from one function per balance term and checked against crop maximum doses; the same balance runs per plot, per year or per pixel, and `N_footprint()` converts its doses into emissions. The remote-sensing module derives canopy traits and the Nitrogen Nutrition Index from Sentinel-2 or unmanned aerial vehicle (UAV) imagery (GPR: Gaussian-process regression; LAI: leaf area index; Cm: leaf dry matter; CNC: canopy N content). The variable-rate functions redistribute the balance dose N\* in space while keeping its field mean, and export machine files. All coefficients are editable R tables (dashed).](figures/fig1_architecture.pdf){width=16cm}
 
 The nitrogen balance is N = A − B + C + D − E − F − G, where A is crop demand (unit uptake × expected yield), B the soil supply from organic-matter mineralisation and readily available N, C the leaching losses in autumn–winter and at the end of winter, D immobilisation and dispersion, E the residues of the previous crop, F the residual effect of organic fertilisation in previous years and G atmospheric deposition plus biological fixation. Each term has its own exported function (`calc_crop_N_demand()`, `soil_fertility()`, `leaching_loss()`, `calc_N_immobilization_loss()`, `nitrogen_from_previous_crop_residues()`, `organic_previous_years_N()`, `natural_contribution()`). `N_balance()` composes them and returns every term, so a dose can be traced line by line. `calculate_N_fertilization()` then applies the share of the balance admitted for the crop phase and a crop ceiling (zero for legumes), and subtracts the current-year organic N. The residues of the previous crop enter E as a credit, except maize stalks, whose immobilisation is counted in D. The coefficients sit in datasets such as `uptake_table` (unit uptake, 234 crop entries), `coef_time` (time coefficients by crop phase), `mas.table` (crop maximum doses), `cb.table` (immobilisation factors) and `e.table` (previous-crop effects).
 
@@ -70,9 +70,10 @@ Table: Table 1. Main functionalities of agrinutri 1.3.3.
 | Limits and plan | `get_MAS()`, `check_MAS()` (crop maximum dose), `plan_distribution()` (organic and mineral fertilisers, organic N limit of 170 kg N ha^−1^ by default) |
 | Soil | texture triangle and texture groups, pH, carbonates, CEC, organic matter; `soilgrids_input()` for SoilGrids 2.0 layers [@poggio2021] |
 | Scale | `farm_balance()` (one row per plot or year), `spatial_N_balance()` (one balance per pixel) |
+| Emissions | `N_footprint()` (N~2~O, NH~3~, CO~2~ of urea and of fertiliser production), `residue_N_ipcc()`, `ipcc_climate()` |
 | Remote sensing | `s2_scenes()`, `s2_download()` (scene search and download), `compute_vi()` (six indices), `estimate_biophysical()`, `compute_NNI_from_S2()`, `diagnose_N_status()` |
 | Variable rate | `variable_rate_N()`, `build_strip_prescription()`, `design_strip_trial()` (on-farm rate trial) |
-| Coefficient tables | 38 datasets; `agrinutri_tables()` replaces any of them for the session |
+| Coefficient tables | 42 datasets; `agrinutri_tables()` replaces any of them for the session |
 | Export and interface | `export_prescription()` (ISOXML, Shapefile, GeoJSON, KML, GeoPackage, John Deere, Trimble), `run_app()` |
 
 The P~2~O~5~ and K~2~O balances follow the same structure. Their doses depend on the availability class of Olsen P and exchangeable K for the texture group: enrichment, maintenance or reduction, with a carbonate-dependent P immobilisation factor and a clay-dependent K leaching term.
@@ -81,12 +82,14 @@ The remote-sensing module goes from a Sentinel-2 Level-2A scene to a nitrogen di
 
 The variable-rate functions turn a vegetation index, such as the normalised difference vegetation index (NDVI), or an NNI map into rates with a calibration ramp, the sufficiency index of Holland and Schepers [-@holland2010], quantile classes or NNI zones. Whatever the method, the rates are rescaled so that their area-weighted mean equals the balance dose N\* within user bounds: the map changes where nitrogen goes, not how much. `build_strip_prescription()` tiles a field along the A–B line of the machine, in the local UTM zone so that working width and cell length are true ground distances, and `design_strip_trial()` turns some of its machine passes into an on-farm rate trial.
 
+`N_footprint()` converts a plan into emissions per hectare and per tonne of product: direct and indirect N~2~O from mineral fertilisers, organic inputs and crop residues with the Tier 1 factors of IPCC [@ipcc2019] or the national means of the Italian inventory [@ispra2026], NH~3~ by fertiliser type and soil pH [@emep2023], and the CO~2~ of urea hydrolysis and of fertiliser production [@hoxha2018]. Its factors are replaceable tables, like the balance coefficients. Because these methods are linear in N, a prescription that keeps the field mean also keeps the emissions of the field: the footprint responds to the dose and to the fertiliser, not to their distribution.
+
 `run_app()` opens a Shiny interface, in English or Italian, that runs the same functions without code, from the balance of one field to the Sentinel-2 scene search, the farm map and the prescription; a public instance runs at https://01a231b5-ca65-c694-f802-9c8420aff04d.share.connect.posit.cloud/.
 
 
 ## 2.3. Quality assurance
 
-The default coefficients follow the regional guidelines, and the documentation lists where the implementation departs from the printed text, for example in the mineralisation rates of sandy soils. The test suite (187 tests, 862 expectations, about 86 percent line coverage) covers every balance term, the crop maximum dose checks, the exact mass balance of the prescriptions and the export formats, and runs on Windows, macOS and Linux through continuous integration.
+The default coefficients follow the regional guidelines, and the documentation lists where the implementation departs from the printed text, for example in the mineralisation rates of sandy soils. The test suite (196 tests, 894 expectations, about 86 percent line coverage) covers every balance term, the crop maximum dose checks, the exact mass balance of the prescriptions and the export formats, and runs on Windows, macOS and Linux through continuous integration.
 
 # 3. Illustrative examples
 
@@ -121,7 +124,7 @@ Because the inputs are columns, a whole plain is one call to `farm_balance()`. T
 
 ## 3.3. A farm and one field through the years
 
-The illustrative farm is made of four neighbouring fields (46.7 ha), one for each crop of 2024, with the inputs of Section 3.2. `farm_balance()` appends the dose, the check against the crop maximum dose and the total nitrogen per plot: the farm needs 6.8 t of nitrogen before any organic fertiliser and before the crop maximum doses are applied (Fig. 4a, b). After processing tomato, soft and durum wheat receive a residue credit of 30 kg N ha^−1^ (term E) and need 134 and 105 kg N ha^−1^. The processing tomato reaches 193 kg N ha^−1^, above its crop maximum dose of 180, and is flagged. The standard-dose scheme (`dose_standard_N()`) gives one value per crop instead: 240 kg N ha^−1^ for maize against a balance of 175, 130 for processing tomato against 193. `plan_distribution()` then splits a dose between organic and mineral fertilisers: for P01 in 2024, 30 t ha^−1^ of dairy slurry bring 153 kg N ha^−1^, of which 26, 41 or 55 percent counts depending on the distribution efficiency, so urea makes up 135, 113 or 90 kg N ha^−1^.
+The illustrative farm is made of four neighbouring fields (46.7 ha), one for each crop of 2024, with the inputs of Section 3.2. `farm_balance()` appends the dose, the check against the crop maximum dose and the total nitrogen per plot: the farm needs 6.8 t of nitrogen before any organic fertiliser and before the crop maximum doses are applied (Fig. 4a, b). After processing tomato, soft and durum wheat receive a residue credit of 30 kg N ha^−1^ (term E) and need 134 and 105 kg N ha^−1^. The processing tomato reaches 193 kg N ha^−1^, above its crop maximum dose of 180, and is flagged. The standard-dose scheme (`dose_standard_N()`) gives one value per crop instead: 240 kg N ha^−1^ for maize against a balance of 175, 130 for processing tomato against 193. `N_footprint()` turns these doses into emissions: applied as urea, the balance doses of the farm emit 40.8 t CO~2~e (N~2~O, urea hydrolysis and fertiliser production) against 46.7 t with the standard doses, in the dry IPCC climate class of the plain (2019–2025 ERA5 rainfall 968 mm, reference evapotranspiration 1003 mm); the wet class would double both. With calcium ammonium nitrate instead of urea, and assuming soils above pH 7, the ammonia lost falls from 1.4 to 0.4 t NH~3~. `plan_distribution()` then splits a dose between organic and mineral fertilisers: for P01 in 2024, 30 t ha^−1^ of dairy slurry bring 153 kg N ha^−1^, of which 26, 41 or 55 percent counts depending on the distribution efficiency, so urea makes up 135, 113 or 90 kg N ha^−1^.
 
 The balance runs over years as easily as over plots. Plot P01 follows a wheat–processing tomato rotation, with maize in 2024 and, in 2026, a summer crop computed as soybean (Fig. 4c); 2025 and 2026 use reference yields, and the crop of 2026 is provisional. With the soil fixed, the balance dose of the non-legume crops ranged from 131 to 220 kg N ha^−1^. The October–January and February rainfall set a leaching term C of 40 to 62 kg N ha^−1^, and the previous crop sets the credits and losses: wheat after tomato receives 30 kg N ha^−1^ (term E), whereas durum wheat after maize in 2025 carries 40 kg N ha^−1^ more immobilisation (term D) and reaches 220 kg N ha^−1^. That dose, the 195 of durum wheat in the wet winter of 2021 and the 187 of processing tomato in 2020 exceed the crop maximum dose, which then sets the plan; the legume of 2026 has a ceiling of zero. The P~2~O~5~ and K~2~O balances run on the same inputs (Fig. 4d): the field-mean Olsen P of 17 mg kg^−1^ (as P) is in the high class (maintenance, 39 to 91 kg P~2~O~5~ ha^−1^), and the 88 mg kg^−1^ of exchangeable K (as K) on a loamy soil in the low class (enrichment, 118 to 164 kg K~2~O ha^−1^ and up to 300 for processing tomato). Around the farm the regional maps classify Olsen P as high or very high on 71 percent of the pixels and exchangeable K as low or very low on 81 percent.
 
@@ -157,7 +160,7 @@ The other ways of distributing the dose can be compared on the same cells (Fig. 
 
 agrinutri turns a nutrient balance into a reusable component.
 
-**New research questions.** Because the balance is a function rather than a set of spreadsheet cells, it can be called more than 100,000 times inside other analyses, as for the territory of Section 3.2. Questions that become practical are how the nitrogen requirement of a region follows the weather of each year, how much of the dose uncertainty comes from the soil maps, how prescription methods compare when the field total is held constant, and, with `design_strip_trial()`, whether the balance dose holds in on-farm trials across many farms.
+**New research questions.** Because the balance is a function rather than a set of spreadsheet cells, it can be called more than 100,000 times inside other analyses, as for the territory of Section 3.2. Questions that become practical are how the nitrogen requirement of a region follows the weather of each year, how much of the dose uncertainty comes from the soil maps, how prescription methods compare when the field total is held constant, how much N~2~O and NH~3~ the balance avoids compared with standard doses, and, with `design_strip_trial()`, whether the balance dose holds in on-farm trials across many farms.
 
 **Existing questions, pursued better.** The balance can be computed for every plot of a farm, for several years or per pixel of soil maps, including the open SoilGrids layers [@poggio2021], in one script that can be re-run and shared. A sensor-driven map never changes the nitrogen total that the plan justifies.
 
@@ -172,7 +175,7 @@ agrinutri turns a nutrient balance into a reusable component.
 
 # 5. Conclusions
 
-agrinutri is an open-source R package for the predictive nutrient balance of nitrogen, phosphorus and potassium. It applies the balance to fields, farms, years and soil maps, returns every term, and links the balance dose to satellite diagnosis and to variable-rate prescriptions whose field mean equals that dose. Planned work covers a CRAN release, further parameter sets and the coupling of P and K balances with sensor data.
+agrinutri is an open-source R package for the predictive nutrient balance of nitrogen, phosphorus and potassium. It applies the balance to fields, farms, years and soil maps, returns every term and the emissions of the dose, and links the balance dose to satellite diagnosis and to variable-rate prescriptions whose field mean equals that dose. Planned work covers a CRAN release, further parameter sets and the coupling of P and K balances with sensor data.
 
 # Declaration of competing interest
 
