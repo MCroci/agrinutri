@@ -10,8 +10,9 @@ test_that("s2_download() and s2_scenes() check their arguments", {
 
 test_that("s2_scenes() and s2_download() fetch the scene of the example field", {
   skip_on_cran()
-  skip_if_offline("planetarycomputer.microsoft.com")
   skip_if_not_installed("jsonlite")
+  skip_if_not_installed("curl")  # needed by skip_if_offline()
+  skip_if_offline("planetarycomputer.microsoft.com")
   farm <- sf::st_read(system.file("extdata/piacenza_farm.geojson", package = "agrinutri"), quiet = TRUE)
   p01 <- farm[farm$plot == "P01", ]
   sc <- s2_scenes(p01, "2024-07-21", "2024-07-21")
