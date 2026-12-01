@@ -37,7 +37,8 @@ factor, in long format. Read by \code{\link[=N_footprint]{N_footprint()}}; repla
 \details{
 The \code{ispra_nid2026} values are national means of the Italian
 inventory (2024 fractions); \code{EF1} for mineral N and \code{EF4} are the upper end
-of the range given for the series, and \code{FracGASM} should be re-read on
-Table 5.48 of the inventory before use.
+of the range given for the series. The inventory's FracGASM is a share of
+the N excreted by livestock rather than of the N applied, so this method
+uses the IPCC 2019 default (0.21) for organic N applied.
 }
 \keyword{datasets}

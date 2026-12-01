@@ -34,11 +34,15 @@ ghg_factors.table <- rbind(
       c(0.15, 0.08, 0.01, 0.05, 0.11), S19, TRUE),
   row("ipcc2019_disaggregated", c("EF5", "FracGASM", "FracLEACH"), "any",
       c(0.011, 0.21, 0.24), S19, TRUE),
-  # National means of the Italian inventory; EF1 synthetic and EF4 are the upper
-  # end of the series range; FracGASM (manure) to be re-read on Table 5.48.
+  # National means of the Italian inventory (checked on the NID 2026, pp. 262-268):
+  # EF1 synthetic and EF4 are the upper end of the series range; FracGASF and
+  # FracLEACH are the 2024 values. The inventory's FracGASM (7.71 percent in 2024)
+  # is a share of the N excreted by livestock, not of the N applied, so the IPCC
+  # 2019 default for N applied is used instead.
   row("ispra_nid2026", "EF1", c("synthetic", "other"), c(0.00853, 0.00532), SIS, TRUE),
-  row("ispra_nid2026", c("EF4", "EF5", "FracGASF", "FracGASM", "FracLEACH"), "any",
-      c(0.00789, 0.011, 0.1449, 0.0771, 0.227), SIS, TRUE),
+  row("ispra_nid2026", c("EF4", "EF5", "FracGASF", "FracLEACH"), "any",
+      c(0.00789, 0.011, 0.1449, 0.227), SIS, TRUE),
+  row("ispra_nid2026", "FracGASM", "any", 0.21, S19, TRUE),
   row(c("AR4", "AR5", "AR6"), "GWP_N2O", "any", c(298, 265, 273), SAR, FALSE),
   row("co2", "urea_C", "any", 0.20, "IPCC 2006 Guidelines, Vol. 4, Ch. 11, sect. 11.4", TRUE),
   row("emep2023", "NO_per_N", "any", 0.04, SEM, TRUE)

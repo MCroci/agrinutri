@@ -34,10 +34,13 @@
 #'   disaggregated method: in temperate zones `"wet"` only where annual rainfall
 #'   exceeds potential evapotranspiration (see [ipcc_climate()]). For mineral N
 #'   the direct factor is 0.016 in wet and 0.005 in dry climates.
-#' @param irrigated,drip With the disaggregated method in a dry climate, leaching
-#'   is counted only under irrigation other than drip.
+#' @param irrigated,drip In a dry climate, leaching is counted only under
+#'   irrigation other than drip.
 #' @param leaching `TRUE`/`FALSE` forces the leaching pathway; `NA` follows the
-#'   method (always counted except for the disaggregated method in dry climates).
+#'   IPCC rule: leaching is counted in wet climates and, in dry climates, only
+#'   under irrigation other than drip. With the IPCC 2006 and aggregated 2019
+#'   methods and no `climate`, it is always counted; the `ispra_nid2026`
+#'   fraction is already a national mean that includes the dry areas.
 #' @param volatilization `"method"` uses the volatilised fraction of the N2O
 #'   method; `"emep2023"` uses the NH3 factor of each fertiliser type and soil pH
 #'   (EMEP/EEA 2023, surface broadcast) and also returns kg NH3/ha.
@@ -84,7 +87,8 @@ N_footprint <- function(mineral_N, fertilizer = "urea", organic_N = 0, residue_N
     stop("The disaggregated IPCC 2019 method needs `climate` (\"wet\" or \"dry\"); ",
          "see ipcc_climate().", call. = FALSE)
   if (is.null(climate)) climate <- NA_character_
-  if (disagg && !all(climate %in% c("wet", "dry")))
+  if ((disagg && !all(climate %in% c("wet", "dry"))) ||
+      !all(climate %in% c("wet", "dry", NA)))
     stop("`climate` must be \"wet\" or \"dry\".", call. = FALSE)
   if (!region %in% names(fer))
     stop(sprintf("`region` must be a column of ghg_fertilizers.table: %s.",
@@ -126,7 +130,7 @@ N_footprint <- function(mineral_N, fertilizer = "urea", organic_N = 0, residue_N
     lch <- ifelse(is.na(lch), TRUE, lch)
   } else {
     ef1_syn <- ef1_oth <- par("EF1"); ef4 <- par("EF4"); frac_f <- rep_len(par("FracGASF"), n)
-    lch <- ifelse(is.na(lch), TRUE, lch)
+    lch <- ifelse(is.na(lch), is.na(clim) | clim == "wet" | (irr & !drp), lch)
   }
 
   nh3 <- rep(NA_real_, n)

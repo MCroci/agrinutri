@@ -22,8 +22,9 @@
 #' }
 #' @details The `ispra_nid2026` values are national means of the Italian
 #'   inventory (2024 fractions); `EF1` for mineral N and `EF4` are the upper end
-#'   of the range given for the series, and `FracGASM` should be re-read on
-#'   Table 5.48 of the inventory before use.
+#'   of the range given for the series. The inventory's FracGASM is a share of
+#'   the N excreted by livestock rather than of the N applied, so this method
+#'   uses the IPCC 2019 default (0.21) for organic N applied.
 #' @source IPCC (2006, 2019), Vol. 4, Ch. 11; ISPRA (2026) National Inventory
 #'   Document, sect. 5.5; EMEP/EEA guidebook 2023, ch. 3.D; IPCC AR4-AR6.
 "ghg_factors.table"

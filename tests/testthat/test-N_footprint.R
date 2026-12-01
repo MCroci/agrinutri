@@ -40,11 +40,19 @@ test_that("residue N follows IPCC Eq. 11.6 and residues do not volatilise", {
   expect_error(residue_N_ipcc(10, "rice"), "residue_class")
 })
 
+test_that("aggregated methods drop leaching in a dry climate without irrigation", {
+  agg <- function(...) n2o(N_footprint(100, "urea", method = "ipcc2019_aggregated", ...))
+  expect_equal(agg(climate = "dry"), 100 * (0.010 + 0.11 * 0.010) * K)
+  expect_equal(agg(climate = "dry", irrigated = TRUE), agg())
+  expect_equal(agg(climate = "wet"), agg())
+  expect_error(N_footprint(100, method = "ipcc2006", climate = "humid"), "climate")
+})
+
 test_that("ISPRA national means use separate factors for mineral and other N", {
   expect_equal(n2o(N_footprint(100, "urea", method = "ispra_nid2026")),
                100 * (0.00853 + 0.1449 * 0.00789 + 0.227 * 0.011) * K)
   expect_equal(n2o(N_footprint(0, organic_N = 50, method = "ispra_nid2026")),
-               50 * (0.00532 + 0.0771 * 0.00789 + 0.227 * 0.011) * K)
+               50 * (0.00532 + 0.21 * 0.00789 + 0.227 * 0.011) * K)
 })
 
 test_that("EMEP/EEA ammonia factors depend on fertiliser and soil pH", {

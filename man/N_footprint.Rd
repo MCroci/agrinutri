@@ -49,11 +49,14 @@ disaggregated method: in temperate zones \code{"wet"} only where annual rainfall
 exceeds potential evapotranspiration (see \code{\link[=ipcc_climate]{ipcc_climate()}}). For mineral N
 the direct factor is 0.016 in wet and 0.005 in dry climates.}
 
-\item{irrigated, drip}{With the disaggregated method in a dry climate, leaching
-is counted only under irrigation other than drip.}
+\item{irrigated, drip}{In a dry climate, leaching is counted only under
+irrigation other than drip.}
 
 \item{leaching}{\code{TRUE}/\code{FALSE} forces the leaching pathway; \code{NA} follows the
-method (always counted except for the disaggregated method in dry climates).}
+IPCC rule: leaching is counted in wet climates and, in dry climates, only
+under irrigation other than drip. With the IPCC 2006 and aggregated 2019
+methods and no \code{climate}, it is always counted; the \code{ispra_nid2026}
+fraction is already a national mean that includes the dry areas.}
 
 \item{volatilization}{\code{"method"} uses the volatilised fraction of the N2O
 method; \code{"emep2023"} uses the NH3 factor of each fertiliser type and soil pH
