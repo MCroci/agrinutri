@@ -26,9 +26,9 @@ R package; Nutrient balance; Fertilisation planning; Nitrogen; Precision agricul
 
 | Nr | Code metadata description | Metadata |
 |----|-----------------------|--------------------------------------|
-| C1 | Current code version | v1.3.0 |
+| C1 | Current code version | v1.3.2 |
 | C2 | Permanent link to code/repository used for this code version | https://github.com/mcroci/agrinutri |
-| C3 | Permanent link to reproducible capsule | https://doi.org/10.5281/zenodo.24697499 |
+| C3 | Permanent link to reproducible capsule | https://doi.org/10.5281/zenodo.24719166 |
 | C4 | Legal code license | MIT License |
 | C5 | Code versioning system used | git |
 | C6 | Software code languages, tools and services used | R |
@@ -50,7 +50,7 @@ agrinutri addresses these uses as an open R package [@rcore2025]. Each balance t
 
 ## 2.1. Software architecture
 
-agrinutri is a pure-R package whose only hard dependency is terra [@terra2024]; spatial vectors (sf), the Gaussian-process models (which need jsonlite) and the Shiny interface are optional. It exports 78 functions and 38 lazy-loaded datasets (Fig. 1).
+agrinutri is a pure-R package whose only hard dependency is terra [@terra2024]; spatial vectors (sf), the Gaussian-process models (which need jsonlite) and the Shiny interface are optional. It exports 80 functions and 38 lazy-loaded datasets (Fig. 1).
 
 ![Fig. 1. agrinutri architecture. Inputs (top) feed the nutrient balance, built from one function per balance term and checked against crop maximum doses; the same balance runs per plot, per year or per pixel. The remote-sensing module derives canopy traits and the Nitrogen Nutrition Index from Sentinel-2 or unmanned aerial vehicle (UAV) imagery (GPR: Gaussian-process regression; LAI: leaf area index; Cm: leaf dry matter; CNC: canopy N content). The variable-rate functions redistribute the balance dose N\* in space while keeping its field mean, and export machine files. All coefficients are editable R tables (dashed).](figures/fig1_architecture.pdf){width=16cm}
 
@@ -60,7 +60,7 @@ The nitrogen balance is N = A − B + C + D − E − F − G, where A is crop d
 
 The main functionalities are grouped in Table 1.
 
-Table: Table 1. Main functionalities of agrinutri 1.3.0.
+Table: Table 1. Main functionalities of agrinutri 1.3.2.
 
 | Area | Functions |
 |------------|------------------------------------|
@@ -70,23 +70,23 @@ Table: Table 1. Main functionalities of agrinutri 1.3.0.
 | Limits and plan | `get_MAS()`, `check_MAS()` (crop maximum dose), `plan_distribution()` (organic and mineral fertilisers, organic N limit of 170 kg N ha^−1^ by default) |
 | Soil | texture triangle and texture groups, pH, carbonates, CEC, organic matter; `soilgrids_input()` for SoilGrids 2.0 layers [@poggio2021] |
 | Scale | `farm_balance()` (one row per plot or year), `spatial_N_balance()` (one balance per pixel) |
-| Remote sensing | `compute_vi()` (six indices), `estimate_biophysical()`, `compute_NNI_from_S2()`, `diagnose_N_status()` |
+| Remote sensing | `s2_scenes()`, `s2_download()` (scene search and download), `compute_vi()` (six indices), `estimate_biophysical()`, `compute_NNI_from_S2()`, `diagnose_N_status()` |
 | Variable rate | `variable_rate_N()`, `build_strip_prescription()`, `design_strip_trial()` (on-farm rate trial) |
 | Coefficient tables | 38 datasets; `agrinutri_tables()` replaces any of them for the session |
 | Export and interface | `export_prescription()` (ISOXML, Shapefile, GeoJSON, KML, GeoPackage, John Deere, Trimble), `run_app()` |
 
 The P~2~O~5~ and K~2~O balances follow the same structure. Their doses depend on the availability class of Olsen P and exchangeable K for the texture group: enrichment, maintenance or reduction, with a carbonate-dependent P immobilisation factor and a clay-dependent K leaching term.
 
-The remote-sensing module goes from a Sentinel-2 Level-2A scene to a nitrogen diagnosis. `estimate_biophysical()` is an R port of the Sentinel-2 Level-2A Gaussian-process regression models of the pyeogpr library [@kovacs2025; @estevez2022], a retrieval approach reviewed by Verrelst et al. [-@verrelst2015]. It estimates leaf area index, leaf dry matter, chlorophyll and canopy nitrogen content, and processes rasters in blocks so that whole tiles fit in memory. `compute_NNI_from_S2()` combines these traits into the NNI, the ratio of actual to critical N concentration along the critical dilution curve of the species [@lemaire1997; @plenet1999]. The same call classes the map into deficient (< 0.9), optimal and luxury (> 1.1) zones [@houles2007]; `diagnose_N_status()` does the same from measured N content and biomass.
+The remote-sensing module goes from a Sentinel-2 Level-2A scene to a nitrogen diagnosis. `s2_scenes()` lists the scenes over a field in a period, with the share of the field free of clouds and its median NDVI, from the public Microsoft Planetary Computer catalogue; `s2_download()` writes the chosen scene, cut to the field, in the format the next step reads. `estimate_biophysical()` is an R port of the Sentinel-2 Level-2A Gaussian-process regression models of the pyeogpr library [@kovacs2025; @estevez2022], a retrieval approach reviewed by Verrelst et al. [-@verrelst2015]. It estimates leaf area index, leaf dry matter, chlorophyll and canopy nitrogen content, and processes rasters in blocks so that whole tiles fit in memory. `compute_NNI_from_S2()` combines these traits into the NNI, the ratio of actual to critical N concentration along the critical dilution curve of the species [@lemaire1997; @plenet1999]. The same call classes the map into deficient (< 0.9), optimal and luxury (> 1.1) zones [@houles2007]; `diagnose_N_status()` does the same from measured N content and biomass.
 
 The variable-rate functions turn a vegetation index, such as the normalised difference vegetation index (NDVI), or an NNI map into rates with a calibration ramp, the sufficiency index of Holland and Schepers [-@holland2010], quantile classes or NNI zones. Whatever the method, the rates are rescaled so that their area-weighted mean equals the balance dose N\* within user bounds: the map changes where nitrogen goes, not how much. `build_strip_prescription()` tiles a field along the A–B line of the machine, in the local UTM zone so that working width and cell length are true ground distances, and `design_strip_trial()` turns some of its machine passes into an on-farm rate trial.
 
-`run_app()` opens a Shiny interface that runs the same functions without code, from the balance of one field to the farm map and the prescription.
+`run_app()` opens a Shiny interface, in English or Italian, that runs the same functions without code, from the balance of one field to the search of a Sentinel-2 scene, the farm map and the prescription; a public instance runs at https://01a231b5-ca65-c694-f802-9c8420aff04d.share.connect.posit.cloud/.
 
 
 ## 2.3. Quality assurance
 
-The default coefficients follow the regional guidelines, and the documentation lists where the implementation departs from the printed text, for example in the mineralisation rates of sandy soils. The test suite (184 tests, 840 expectations, about 88 percent line coverage) covers every balance term, the crop maximum dose checks, the exact mass balance of the prescriptions and the export formats, and runs on Windows, macOS and Linux through continuous integration.
+The default coefficients follow the regional guidelines, and the documentation lists where the implementation departs from the printed text, for example in the mineralisation rates of sandy soils. The test suite (187 tests, 862 expectations, about 88 percent line coverage) covers every balance term, the crop maximum dose checks, the exact mass balance of the prescriptions and the export formats, and runs on Windows, macOS and Linux through continuous integration.
 
 # 3. Illustrative examples
 
@@ -132,11 +132,12 @@ The balance runs over years as easily as over plots. Plot P01 follows a wheat–
 In 2024 plot P01, the 8.6 ha maize field of Fig. 4, illustrates the remote-sensing chain on the Sentinel-2 Level-2A scene of 21 July 2024, with the maize at about the tenth leaf, in the top-dressing window. A few calls go from the image to an ISOXML task file; the target is the balance dose of the plot, N\* = 175 kg N ha^−1^, and the cell doses may range between 80 and 120 percent of it:
 
 ```r
-bio   <- estimate_biophysical("s2_20240721.tif", output_dir = tempdir(),
+field <- sf::st_read("field.geojson")
+s2    <- s2_download(field, date = "2024-07-21", dest = "s2_20240721.tif")
+bio   <- estimate_biophysical(s2, output_dir = tempdir(),
                               variables = c("LAI", "Cm", "CNC_Cprot", "FVC"))
 nni   <- compute_NNI_from_S2(bio$LAI, bio$Cm, bio$CNC_Cprot, cnc_layer = "CNC_Cprot",
                              crop = "maize", fvc = bio$FVC)
-field <- sf::st_read("field.geojson")
 rx    <- build_strip_prescription(field, machine_width = 24, cell_length = 30,
                                   variability = "nni", nni_raster = nni$NNI,
                                   n_target = 175, min_dose = 140, max_dose = 210,
