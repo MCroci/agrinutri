@@ -57,6 +57,7 @@
 #' soil <- terra::rast(lapply(layers, terra::resample, y = layers[[1]]))
 #' names(soil) <- c("TN", "SOM", "Clay", "Sand", "CNratio")
 #' soil[["TN"]] <- soil[["TN"]] * 10   # the Cremonesi TN raster is in percent; Ntot is g/kg
+#' soil <- soil[1:30, 1:30, drop = FALSE]   # a corner of the field keeps the example short
 #'
 #' n_map <- spatial_N_balance(
 #'   soil_stack = soil,
