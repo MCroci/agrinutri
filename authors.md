@@ -2,7 +2,7 @@
 
 ## Authors
 
-- **Michele Croci**. Author, maintainer.
+- **Michele Croci**. Author, maintainer, copyright holder.
 
 - **Giorgio Impollonia**. Author.
 
