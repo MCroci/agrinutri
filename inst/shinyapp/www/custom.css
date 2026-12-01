@@ -45,8 +45,10 @@ a:hover { color: var(--ag-teal-deep); }
   padding: 8px 20px;
   position: sticky; top: 0; z-index: 1020;
 }
-.agrinutri-brand { display: flex; align-items: center; gap: 10px; }
-.agrinutri-brand-name { font-weight: 800; font-size: 1.25rem; letter-spacing: -0.03em; color: var(--ag-ink); }
+.agrinutri-brand { display: flex; align-items: center; gap: 12px; }
+.agrinutri-logo { height: 46px; width: auto; }
+@media (max-width: 768px) { .agrinutri-logo { height: 38px; } }
+.agrinutri-brand-name { font-weight: 800; font-size: 1.4rem; letter-spacing: -0.03em; color: var(--ag-ink); }
 .agrinutri-brand-version {
   font-size: 0.72rem; font-weight: 600; color: var(--ag-teal);
   background: var(--ag-mint); border-radius: 999px; padding: 2px 8px;

@@ -11,7 +11,7 @@ source("global.R", local = TRUE)
 ui <- navbarPage(
   id = "agrinutri_nav",
   title = div(class = "agrinutri-brand",
-    tags$img(src = "logo.png", alt = "", height = "30"),
+    tags$img(src = "logo.png", alt = "", height = "46", class = "agrinutri-logo"),
     tags$span("agrinutri", class = "agrinutri-brand-name"),
     tags$span(sprintf("v%s", APP_VERSION), class = "agrinutri-brand-version")
   ),
