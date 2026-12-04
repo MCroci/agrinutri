@@ -396,7 +396,7 @@ sessionInfo()
 #>  [9] ragg_1.5.2        sass_0.5.0        rmarkdown_2.32    evaluate_1.0.5   
 #> [13] jquerylib_0.1.4   fastmap_1.2.0     yaml_2.3.12       lifecycle_1.0.5  
 #> [17] compiler_4.6.2    codetools_0.2-20  fs_2.1.0          htmlwidgets_1.6.4
-#> [21] Rcpp_1.1.2        systemfonts_1.3.4 digest_0.6.39     R6_2.6.1         
+#> [21] Rcpp_1.1.2        systemfonts_1.3.5 digest_0.6.39     R6_2.6.1         
 #> [25] bslib_0.12.0      tools_4.6.2       pkgdown_2.2.1     cachem_1.1.0     
 #> [29] desc_1.4.3
 ```

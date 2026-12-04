@@ -1461,12 +1461,12 @@ sessionInfo()
 #> 
 #> loaded via a namespace (and not attached):
 #>  [1] cli_3.6.6          knitr_1.52         rlang_1.3.0        xfun_0.63         
-#>  [5] KernSmooth_2.23-27 DBI_1.4.0          otel_0.3.0         sf_1.1-3          
+#>  [5] KernSmooth_2.23-27 DBI_1.4.0          otel_0.3.0         sf_1.1-4          
 #>  [9] textshaping_1.1.0  jsonlite_2.0.0     e1071_1.7-17       htmltools_0.5.9   
 #> [13] ragg_1.5.2         sass_0.5.0         rmarkdown_2.32     grid_4.6.2        
 #> [17] classInt_0.4-11    evaluate_1.0.5     jquerylib_0.1.4    fastmap_1.2.0     
 #> [21] yaml_2.3.12        lifecycle_1.0.5    compiler_4.6.2     codetools_0.2-20  
-#> [25] fs_2.1.0           htmlwidgets_1.6.4  Rcpp_1.1.2         systemfonts_1.3.4 
+#> [25] fs_2.1.0           htmlwidgets_1.6.4  Rcpp_1.1.2         systemfonts_1.3.5 
 #> [29] digest_0.6.39      R6_2.6.1           class_7.3-24       bslib_0.12.0      
 #> [33] proxy_0.4-29       tools_4.6.2        units_1.0-1        pkgdown_2.2.1     
 #> [37] cachem_1.1.0       desc_1.4.3
