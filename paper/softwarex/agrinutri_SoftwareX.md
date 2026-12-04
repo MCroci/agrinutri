@@ -27,7 +27,7 @@ Fertilisation planning; Nitrogen; Nitrous oxide; Ammonia; Precision agriculture;
 | Nr | Code metadata description | Metadata |
 |----|-----------------------|--------------------------------------|
 | C1 | Current code version | v1.4.0 |
-| C2 | Permanent link to code/repository used for this code version | https://github.com/mcroci/agrinutri |
+| C2 | Permanent link to code/repository used for this code version | https://github.com/mcroci/agrinutri/tree/v1.4.0 |
 | C3 | Permanent link to reproducible capsule | https://doi.org/10.5281/zenodo.24724022 |
 | C4 | Legal code license | MIT License |
 | C5 | Code versioning system used | git |
@@ -206,6 +206,6 @@ The code, the bundled example data and the scripts that produce the figures of t
 
 # Acknowledgements
 
-The authors thank the Sustainable Agriculture Service of the Emilia-Romagna Region for publishing the integrated production guidelines.
+The authors thank the Sustainable Agriculture Service of the Emilia-Romagna Region for publishing the integrated production guidelines. This work contains modified Copernicus Sentinel data (2024) and Copernicus Climate Change Service information (ERA5 reanalysis, accessed through Open-Meteo).
 
 # References
