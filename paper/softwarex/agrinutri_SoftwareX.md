@@ -12,7 +12,7 @@ link-citations: true
 
 # Abstract
 
-Nutrient balances set fertiliser doses one field at a time, but the same balance is needed for a whole farm, a territory and the cells of a variable-rate map. agrinutri is an open-source R package that runs one nitrogen, phosphorus and potassium balance at all these scales and over years, reports every term and the N~2~O, NH~3~ and CO~2~ emissions of the dose, and keeps the coefficients as replaceable tables. A Sentinel-2 module turns the Nitrogen Nutrition Index into variable-rate prescriptions that keep the balance dose as their field mean. Examples run the balance on 17,332 fields of a plain, a farm, one field through its rotation and the cells of a prescription.
+Nutrient balances set fertiliser doses one field at a time, but the same balance is needed for a whole farm, a territory and the cells of a variable-rate map. agrinutri is an open-source R package that runs one nitrogen, phosphorus and potassium balance at all these scales, reports every term and the N~2~O, NH~3~ and CO~2~ emissions of the dose, and keeps the coefficients as replaceable tables. A Sentinel-2 module turns the Nitrogen Nutrition Index into variable-rate prescriptions that keep the balance dose as their field mean. Examples run the balance on 17,332 fields of a plain, a farm, one field through its rotation and the cells of a prescription.
 
 # Keywords
 
