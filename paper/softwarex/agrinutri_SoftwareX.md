@@ -194,7 +194,7 @@ The authors declare that they have no known competing financial interests or per
 
 # Declaration of generative AI and AI-assisted technologies in the writing process
 
-During the preparation of this work the authors used Claude (Anthropic) to assist with code development, figure scripts and language editing of the manuscript. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the publication.
+During the preparation of this work the authors used Claude (Anthropic) to assist with code development, figure scripts, checks of data and references, and drafting and language editing of the manuscript. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the publication.
 
 # Funding
 
