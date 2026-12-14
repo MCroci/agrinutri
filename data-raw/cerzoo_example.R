@@ -88,8 +88,8 @@ c25 <- c("Silage maize" = M1, "Silage maize (2nd crop)" = M2, "Soft wheat" = "So
 fld$crop <- unname(c25[fld$c2025])
 fld$ccp <- c("Silage maize" = "Spring-summer crop 100-130 days", "Silage maize (2nd crop)" = "Spring-summer crop 70-100 days",
              "Soft wheat" = "Autumn-winter crop >150 days")[fld$c2025]
-last <- ifelse(fld$c2025 == "Silage maize", Y$y2023[match(fld$plot, Y$plot)],          # 1st crop: 2023
-        ifelse(fld$c2025 == "Silage maize (2nd crop)", Y$y2024[match(fld$plot, Y$plot)], NA))   # 2nd crop: 2024
+last <- ifelse(fld$c2025 == "Silage maize", Y$y2023[match(fld$plot, Y$plot)],          # 1st crop: 2023 (2024 was a 2nd crop)
+        ifelse(fld$c2025 == "Silage maize (2nd crop)", Y$y2023[match(fld$plot, Y$plot)], NA))   # 2nd crop: 2023 (2024 was a 1st crop)
 fld$expected_yield_tons_ha <- ifelse(is.na(last), vapply(fld$crop, ref, 0), last)
 fld$prev_crop <- ifelse(fld$plot == "F06", "Alfalfa in good conditions",
                  ifelse(fld$c2025 == "Silage maize (2nd crop)", "Winter cereals straw removal", "Maize stalks removed"))

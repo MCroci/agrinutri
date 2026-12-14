@@ -1,24 +1,24 @@
 "plot","crop","dose","component","kg_CO2e_ha"
 "F01","Silage maize","Balance","N2O",1023.643764
-"F02","Silage maize (2nd crop)","Balance","N2O",696.106554
-"F03","Silage maize (2nd crop)","Balance","N2O",544.575603
-"F04","Silage maize (2nd crop)","Balance","N2O",643.556628
+"F02","Silage maize (2nd crop)","Balance","N2O",720.221931
+"F03","Silage maize (2nd crop)","Balance","N2O",692.147313
+"F04","Silage maize (2nd crop)","Balance","N2O",673.07097
 "F05","Soft wheat","Balance","N2O",476.08275
 "F06","Silage maize (2nd crop)","Balance","N2O",375.048102
 "F09","Silage maize","Balance","N2O",984.411285
 "F10","Silage maize","Balance","N2O",997.00887
 "F01","Silage maize","Balance","CO2 of urea",453.391304347826
-"F02","Silage maize (2nd crop)","Balance","CO2 of urea",308.31884057971
-"F03","Silage maize (2nd crop)","Balance","CO2 of urea",241.202898550725
-"F04","Silage maize (2nd crop)","Balance","CO2 of urea",285.04347826087
+"F02","Silage maize (2nd crop)","Balance","CO2 of urea",319
+"F03","Silage maize (2nd crop)","Balance","CO2 of urea",306.565217391304
+"F04","Silage maize (2nd crop)","Balance","CO2 of urea",298.115942028986
 "F05","Soft wheat","Balance","CO2 of urea",307.68115942029
 "F06","Silage maize (2nd crop)","Balance","CO2 of urea",166.115942028986
 "F09","Silage maize","Balance","CO2 of urea",436.014492753623
 "F10","Silage maize","Balance","CO2 of urea",441.594202898551
 "F01","Silage maize","Balance","Fertiliser production",542.833043478261
-"F02","Silage maize (2nd crop)","Balance","Fertiliser production",369.141739130435
-"F03","Silage maize (2nd crop)","Balance","Fertiliser production",288.785652173913
-"F04","Silage maize (2nd crop)","Balance","Fertiliser production",341.274782608696
+"F02","Silage maize (2nd crop)","Balance","Fertiliser production",381.93
+"F03","Silage maize (2nd crop)","Balance","Fertiliser production",367.042173913043
+"F04","Silage maize (2nd crop)","Balance","Fertiliser production",356.926086956522
 "F05","Soft wheat","Balance","Fertiliser production",368.378260869565
 "F06","Silage maize (2nd crop)","Balance","Fertiliser production",198.886086956522
 "F09","Silage maize","Balance","Fertiliser production",522.028260869565

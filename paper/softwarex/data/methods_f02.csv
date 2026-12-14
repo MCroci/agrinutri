@@ -1,6 +1,6 @@
 "method","min","max","mean"
-"On-farm trial",154.7,232.1,193.39797260059
-"Calibration (inverse)",164.4,232.1,193.402367566813
-"Calibration (direct)",154.7,222.4,193.399223323923
-"NDVI quantile classes",155,232.1,193.391445529671
-"Holland-Schepers",188.458087408095,232.02190837101,193.4
+"On-farm trial",160.1,240.1,200.102422509904
+"Calibration (inverse)",170.1,240.1,200.097506483731
+"Calibration (direct)",160.1,230.1,200.102493516269
+"NDVI quantile classes",160.4,240.1,200.101003340657
+"Holland-Schepers",194.986883610961,240.059895889551,200.1
