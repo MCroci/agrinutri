@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use agrinutri, please cite it as below."
 title: "agrinutri: Nutrient Balances, Variable-Rate Fertilisation and Emission Footprints"
-version: 1.4.1
+version: 1.5.0
 doi: 10.5281/zenodo.24202413
-date-released: 2026-12-01
+date-released: "2026-12-14"
 license: MIT
 repository-code: "https://github.com/mcroci/agrinutri"
 url: "https://mcroci.github.io/agrinutri/"

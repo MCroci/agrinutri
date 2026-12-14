@@ -1,6 +1,6 @@
 # agrinutri News
 
-## Development version
+## Version 1.5.0 (2026-12-14)
 
 * New example data from the CERZOO experimental farm of the Università
   Cattolica del Sacro Cuore (`?cerzoo`): `cerzoo_farm.geojson` (eight fields,
