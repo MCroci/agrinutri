@@ -708,7 +708,7 @@ precisionServer <- function(id, research_mode, app_state) {
                            duration = 10); NULL
         })
         if (is.null(maps)) return(NULL)
-        tryCatch(agrinutri::compute_NNI_from_S2(
+        o <- tryCatch(agrinutri::compute_NNI_from_S2(
           lai_rast  = maps$LAI,
           cm_rast   = maps$Cm,
           cnc_rast  = maps[[input$nni_path]],
@@ -721,6 +721,15 @@ precisionServer <- function(id, research_mode, app_state) {
           showNotification(conditionMessage(e), type = "error",
                            duration = 10); NULL
         })
+        if (is.null(o)) return(NULL)
+        # keep the pixels inside the field: the scene is cut with a margin around it
+        fld <- if (identical(input$s2_source, "online")) tryCatch(s2_field(), error = function(e) NULL) else app_state$field
+        if (!is.null(fld) && requireNamespace("sf", quietly = TRUE)) {
+          v <- terra::vect(sf::st_transform(sf::st_geometry(fld), terra::crs(o$NNI)))
+          for (k in names(o)) if (inherits(o[[k]], "SpatRaster")) o[[k]] <- terra::mask(o[[k]], v)
+          attr(o, "field") <- v
+        }
+        o
       })
     })
 
@@ -728,11 +737,13 @@ precisionServer <- function(id, research_mode, app_state) {
       o <- nni_out(); req(o)
       terra::plot(o$NNI, main = "NNI",
                   col = hcl.colors(100, "RdYlGn"))
+      if (!is.null(attr(o, "field"))) terra::lines(attr(o, "field"))
     })
     output$zones_plot <- renderPlot({
       o <- nni_out(); req(o)
       terra::plot(o$zones, main = .L("Zones (1 deficient / 2 optimal / 3 excessive)"),
                   col = c("#C0392B", "#2F7A44", "#1F4E79"))
+      if (!is.null(attr(o, "field"))) terra::lines(attr(o, "field"))
     })
 
     # ---- Strip prescription builder ---------------------------------
