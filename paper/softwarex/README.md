@@ -17,6 +17,7 @@ Source of the SoftwareX Original Software Publication on agrinutri 1.2.3.
 | `piacenza/` | province example of Section 4 (figure `piacenza_2019_2026`, not in the article): `a01_inputs.R` (fields, regional soil maps, ERA5), `a02_balance.R` (balance 2019-2026, aggregates), `a03_figure.R`, `crop_map.csv` (crop class to DPI crop). Field-level files stay local (`.gitignore`); env vars `KWASI_DATA`, `RER_SOIL` |
 | `pubfig.py` | figure style (journal sizes, fonts, DPI) |
 | `make_refdoc_swx.py` | Word reference document (house style, monospaced code) |
+| `pdf_fullres.py` | After Word exports the DOCX to PDF, puts the full-resolution figures back (Word downsamples them to ~200 ppi) |
 
 Regenerate, from this folder:
 

@@ -41,5 +41,10 @@ from docx.shared import Cm
 for sec in doc.sections:
     sec.page_width, sec.page_height = Cm(21.0), Cm(29.7)
     sec.left_margin = sec.right_margin = sec.top_margin = sec.bottom_margin = Cm(2.5)
+# keep figures at full resolution: Word otherwise downsamples them (~200 ppi, JPEG) when it saves or exports to PDF
+from docx.oxml import OxmlElement
+st = doc.settings.element
+if st.find(qn("w:doNotAutoCompressPictures")) is None:
+    st.find(qn("w:decimalSymbol")).addprevious(OxmlElement("w:doNotAutoCompressPictures"))
 doc.save("reference-swx.docx")
 print("reference-swx.docx written")
