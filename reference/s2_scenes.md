@@ -92,5 +92,7 @@ if (requireNamespace("sf", quietly = TRUE) && requireNamespace("curl", quietly =
   sc[sc$field_clear > 95, ]
   f <- s2_download(p01, date = "2024-07-21", dest = tempfile(fileext = ".tif"))
 }
+#> Warning: cannot open URL 'https://planetarycomputer.microsoft.com/api/sas/v1/token/sentinel-2-l2a': HTTP status was '502 Bad Gateway'
+#> Error in open.connection(con, "rb"): cannot open the connection to 'https://planetarycomputer.microsoft.com/api/sas/v1/token/sentinel-2-l2a'
 # }
 ```

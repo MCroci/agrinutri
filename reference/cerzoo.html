@@ -13,7 +13,7 @@ stored under inst/extdata and accessed with system.file():"><meta property="og:i
 
     <a class="navbar-brand me-2" href="../index.html">agrinutri</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.5.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -67,7 +67,25 @@ case-study silage-maize plot (3.24 ha, 37 percent clay, 16.8 percent sand,
 surface-reflectance subset (10 bands, canonical order B02, B03, B04, B05,
 B06, B07, B08, B8A, B11, B12) cropped and masked to CERZOO Field 3 for the
 acquisition of 13 August 2024.</p></li>
-</ul><p>The raster stores digital-number reflectance scaled by 10000 (use
+<li><p><code>extdata/cerzoo_farm.geojson</code>: the eight fields (F01-F10, no F07-F08) with
+their crops 2023-2025, the silage-maize yields measured by the forage
+harvester's yield monitor (<code>y2023</code>-<code>y2025</code>, t/ha fresh matter), field-mean
+soil (texture, organic matter and C/N from the farm; Olsen P and
+exchangeable K as elements from the regional maps, for <code>p_balance</code> and
+<code>k_balance</code>) and the <code><a href="farm_balance.html">farm_balance()</a></code> inputs of the 2025 crop. The
+expected yield is the last yield of the same crop measured on the field.
+No organic fertiliser is entered (<code>forg_quantity = 0</code>); <code>irrigated</code> is
+TRUE for the maize fields and FALSE for the wheat, for <code><a href="N_footprint.html">N_footprint()</a></code>.</p></li>
+<li><p><code>extdata/cerzoo_f09_rotation.csv</code>: balance inputs of field F09 crop by
+crop, 2023-2025 (silage maize; barley silage and a second maize; silage
+maize), with ERA5 rainfall and the measured yields.</p></li>
+<li><p><code>extdata/sentinel-2/S2_cerzoo_F02_20250729.tif</code>: Sentinel-2 L2A over field
+F02 (maize as a second crop) on 29 July 2025, same band order.</p></li>
+<li><p><code>extdata/rer_soil_cerzoo.tif</code>: Emilia-Romagna regional soil maps 0-30 cm
+(clay, sand, organic C, total N, Olsen P, exchangeable K), 100 m, around
+the farm.</p></li>
+</ul><p>The field boundaries and yields are published with the farm's permission.
+The rasters store digital-number reflectance scaled by 10000 (use
 <code>scale_factor = 10000</code> in <code><a href="compute_vi.html">compute_vi()</a></code>).</p>
     </div>
     <div class="section level2">
@@ -98,7 +116,7 @@ acquisition of 13 August 2024.</p></li>
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Developed by Michele Croci, Giorgio Impollonia, Andrea Ferrarini, Andrea Fiorini, Manuele Ragazzi, Nicolaj Franceschi, Vincenzo Tabaglio, Stefano Amaducci.</p>
+  <p>Developed by Michele Croci, Andrea Ferrarini, Andrea Fiorini, Giorgio Impollonia, Manuele Ragazzi, Nicolaj Franceschi, Vincenzo Tabaglio, Stefano Amaducci.</p>
 </div>
 
 <div class="pkgdown-footer-right">
