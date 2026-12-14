@@ -28,3 +28,16 @@ test_that("CERZOO Field 3 carries the agronomic attributes for N_balance", {
   expect_equal(as.numeric(f3$clay), 37)
   expect_equal(as.numeric(f3$sand), 16.8)
 })
+
+test_that("CERZOO farm example runs through farm_balance() with P and K", {
+  skip_if_not_installed("sf")
+  f <- sf::st_read(system.file("extdata/cerzoo_farm.geojson", package = "agrinutri"), quiet = TRUE)
+  expect_equal(nrow(f), 8)
+  out <- farm_balance(f, p_balance = TRUE, k_balance = TRUE)
+  expect_true(all(is.finite(out$N_target)))
+  expect_equal(sort(out$plot[!out$MAS_ok]), c("F01", "F05"))
+  r <- utils::read.csv(system.file("extdata/cerzoo_f09_rotation.csv", package = "agrinutri"))
+  expect_equal(nrow(r), 4)
+  expect_true(nzchar(system.file("extdata/sentinel-2/S2_cerzoo_F02_20250729.tif", package = "agrinutri")))
+  expect_equal(terra::nlyr(terra::rast(system.file("extdata/rer_soil_cerzoo.tif", package = "agrinutri"))), 6)
+})

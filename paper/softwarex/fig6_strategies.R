@@ -1,4 +1,4 @@
-# Fig. 6: precision-agriculture methods on plot P01 (Figs. 2-5): for each method the rule (cell dose against the
+# Fig. 6: precision-agriculture methods on field F02 of the CERZOO farm (Figs. 2-5): for each method the rule (cell dose against the
 #     driving layer) and the prescription map; all redistribute the balance dose N* on the same 24 m x 30 m cells.
 #     (a) input layers NDVI and NNI and the dose scale; (b-g) uniform, calibration ramps, NDVI classes, NNI zones, sufficiency index.
 # Run from the package root after part_farm.R and fig5_data.R:  Rscript paper/softwarex/fig6_strategies.R
@@ -6,14 +6,14 @@ suppressMessages({ library(terra); library(sf); library(ggplot2); library(patchw
 pkgload::load_all(".", quiet = TRUE)
 source("paper/softwarex/theme_swx.R")
 D <- Sys.getenv("SWX_DATA", "paper/softwarex/data")   # another case study: set SWX_DATA, SWX_SCENE, SWX_FIGDIR
-SCENE <- Sys.getenv("SWX_SCENE", "20240721"); SCENE_LAB <- format(as.Date(SCENE, "%Y%m%d"), "%d %b %Y")
+SCENE <- Sys.getenv("SWX_SCENE", "20250729"); SCENE_LAB <- format(as.Date(SCENE, "%Y%m%d"), "%d %b %Y")
 
-fm <- read.csv(file.path(D, "farm_2024.csv"), stringsAsFactors = FALSE)
+fm <- read.csv(file.path(D, "farm.csv"), stringsAsFactors = FALSE)
 
-# ---- within field P01 ---------------------------------------------------------------------
+# ---- within field F02 ---------------------------------------------------------------------
 field <- st_read(file.path(D, "rs_field.geojson"), quiet = TRUE)
 
-Nstar <- fm$N_target[fm$plot == "P01"]; lo <- 0.8 * Nstar; hi <- 1.2 * Nstar
+Nstar <- fm$N_target[fm$plot == "F02"]; lo <- 0.8 * Nstar; hi <- min(1.2 * Nstar, fm$MAS_cap[fm$plot == "F02"])
 s2  <- rast(file.path(D, paste0("rs_s2_", SCENE, ".tif")))
 ndvi <- (s2[["B08"]] - s2[["B04"]]) / (s2[["B08"]] + s2[["B04"]]); names(ndvi) <- "NDVI"
 nni <- rast(file.path(D, "rs_NNI_full.tif"))
@@ -50,8 +50,8 @@ zonal <- function(r) {                                   # pixel prescription ->
 }
 hs <- variable_rate_N(ndvi, n_dose = Nstar, method = "holland", minN = lo, maxN = hi)
 hs_r <- hs$rate_raster
-# on-farm rate trial: three rates in full-length strips, three randomised blocks, on a uniform background
-ofe <- design_strip_trial(cells, rates = c(low = lo, balance = Nstar, high = hi), n_rep = 3, seed = 2024)
+# on-farm rate trial: three rates in full-length strips, two randomised blocks, on a uniform background
+ofe <- design_strip_trial(cells, rates = c(low = lo, balance = Nstar, high = hi), n_rep = 2, seed = 2025)   # the field has 8 usable 24 m passes
 TRIAL <- attr(ofe, "trial"); cat("trial strips:", nrow(TRIAL), "| passes:", paste(TRIAL$pass, collapse = " "), "
 ")
 M <- list("On-farm trial" = ofe$dose,
@@ -66,15 +66,15 @@ lv <- sprintf("%s (mean %.0f)", names(M), mu)
 mm$method <- factor(sprintf("%s (mean %.0f)", mm$method, mu[mm$method]), levels = lv)
 summ <- aggregate(dose ~ method, cbind(st_drop_geometry(mm), a = as.numeric(st_area(mm))),
                   function(x) round(c(min = min(x), max = max(x)), 1))
-cat("N* P01:", Nstar, "\n"); print(summ)
+cat("N* F02:", Nstar, "\n"); print(summ)
 write.csv(data.frame(method = names(M), t(sapply(M, function(x) c(min = min(x), max = max(x),
-          mean = weighted.mean(x, as.numeric(st_area(cells))))))), file.path(D, "methods_p01.csv"), row.names = FALSE)
+          mean = weighted.mean(x, as.numeric(st_area(cells))))))), file.path(D, "methods_f02.csv"), row.names = FALSE)
 
 # ---- figure: precision-agriculture methods, the rule of each method and the map it produces ------------
 SHORT <- c("On-farm trial" = "On-farm rate trial", "Calibration (inverse)" = "Calibration ramp, inverse",
            "Calibration (direct)" = "Calibration ramp, direct", "NDVI quantile classes" = "Quantile classes",
            "NNI zones" = "NNI management zones", "Holland-Schepers" = "Sufficiency index")
-DRV <- c("On-farm trial" = "3 rates x 3 blocks, strips", "Calibration (inverse)" = "more N where NDVI is low",
+DRV <- c("On-farm trial" = "3 rates x 2 blocks, strips", "Calibration (inverse)" = "more N where NDVI is low",
          "Calibration (direct)" = "more N where NDVI is high", "NDVI quantile classes" = "five NDVI classes",
          "NNI zones" = "deficient / optimal / luxury", "Holland-Schepers" = "Holland-Schepers curve")
 XV <- c("On-farm trial" = "NDVI", "Calibration (inverse)" = "NDVI", "Calibration (direct)" = "NDVI",
@@ -82,8 +82,8 @@ XV <- c("On-farm trial" = "NDVI", "Calibration (inverse)" = "NDVI", "Calibration
 cellmean <- function(r) terra::extract(r, vect(st_transform(cells, crs(r))), fun = mean, na.rm = TRUE, ID = FALSE)[, 1]
 idx <- list(NDVI = cellmean(ndvi), NNI = cellmean(nni))
 area <- as.numeric(st_area(cells))
-DOSE <- fill_N(name = NULL, limits = c(lo, hi))
-COL  <- scale_colour_viridis_c(option = "mako", direction = -1, limits = c(lo, hi), guide = "none")
+DOSE <- fill_N(name = NULL, limits = c(floor(lo), ceiling(hi)))
+COL  <- scale_colour_viridis_c(option = "mako", direction = -1, limits = c(floor(lo), ceiling(hi)), guide = "none")
 TIT <- c("On-farm trial" = "On-farm trial", "Calibration (inverse)" = "Ramp, inverse", "Calibration (direct)" = "Ramp, direct",
          "NDVI quantile classes" = "Quantile classes", "NNI zones" = "NNI zones", "Holland-Schepers" = "Sufficiency index")
 rule_plot <- function(k, first = FALSE) {
@@ -103,7 +103,7 @@ rule_plot <- function(k, first = FALSE) {
       } else { CAL <<- NULL; NULL } } +
     geom_point(aes(fill = dose, size = area), shape = 21, colour = "grey35", stroke = 0.12) + DOSE + CAL +
     guides(fill = "none") + scale_size_area(max_size = 1, guide = "none") +
-    scale_y_continuous(limits = c(lo - 3, hi + 3), breaks = c(140, 175, 210)) +
+    scale_y_continuous(limits = c(lo - 3, hi + 3), breaks = round(c(lo, Nstar, hi))) +
     { if (XV[[k]] == "NDVI") scale_x_continuous(limits = c(0.3, 1.05), breaks = c(0.4, 0.6, 0.8, 1.0))
       else scale_x_continuous(breaks = c(0.6, 0.9, 1.1)) } +
     labs(title = sprintf("(%s) %s", letters[match(k, names(M))], TIT[[k]]), subtitle = sprintf("mean %.0f", mu[[k]]), x = XV[[k]],
@@ -123,7 +123,7 @@ map_plot <- function(k) {
 }
 key <- ggplot(data.frame(x = seq(lo, hi, length.out = 200)), aes(x, 1, fill = x)) + geom_raster() + DOSE +
   annotate("segment", x = Nstar, xend = Nstar, y = 0.5, yend = 1.5, linetype = "dotted", linewidth = 0.4) +
-  scale_x_continuous(breaks = c(lo, 160, Nstar, 190, hi), expand = c(0, 0)) +
+  scale_x_continuous(breaks = round(c(lo, Nstar, hi)), expand = c(0, 0)) +
   labs(x = expression("Prescribed N dose (kg N ha"^-1*"); dotted: balance dose N*"), y = NULL) +
   theme_sat() + theme(legend.position = "none", axis.text.y = element_blank(), axis.ticks.y = element_blank(),
                       panel.grid = element_blank(), panel.border = element_blank(), plot.tag = element_blank())

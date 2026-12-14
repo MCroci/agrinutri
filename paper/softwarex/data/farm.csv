@@ -1,0 +1,9 @@
+"plot","c2025","crop","area_ha","expected_yield_tons_ha","y2025","N_target","N_standard","MAS_cap","MAS_ok","N_total_kg","A","C","D","B","E","F","G"
+"F01","Silage maize","Silage maize (class 700)",3.899,70.8,NA,284.4,240,280,FALSE,1108.9,276.12,45.442,22.363195,-49.45278,0,0,-10.05
+"F02","Silage maize (2nd crop)","Silage maize (class 500)",4.526,46.1,69.5,193.4,150,280,TRUE,875.3,179.79,50.72,23.19175,-52.767,0,0,-7.5
+"F03","Silage maize (2nd crop)","Silage maize (class 500)",3.235,34.5,NA,151.3,150,280,TRUE,489.5,134.55,44.506,22.9456,-43.152,0,0,-7.5
+"F04","Silage maize (2nd crop)","Silage maize (class 500)",2.778,41.1,NA,178.8,150,280,TRUE,496.7,160.29,47.17,23.3425,-44.475,0,0,-7.5
+"F05","Soft wheat","Soft wheat FP/FPS (grain)",3.665,6,NA,193,155,180,FALSE,707.3,177.6,49.882,25.21504,-50.7168,0,0,-9
+"F06","Silage maize (2nd crop)","Silage maize (class 500)",2.717,45,NA,104.2,150,280,TRUE,283.1,175.5,50.578,14.7159,-49.053,-80,0,-7.5
+"F09","Silage maize","Silage maize (class 700)",4.306,66.8,68.2,273.5,240,280,TRUE,1177.7,260.52,50.554,26.09326,-53.6442,0,0,-10.05
+"F10","Silage maize","Silage maize (class 700)",6.933,69.7,NA,277,240,280,TRUE,1920.4,271.83,49.758,24.861925,-59.4477,0,0,-10.05

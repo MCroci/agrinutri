@@ -1,0 +1,5 @@
+"year","crop_class","crop","ccp","prev_crop","expected_yield_tons_ha","measured_yield_tons_ha","winter_rain","start_spring_rain"
+2023,"Silage maize","Silage maize (class 700)","Spring-summer crop 100-130 days","Undefined",65,66.8,275.3,14.3
+2024,"Barley silage","Barley silage","Autumn-winter crop >150 days","Maize stalks removed",33,NA,328.1,141
+2024,"Silage maize (2nd crop)","Silage maize (class 500)","Spring-summer crop 70-100 days","Winter cereals straw removal",45,43.6,328.1,141
+2025,"Silage maize","Silage maize (class 700)","Spring-summer crop 100-130 days","Maize stalks removed",66.8,68.2,351.8,68.7

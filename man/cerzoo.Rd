@@ -20,9 +20,26 @@ case-study silage-maize plot (3.24 ha, 37 percent clay, 16.8 percent sand,
 surface-reflectance subset (10 bands, canonical order B02, B03, B04, B05,
 B06, B07, B08, B8A, B11, B12) cropped and masked to CERZOO Field 3 for the
 acquisition of 13 August 2024.
+\item \code{extdata/cerzoo_farm.geojson}: the eight fields (F01-F10, no F07-F08) with
+their crops 2023-2025, the silage-maize yields measured by the forage
+harvester's yield monitor (\code{y2023}-\code{y2025}, t/ha fresh matter), field-mean
+soil (texture, organic matter and C/N from the farm; Olsen P and
+exchangeable K as elements from the regional maps, for \code{p_balance} and
+\code{k_balance}) and the \code{\link[=farm_balance]{farm_balance()}} inputs of the 2025 summer crop. The
+expected yield is the last yield of the same crop measured on the field.
+No organic fertiliser is entered (\code{forg_quantity = 0}).
+\item \code{extdata/cerzoo_f09_rotation.csv}: balance inputs of field F09 crop by
+crop, 2023-2025 (silage maize; barley silage and a second maize; silage
+maize), with ERA5 rainfall and the measured yields.
+\item \code{extdata/sentinel-2/S2_cerzoo_F02_20250729.tif}: Sentinel-2 L2A over field
+F02 (maize as a second crop) on 29 July 2025, same band order.
+\item \code{extdata/rer_soil_cerzoo.tif}: Emilia-Romagna regional soil maps 0-30 cm
+(clay, sand, organic C, total N, Olsen P, exchangeable K), 100 m, around
+the farm.
 }
 
-The raster stores digital-number reflectance scaled by 10000 (use
+The field boundaries and yields are published with the farm's permission.
+The rasters store digital-number reflectance scaled by 10000 (use
 \code{scale_factor = 10000} in \code{\link[=compute_vi]{compute_vi()}}).
 }
 \examples{

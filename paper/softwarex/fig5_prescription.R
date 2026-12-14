@@ -1,12 +1,13 @@
-# Fig. 5: how the prescription map of plot P01 is built, step by step, on the real data
-# (Sentinel-2 L2A of 21 July 2024, balance dose N* = 175 kg N/ha, bounds 140-210).
+# Fig. 5: how the prescription map of field F02 (CERZOO) is built, step by step, on the real data
+# (Sentinel-2 L2A of 29 July 2025; balance dose N* of F02, bounds 80 percent of N* to the crop maximum dose).
 # Run from the package root after fig5_data.R:  Rscript paper/softwarex/fig5_prescription.R
 suppressMessages({ library(terra); library(sf); library(ggplot2); library(patchwork); library(tidyterra) })
 pkgload::load_all(".", quiet = TRUE)
 source("paper/softwarex/theme_swx.R")
 D <- Sys.getenv("SWX_DATA", "paper/softwarex/data")   # another case study: set SWX_DATA, SWX_SCENE, SWX_FIGDIR
-SCENE <- Sys.getenv("SWX_SCENE", "20240721"); SCENE_LAB <- format(as.Date(SCENE, "%Y%m%d"), "%d %b %Y")
-Nstar <- read.csv(file.path(D, "farm_2024.csv"))$N_target[1]; lo <- 0.8 * Nstar; hi <- 1.2 * Nstar
+SCENE <- Sys.getenv("SWX_SCENE", "20250729"); SCENE_LAB <- format(as.Date(SCENE, "%Y%m%d"), "%d %b %Y")
+fm <- read.csv(file.path(D, "farm.csv")); Nstar <- fm$N_target[fm$plot == "F02"]
+lo <- 0.8 * Nstar; hi <- min(1.2 * Nstar, fm$MAS_cap[fm$plot == "F02"])
 field <- st_read(file.path(D, "rs_field_utm.geojson"), quiet = TRUE)
 rx    <- st_read(file.path(D, "rs_rx.geojson"), quiet = TRUE)
 s2    <- rast(file.path(D, paste0("rs_s2_", SCENE, ".tif")))
@@ -56,7 +57,7 @@ p5 <- ggplot(zn) + geom_raster(aes(x, y, fill = zone), alpha = 0.55) +
 rx$zone <- cut(rx$mean_nni, c(-Inf, 0.9, 1.1, Inf), labels = c("deficient", "optimal", "luxury"))
 rx$dose0 <- ifelse(is.na(rx$zone), Nstar, c(deficient = hi, optimal = Nstar, luxury = lo)[as.character(rx$zone)])
 m0 <- weighted.mean(rx$dose0, rx$area_ha); m1 <- weighted.mean(rx$dose, rx$area_ha)
-DOSE <- fill_N(name = NULL, limits = c(lo, hi), breaks = c(lo, Nstar, hi))
+DOSE <- fill_N(name = NULL, limits = c(floor(lo), ceiling(hi)), breaks = round(c(lo, Nstar, hi)))
 cell <- function(v) list(geom_sf(data = rx, aes(fill = .data[[v]]), colour = "white", linewidth = 0.1, inherit.aes = FALSE),
                          DOSE, guides(fill = guide_colourbar(title.position = "left", title.vjust = 1)))
 p6 <- ggplot() + cell("dose0") + fr + step(6, "Zone doses", sprintf("%.0f / %.0f / %.0f; mean %.0f", hi, Nstar, lo, m0)) + NOLEG

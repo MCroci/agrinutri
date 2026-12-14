@@ -1,6 +1,6 @@
-# Fig. 4: the farm and one field through the years. (a) balance terms and (b) emissions of the balance and
-# standard doses of the four plots (2024) on the same rows (the farm map is in Fig. 2b); (c) N balance of plot P01
-# through the rotation 2019-2026; (d) P2O5 and K2O doses of P01 on the same years. Built from part_farm.R,
+# Fig. 4: the CERZOO farm and one field through the years. (a) balance terms and (b) emissions of the balance and
+# standard doses of the eight fields (summer crop of 2025) on the same rows (the farm map is in Fig. 2b); (c) N balance
+# of field F09 crop by crop, 2023-2025; (d) P2O5 and K2O doses of F09 for the same crops. Built from part_farm.R,
 # part_rotation.R, part_pk.R and the output of part_footprint.R.
 # Run from the package root:  Rscript paper/softwarex/fig4_farm_field.R
 options(swx.nosave = TRUE)
@@ -11,10 +11,10 @@ suppressMessages({ library(ggplot2); library(patchwork) }); source("paper/softwa
 
 terms <- fa$pb + labs(x = expression("Balance term (kg N ha"^-1*")"))
 
-em <- read.csv("paper/softwarex/data/footprint_2024_components.csv")
+em <- read.csv("paper/softwarex/data/footprint_components.csv")
 em$component <- factor(em$component, levels = c("Fertiliser production", "CO2 of urea", "N2O"))
 em$dose <- factor(em$dose, levels = c("Standard", "Balance"))
-em$plot <- factor(em$plot, levels = c("P01", "P02", "P03", "P04"))
+em$plot <- factor(em$plot, levels = sort(unique(em$plot)))
 pem <- ggplot(em, aes(kg_CO2e_ha / 1000, dose, fill = component)) +
   geom_col(width = 0.75, colour = "grey20", linewidth = 0.15) +
   facet_grid(plot ~ ., switch = "y") +
@@ -30,8 +30,7 @@ pem <- ggplot(em, aes(kg_CO2e_ha / 1000, dose, fill = component)) +
 rot <- ro$pa + labs(x = "Year, crop and October-January + February rainfall (mm)") +
   theme(legend.position = "right", legend.key.size = unit(2.5, "mm"), axis.title.x = element_text(size = BASE - 0.5)) +
   guides(fill = guide_legend(ncol = 1))
-yrs <- sub("\n.*", "", levels(pk$yd$lab))
-pkr <- pk$pb + scale_x_discrete(labels = yrs) +
+pkr <- pk$pb + scale_x_discrete(labels = function(x) sub("Silage maize \\(2nd crop\\)", "maize, 2nd crop", sub("Barley silage", "barley silage", sub("Silage maize$", "", x)))) +
   labs(x = NULL, y = expression("P"[2]*"O"[5]*", K"[2]*"O (kg ha"^-1*")")) +
   theme(legend.position = "right", axis.text.x = element_text(size = BASE - 1))
 
