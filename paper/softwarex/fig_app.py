@@ -1,7 +1,7 @@
 # Fig. 2: the web interface (run_app()) on the CERZOO data. Screenshots taken at 1440 px width, device scale 2:
-# figures/app/app_farm.png (Farm tab, cerzoo_farm.geojson uploaded, P and K ticked, urea, dry class) and
-# figures/app/app_nni.png (Precision N > NNI (S2 L2A, GPR), maize, field F01 of cerzoo_farm.geojson, scenes of
-# 20 July - 15 August 2025, scene of 29 July 2025). This script crops them and puts them side by side.
+# figures/app/app_farm.png (Farm tab, CERZOO example, P and K ticked, urea, dry class) and
+# figures/app/app_nni.png (Precision N > NNI (S2 L2A, GPR), the defaults: maize, example field F01, scenes of
+# 20 July - 15 August 2025; scene of 29 July 2025 picked). This script crops them and puts them side by side.
 from PIL import Image, ImageDraw, ImageFont
 a = Image.open("figures/app/app_farm.png").convert("RGB").crop((0, 0, 2880, 2340))
 b = Image.open("figures/app/app_nni.png").convert("RGB").crop((0, 0, 2880, 2930))

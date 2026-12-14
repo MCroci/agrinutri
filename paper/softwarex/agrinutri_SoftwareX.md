@@ -97,7 +97,7 @@ The variable-rate functions turn a vegetation index, such as the normalised diff
 
 `run_app()` opens a Shiny interface, in English or Italian, that runs the same functions without code, from the balance of one field to the Sentinel-2 scene search, the farm map and the prescription (Fig. 2); a public instance runs at https://01a231b5-ca65-c694-f802-9c8420aff04d.share.connect.posit.cloud/.
 
-![Fig. 2. The web interface opened by `run_app()`, on the data of Sections 3.3 and 3.4. (a) Farm tab with the bundled layer of the CERZOO farm uploaded: balance dose of each field on an aerial base map, farm totals (fields, area, nitrogen, fields above the crop maximum dose, emissions of the doses applied as urea) and the dose by field. (b) Precision N tab on field F01 (silage maize): search of the Sentinel-2 scenes of 20 July–15 August 2025, Nitrogen Nutrition Index of 29 July 2025 within the field boundary, its distribution and the area of the NNI zones. Base map: Esri World Imagery.](figures/fig2_app.pdf){width=16cm}
+![Fig. 2. The web interface opened by `run_app()`, on the data of Sections 3.3 and 3.4. (a) Farm tab on the CERZOO farm, the bundled example: balance dose of each field on an aerial base map, farm totals (fields, area, nitrogen, fields above the crop maximum dose, emissions of the doses applied as urea) and the dose by field. (b) Precision N tab on field F01 (silage maize): search of the Sentinel-2 scenes of 20 July–15 August 2025, Nitrogen Nutrition Index of 29 July 2025 within the field boundary, its distribution and the area of the NNI zones. Base map: Esri World Imagery.](figures/fig2_app.pdf){width=16cm}
 
 ## 2.3. Quality assurance
 

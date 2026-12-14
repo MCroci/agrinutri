@@ -1,5 +1,21 @@
 # agrinutri News
 
+## Development version
+
+* New example data from the CERZOO experimental farm of the Università
+  Cattolica del Sacro Cuore (`?cerzoo`): `cerzoo_farm.geojson` (eight fields,
+  crops 2023-2025, silage-maize yields from the harvester's yield monitor,
+  field soil and the `farm_balance()` inputs of 2025, with an `irrigated`
+  column), `cerzoo_f09_rotation.csv`, a clip of the regional soil maps
+  (`rer_soil_cerzoo.tif`) and the Sentinel-2 scene of 29 July 2025 over field
+  F02. Boundaries and yields are published with the farm's permission.
+* Shiny app: the examples use the CERZOO farm (Farm tab, strip prescription,
+  Sentinel-2 field list and example scene of field F02). The Farm tab reads
+  layers whose field column is `plot`, passes `irrigated` to `N_footprint()`
+  and no longer leaves an empty plot under the map. The Sentinel-2 NNI tab
+  keeps only the pixels inside the field, so the zone areas add up to the
+  field area, and draws the field boundary.
+
 ## Version 1.4.1 (2026-12-01)
 
 * Shiny app: the N balance tab shows the emissions of the balance dose and of

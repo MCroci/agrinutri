@@ -18,10 +18,10 @@ precisionUI <- function(id) {
             selectInput(ns("strip_plot"),
               "Field",
               choices = c("My field (upload its boundary)" = "upload",
-                          "Example farm: P01 Campo Grande" = 1,
-                          "Example farm: P03 Lower Ditch"  = 3,
-                          "Example farm: P06 Riverbank"    = 6),
-              selected = 1),
+                          "Example farm: F02 (CERZOO)" = "F02",
+                          "Example farm: F01 (CERZOO)" = "F01",
+                          "Example farm: F10 (CERZOO)" = "F10"),
+              selected = "F02"),
             conditionalPanel(
               condition = "input.strip_plot == 'upload'", ns = ns,
               .agrinutri_field_input(ns("strip_field_file")),
@@ -66,11 +66,11 @@ precisionUI <- function(id) {
               selected = "uniform"),
             fluidRow(
               column(4, numericInput(ns("strip_n_target"),
-                                      "N target (kg/ha)", 160, step = 5)),
+                                      "N target (kg/ha)", 200, step = 5)),
               column(4, numericInput(ns("strip_min"),
-                                      "min dose", 40, step = 5)),
+                                      "min dose", 160, step = 5)),
               column(4, numericInput(ns("strip_max"),
-                                      "max dose", 220, step = 5))
+                                      "max dose", 240, step = 5))
             ),
             conditionalPanel(
               condition = sprintf("input['%s'] == 'calibration' || input['%s'] == 'classes'",
@@ -264,25 +264,25 @@ precisionUI <- function(id) {
             h3(icon("seedling"), " Sentinel-2 -> NNI"),
             selectInput(ns("nni_crop"), "Crop",
                         choices = .NNI_CROP_CHOICES,
-                        selected = "wheat"),
+                        selected = "maize"),
             radioButtons(ns("s2_source"), "Sentinel-2 image",
                          choices = c("Find it online (Sentinel-2 L2A)" = "online",
-                                     "Example scene (plot P01, 21 Jul 2024)" = "example",
+                                     "Example scene (field F02, 29 Jul 2025)" = "example",
                                      "Upload a 10-band GeoTIFF" = "upload"),
                          selected = "online"),
             conditionalPanel(
               condition = "input.s2_source == 'online'", ns = ns,
               selectInput(ns("s2_plot"), "Field",
                           choices = c("My field (upload its boundary)" = "upload",
-                                      "Example farm: P01" = "P01", "Example farm: P02" = "P02",
-                                      "Example farm: P03" = "P03", "Example farm: P04" = "P04"),
-                          selected = "P01"),
+                                      "Example farm: F01 (CERZOO)" = "F01", "Example farm: F02 (CERZOO)" = "F02",
+                                      "Example farm: F09 (CERZOO)" = "F09", "Example farm: F10 (CERZOO)" = "F10"),
+                          selected = "F01"),
               conditionalPanel(
                 condition = "input.s2_plot == 'upload'", ns = ns,
                 .agrinutri_field_input(ns("s2_field_file")),
                 uiOutput(ns("s2_field_status"))),
               dateRangeInput(ns("s2_dates"), "Period",
-                             start = as.Date("2024-06-15"), end = as.Date("2024-08-15")),
+                             start = as.Date("2025-07-20"), end = as.Date("2025-08-15")),
               actionButton(ns("s2_find"), tagList(icon("magnifying-glass"), " Find scenes"),
                            class = "btn btn-default", width = "100%"),
               p(class = "agrinutri-muted", style = "margin-top: 8px;",
@@ -366,8 +366,8 @@ precisionServer <- function(id, research_mode, app_state) {
     })
     observeEvent(input$vi_demo, {
       if (!requireNamespace("sf", quietly = TRUE)) return()
-      ex <- system.file("extdata/example_farm.geojson", package = "agrinutri")
-      fd <- sf::st_read(ex, quiet = TRUE)[1, ]
+      fd <- sf::st_read(system.file("extdata/cerzoo_farm.geojson", package = "agrinutri"), quiet = TRUE)
+      fd <- fd[fd$plot == "F02", ]
       vi_rast_val(.agrinutri_demo_ndvi(fd))
       showNotification("Demo NDVI raster loaded.",
                        type = "message", duration = 3)
@@ -466,8 +466,8 @@ precisionServer <- function(id, research_mode, app_state) {
     })
     observeEvent(input$emp_vi_demo, {
       if (!requireNamespace("sf", quietly = TRUE)) return()
-      ex <- system.file("extdata/example_farm.geojson", package = "agrinutri")
-      fd <- sf::st_read(ex, quiet = TRUE)[1, ]
+      fd <- sf::st_read(system.file("extdata/cerzoo_farm.geojson", package = "agrinutri"), quiet = TRUE)
+      fd <- fd[fd$plot == "F02", ]
       # Re-range NDVI 0.3-0.9 -> NDRE 0.15-0.55
       r  <- .agrinutri_demo_ndvi(fd)
       v  <- terra::values(r, mat = FALSE)
@@ -561,9 +561,7 @@ precisionServer <- function(id, research_mode, app_state) {
         div(class = "agrinutri-alert agrinutri-alert-ok",
             tags$strong("Bundled GPR models detected. "),
             tags$br(),
-            "Found 8 PROSAIL-trained .json files in ",
-            tags$code(bundled),
-            ". The pipeline will use them automatically.")
+            "The 8 PROSAIL-trained models shipped with the package will be used.")
       } else {
         div(class = "agrinutri-alert agrinutri-alert-warn",
             tags$strong("GPR models not found. "),
@@ -606,7 +604,7 @@ precisionServer <- function(id, research_mode, app_state) {
         req(app_state$field)
         app_state$field
       } else {
-        farm <- sf::st_read(system.file("extdata/piacenza_farm.geojson", package = "agrinutri"), quiet = TRUE)
+        farm <- sf::st_read(system.file("extdata/cerzoo_farm.geojson", package = "agrinutri"), quiet = TRUE)
         farm[farm$plot == input$s2_plot, ]
       }
     })
@@ -657,14 +655,14 @@ precisionServer <- function(id, research_mode, app_state) {
     })
     s2_path <- reactive({
       switch(input$s2_source,
-             example = system.file("extdata/sentinel-2/S2_piacenza_P01_20240721.tif", package = "agrinutri"),
+             example = system.file("extdata/sentinel-2/S2_cerzoo_F02_20250729.tif", package = "agrinutri"),
              upload  = input$s2_file$datapath,
              online  = s2_dl()$path)
     })
     output$s2_status <- renderUI({
       path <- s2_path()
       if (is.null(path) || !nzchar(path)) return(p(class = "agrinutri-muted", "No image selected yet."))
-      lab <- switch(input$s2_source, example = "Example scene ready (P01, 21 July 2024).",
+      lab <- switch(input$s2_source, example = "Example scene ready (F02, 29 July 2025).",
                     upload = "Uploaded image ready.",
                     online = sprintf("Scene of %s downloaded and ready.", s2_dl()$date))
       div(class = "agrinutri-alert agrinutri-alert-ok", icon("circle-check"), " ", lab)
@@ -723,7 +721,10 @@ precisionServer <- function(id, research_mode, app_state) {
         })
         if (is.null(o)) return(NULL)
         # keep the pixels inside the field: the scene is cut with a margin around it
-        fld <- if (identical(input$s2_source, "online")) tryCatch(s2_field(), error = function(e) NULL) else app_state$field
+        fld <- switch(input$s2_source,
+          online  = tryCatch(s2_field(), error = function(e) NULL),
+          example = { f <- sf::st_read(system.file("extdata/cerzoo_farm.geojson", package = "agrinutri"), quiet = TRUE); f[f$plot == "F02", ] },
+          app_state$field)
         if (!is.null(fld) && requireNamespace("sf", quietly = TRUE)) {
           v <- terra::vect(sf::st_transform(sf::st_geometry(fld), terra::crs(o$NNI)))
           for (k in names(o)) if (inherits(o[[k]], "SpatRaster")) o[[k]] <- terra::mask(o[[k]], v)
@@ -749,14 +750,12 @@ precisionServer <- function(id, research_mode, app_state) {
     # ---- Strip prescription builder ---------------------------------
     demo_field <- reactive({
       if (!requireNamespace("sf", quietly = TRUE)) return(NULL)
-      ex <- system.file("extdata/example_farm.geojson", package = "agrinutri")
-      farm <- sf::st_read(ex, quiet = TRUE)
+      farm <- sf::st_read(system.file("extdata/cerzoo_farm.geojson", package = "agrinutri"), quiet = TRUE)
       if (identical(input$strip_plot, "upload")) {
         req(app_state$field)
         return(sf::st_transform(app_state$field, sf::st_crs(farm)))
       }
-      idx <- as.integer(input$strip_plot %||% 1)
-      farm[idx, , drop = FALSE]
+      farm[farm$plot == (input$strip_plot %||% "F02"), , drop = FALSE]
     })
     demo_ndvi <- reactiveVal(NULL)
     demo_nni  <- reactiveVal(NULL)

@@ -16,7 +16,7 @@ farmUI <- function(id) {
           " (crop, soil analysis, organic history)."),
         radioButtons(ns("source_sel"),
           "Data source",
-          choices = c("Bundled demo (35.5 ha, 8 fields)" = "demo",
+          choices = c("Example: CERZOO farm (32.1 ha, 8 fields)" = "demo",
                       "Upload your GeoJSON / Shapefile"      = "upload"),
           selected = "demo"),
         conditionalPanel(
@@ -110,7 +110,7 @@ farmServer <- function(id, research_mode, app_state) {
 
     input_path <- reactive({
       if (identical(input$source_sel, "demo")) {
-        p <- system.file("extdata/example_farm.geojson", package = "agrinutri")
+        p <- system.file("extdata/cerzoo_farm.geojson", package = "agrinutri")
         if (!nzchar(p)) NULL else p
       } else {
         req(input$farm_file)
