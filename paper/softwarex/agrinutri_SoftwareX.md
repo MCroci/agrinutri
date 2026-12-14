@@ -26,9 +26,9 @@ Fertilisation planning; Nitrogen; Nitrous oxide; Ammonia; Precision agriculture;
 
 | Nr | Code metadata description | Metadata |
 |----|-----------------------|--------------------------------------|
-| C1 | Current code version | v1.4.0 |
-| C2 | Permanent link to code/repository used for this code version | https://github.com/mcroci/agrinutri/tree/v1.4.0 |
-| C3 | Permanent link to reproducible capsule | https://doi.org/10.5281/zenodo.24724022 |
+| C1 | Current code version | v1.5.0 |
+| C2 | Permanent link to code/repository used for this code version | https://github.com/mcroci/agrinutri/tree/v1.5.0 |
+| C3 | Permanent link to reproducible capsule | https://doi.org/10.5281/zenodo.25212773 |
 | C4 | Legal code license | MIT License |
 | C5 | Code versioning system used | git |
 | C6 | Software code languages, tools and services used | R |
@@ -71,7 +71,7 @@ The nitrogen balance is N = A − B + C + D − E − F − G, where A is crop d
 
 The main functionalities are grouped in Table 2.
 
-Table: Table 2. Main functionalities of agrinutri 1.4.0.
+Table: Table 2. Main functionalities of agrinutri 1.5.0.
 
 | Area | Functions |
 |------------|------------------------------------|
