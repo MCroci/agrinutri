@@ -24,7 +24,7 @@ cat(sprintf("Mean 2019-2025: rain %.0f mm, ET0 %.0f mm, class %s\n", mean(cl$rai
 
 f <- read.csv(file.path(D, "farm.csv"))
 farm_t <- function(x) sum(x * f$area_ha) / 1000
-irr <- f$c2025 != "Soft wheat"
+irr <- f$c2025 != "Soft wheat"   # as the column `irrigated` of cerzoo_farm.geojson
 fp <- function(dose, fert = "urea", climate = CLASS, ...)
   N_footprint(dose, fert, climate = climate, yield = f$expected_yield_tons_ha, irrigated = irr, ...)
 

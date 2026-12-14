@@ -27,7 +27,8 @@ soil (texture, organic matter and C/N from the farm; Olsen P and
 exchangeable K as elements from the regional maps, for \code{p_balance} and
 \code{k_balance}) and the \code{\link[=farm_balance]{farm_balance()}} inputs of the 2025 crop. The
 expected yield is the last yield of the same crop measured on the field.
-No organic fertiliser is entered (\code{forg_quantity = 0}).
+No organic fertiliser is entered (\code{forg_quantity = 0}); \code{irrigated} is
+TRUE for the maize fields and FALSE for the wheat, for \code{\link[=N_footprint]{N_footprint()}}.
 \item \code{extdata/cerzoo_f09_rotation.csv}: balance inputs of field F09 crop by
 crop, 2023-2025 (silage maize; barley silage and a second maize; silage
 maize), with ERA5 rainfall and the measured yields.

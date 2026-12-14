@@ -86,7 +86,10 @@ farmUI <- function(id) {
           leaflet::leafletOutput(ns("leaf_map"), height = "440px")
         ),
         # Fallback plot if leaflet is missing
-        plotOutput(ns("fallback_map"), height = "440px"),
+        conditionalPanel(
+          condition = sprintf("output['%s'] === false", ns("has_leaflet")),
+          plotOutput(ns("fallback_map"), height = "440px")
+        ),
         tags$hr(),
         h4("N* distribution across plots"),
         plotOutput(ns("nt_hist"), height = "200px"),
@@ -128,9 +131,15 @@ farmServer <- function(id, research_mode, app_state) {
         return(NULL)
       }
       withProgress(message = "Running per-plot balance...", value = 0.3, {
-        tryCatch(agrinutri::farm_balance(
-          p, p_balance = isTRUE(input$run_p),
-             k_balance = isTRUE(input$run_k)),
+        tryCatch({
+          f <- agrinutri::farm_balance(
+            p, p_balance = isTRUE(input$run_p),
+               k_balance = isTRUE(input$run_k))
+          # layers that name the field `plot` (e.g. cerzoo_farm.geojson) instead of `plot_id`
+          if (is.null(f$plot_id)) f$plot_id <- if (!is.null(f$plot)) f$plot else seq_len(nrow(f))
+          if (is.null(f$plot_name)) f$plot_name <- f$plot_id
+          f
+        },
           error = function(e) {
             showNotification(conditionMessage(e),
                              type = "error", duration = 10)
@@ -170,7 +179,8 @@ farmServer <- function(id, research_mode, app_state) {
       f <- farm_obj(); req(f)
       fp <- tryCatch(agrinutri::N_footprint(as.numeric(f$N_target), input$em_fert,
                                             yield = as.numeric(f$expected_yield_tons_ha),
-                                            climate = input$em_clim),
+                                            climate = input$em_clim,
+                                            irrigated = if (is.null(f$irrigated)) FALSE else as.logical(f$irrigated)),
                      error = function(e) NULL)
       if (is.null(fp)) return(list(per_ha = rep(NA_real_, nrow(f)), t_CO2e = NA_real_))
       list(per_ha = fp$CO2e_total,

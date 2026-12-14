@@ -99,11 +99,12 @@ r25 <- rain[rain$year == 2025, ]
 fld$winter_rain <- round(r25$winter_rain, 1); fld$start_spring_rain <- round(r25$start_spring_rain, 1)
 fld$fertorg_frequency <- "every year"
 fld$forg_quantity <- 0      # no register: doses before any current-year organic fertiliser
+fld$irrigated <- fld$c2025 != "Soft wheat"   # maize irrigated, wheat rainfed (for N_footprint())
 fld <- merge(fld, Y, by = "plot")
 fld$area_ha <- round(as.numeric(st_area(fld)) / 1e4, 3)
 keep <- c("plot", "area_ha", "c2023", "c2024", "c2025", "y2023", "y2024", "y2025", "clay", "sand", "olsen_value",
           "olsen_unit", "k_value", "k_unit", "crop", "ccp", "expected_yield_tons_ha", "prev_crop", "Ntot", "SOM", "CN",
-          "oxygen_availability", "winter_rain", "start_spring_rain", "source", "fertorg_frequency", "location", "forg_quantity")
+          "oxygen_availability", "winter_rain", "start_spring_rain", "source", "fertorg_frequency", "location", "forg_quantity", "irrigated")
 farm <- fld[order(fld$plot), keep]
 st_write(farm, file.path(X, "cerzoo_farm.geojson"), delete_dsn = TRUE, quiet = TRUE, layer_options = "COORDINATE_PRECISION=1")
 print(st_drop_geometry(farm))
