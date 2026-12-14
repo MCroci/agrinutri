@@ -19,14 +19,14 @@ authors:
     given-names: Michele
     email: michele.croci@unicatt.it
     affiliation: "Università Cattolica del Sacro Cuore, Piacenza, Italy"
-  - family-names: Impollonia
-    given-names: Giorgio
-    affiliation: "Università Cattolica del Sacro Cuore, Piacenza, Italy"
   - family-names: Ferrarini
     given-names: Andrea
     affiliation: "Università Cattolica del Sacro Cuore, Piacenza, Italy"
   - family-names: Fiorini
     given-names: Andrea
+    affiliation: "Università Cattolica del Sacro Cuore, Piacenza, Italy"
+  - family-names: Impollonia
+    given-names: Giorgio
     affiliation: "Università Cattolica del Sacro Cuore, Piacenza, Italy"
   - family-names: Ragazzi
     given-names: Manuele

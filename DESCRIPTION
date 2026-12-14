@@ -6,9 +6,9 @@ BugReports: https://github.com/mcroci/agrinutri/issues
 Authors@R:
     c(
         person("Michele", "Croci", email = "michele.croci@unicatt.it", role = c("aut", "cre", "cph")),
-        person("Giorgio", "Impollonia", role = "aut"),
         person("Andrea", "Ferrarini", role = "aut"),
         person("Andrea", "Fiorini", role = "aut"),
+        person("Giorgio", "Impollonia", role = "aut"),
         person("Manuele", "Ragazzi", role = "aut"),
         person("Nicolaj", "Franceschi", role = "aut"),
         person("Vincenzo", "Tabaglio", role = "aut"),

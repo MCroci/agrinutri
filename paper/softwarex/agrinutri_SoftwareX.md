@@ -4,7 +4,7 @@ bibliography: references.bib
 link-citations: true
 ---
 
-**Michele Croci**^a,\*^, **Giorgio Impollonia**^a^, **Andrea Ferrarini**^a^, **Andrea Fiorini**^a^, **Manuele Ragazzi**^a^, **Nicolaj Franceschi**^a^, **Vincenzo Tabaglio**^a^, **Stefano Amaducci**^a^
+**Michele Croci**^a,\*^, **Andrea Ferrarini**^a^, **Andrea Fiorini**^a^, **Giorgio Impollonia**^a^, **Manuele Ragazzi**^a^, **Nicolaj Franceschi**^a^, **Vincenzo Tabaglio**^a^, **Stefano Amaducci**^a^
 
 ^a^ Department of Sustainable Crop Production (DI.PRO.VE.S.), Università Cattolica del Sacro Cuore, via Emilia Parmense 84, 29122 Piacenza, Italy
 
@@ -190,7 +190,7 @@ The authors declare that they have no known competing financial interests or per
 
 # CRediT authorship contribution statement
 
-**Michele Croci:** Conceptualization, Methodology, Software, Validation, Formal analysis, Data curation, Visualization, Writing – original draft, Writing – review & editing. **Giorgio Impollonia:** Methodology, Software, Writing – review & editing. **Andrea Ferrarini:** Conceptualization, Methodology, Writing – review & editing. **Andrea Fiorini:** Validation, Writing – review & editing. **Manuele Ragazzi:** Validation, Resources, Writing – review & editing. **Nicolaj Franceschi:** Data curation, Writing – review & editing. **Vincenzo Tabaglio:** Supervision, Writing – review & editing. **Stefano Amaducci:** Conceptualization, Supervision, Resources, Project administration, Writing – review & editing.
+**Michele Croci:** Conceptualization, Methodology, Software, Validation, Formal analysis, Data curation, Visualization, Writing – original draft, Writing – review & editing. **Andrea Ferrarini:** Conceptualization, Methodology, Writing – review & editing. **Andrea Fiorini:** Validation, Writing – review & editing. **Giorgio Impollonia:** Methodology, Software, Writing – review & editing. **Manuele Ragazzi:** Validation, Resources, Writing – review & editing. **Nicolaj Franceschi:** Data curation, Writing – review & editing. **Vincenzo Tabaglio:** Supervision, Writing – review & editing. **Stefano Amaducci:** Conceptualization, Supervision, Resources, Project administration, Writing – review & editing.
 
 # Declaration of generative AI and AI-assisted technologies in the writing process
 

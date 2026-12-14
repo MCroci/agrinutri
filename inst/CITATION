@@ -12,9 +12,9 @@ bibentry(
   author = c(
     person("Michele", "Croci", role = c("aut", "cre"),
            email = "michele.croci@unicatt.it"),
-    person("Giorgio", "Impollonia", role = "aut"),
     person("Andrea", "Ferrarini", role = "aut"),
     person("Andrea", "Fiorini", role = "aut"),
+    person("Giorgio", "Impollonia", role = "aut"),
     person("Manuele", "Ragazzi", role = "aut"),
     person("Nicolaj", "Franceschi", role = "aut"),
     person("Vincenzo", "Tabaglio", role = "aut"),
@@ -25,7 +25,7 @@ bibentry(
   url = "https://github.com/mcroci/agrinutri",
   doi = "10.5281/zenodo.24202413",
   textVersion = paste0(
-    "Croci M, Impollonia G, Ferrarini A, Fiorini A, Ragazzi M, Franceschi N, Tabaglio V, ",
+    "Croci M, Ferrarini A, Fiorini A, Impollonia G, Ragazzi M, Franceschi N, Tabaglio V, ",
     "Amaducci S (2026). ",
     "agrinutri: Nutrient Balances, Variable-Rate Fertilisation and Emission Footprints. ",
     "R package version ", ver, ". ",
